@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>上线后业务真的用了吗</title>
+<style>
+:root{--paper:#F2E9D8;--ink:#141414;--rust:#D96C2B;--olive:#6D7B4B;--line:rgba(20,20,20,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:0 0 56px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header{padding:24px 18px 14px;border-bottom:3px solid var(--ink)}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--olive);font-weight:700}
+header h1{font-size:24px;line-height:1.32;margin:8px 0 0}
+main{padding-top:6px}
+h1{font-size:23px;line-height:1.35;margin:22px 0 10px}
+h2{font-size:17px;margin:26px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
+h2 .num{color:var(--rust);font-weight:800;margin-right:6px}
+h3{font-size:15.5px;margin:18px 0 8px;color:#2a2a2a}
+p{margin:0 0 13px}
+strong{font-weight:800}
+em{font-style:italic}
+a{color:var(--rust);word-break:break-all}
+code{background:#e9dfc9;padding:1px 5px;border-radius:2px;font-size:14px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#fffdf6;border:1px solid #cfc3aa;padding:12px;overflow:auto;font-size:13px;line-height:1.6}
+blockquote{margin:14px 0;padding:10px 14px;background:#fff8ea;border-left:3px solid var(--olive);font-size:15px;color:#333}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:5px 0}
+hr.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
+th,td{border:1px solid #c9bda4;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#e9dfc9;font-weight:800}
+details.fold{border:1px solid #c9bda4;background:#fff8ea;padding:10px 13px;margin:14px 0}
+details.fold summary{cursor:pointer;font-weight:800;color:var(--rust)}
+details.fold .fold-body{margin-top:8px;font-size:15px}
+sup.ref{color:var(--olive);font-weight:700;font-size:11px;padding-left:1px}
+.foot{margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:#4a4a4a}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">岗位自查 · 2026-12-25 · 能力格：上线运营 × 业务层</div>
+    <h1>上线后业务真的用了吗</h1>
+  </div>
+</header>
+<main class="wrap">
+<p>目标岗位：FDE 前沿部署工程师</p>
+<hr class="rule">
+<h2><span class="num">一</span>这一格，面试官会问什么</h2>
+<p>「上线后业务真的用了吗？」</p>
+<p>注意这句话问的不是「系统跑没跑起来」。跑起来是运维的事，用起来才是交付的事。这两件事之间隔着一条很宽的沟：</p>
+<blockquote>部署成功 → 浏览器能打开 → 有人登录 → 有人真的提问 → 有人靠它干活</blockquote>
+<p>大部分交付死在第 2 到第 4 步之间：系统活着，但没人用。</p>
+<h2><span class="num">二</span>这类写法常见的样子</h2>
+<blockquote>客户验收与汇报时认可效果和交互，满意；生产 K8s 集群运行正常。系统带使用统计面板，按部门、按知识库查看活跃用户、问答量与 token 消耗。<br>——（示例材料），01 代表项目 · 结果段</blockquote>
+<p>这句话里有四个东西：客户说满意、集群在跑、有统计面板、做了培训。</p>
+<p><strong>但唯独没有一个数。</strong></p>
+<h2><span class="num">三</span>半截在哪</h2>
+<p>缺的是<strong>代价和口径</strong>。具体三处：</p>
+<ol><li><strong>「满意」是态度，不是使用。</strong> 验收会上说满意，和三个月后每天有多少人打开，是两回事。</li><li><strong>有面板，没数字。</strong> 面板能看活跃用户和问答量，但没写看出来的数是多少、跟预期差多少。</li><li><strong>「运行正常」是运维口径。</strong> 它说的是没崩，不是说有人在用。</li></ol>
+<p>面试官只要追问一句「那日活多少」，这一段就悬空了。</p>
+<h2><span class="num">四</span>你先答这 3 个问题</h2>
+<ol><li>上线前你预期每天有多少人用？实际是多少？差的那部分，你当时归因给什么？</li><li>面板上的「活跃用户」是怎么算的——登录过算，还是提过问才算？两个数差多少？你为什么选这个口径？</li><li>什么信号一出现，你就会判定「这个系统在客户那里已经死了」？现在有没有出现？</li></ol>
+<hr class="rule">
+<details class="fold"><summary>示范答法与判分（先自己答完再展开）</summary><div class="fold-body"><h3>三个问题各在考什么</h3>
+<p><strong>第 1 题考预期管理。</strong> 面试官想听的不是数字大小，是「你有没有预期」。有预期的人，才会在上线后去比对；没预期的人，只能等客户投诉。</p>
+<p><strong>第 2 题考口径。</strong> 这是 FDE 最容易被问倒的地方。「活跃用户」在一套系统里至少有三种算法：登录过、打开过某个页面、真正发起过一次问答。三个数能差十倍。答不出自己用的是哪个，说明面板是别人做的。</p>
+<p><strong>第 3 题考边界。</strong> 这是最难的一层。它逼你说出「什么情况下我会承认失败」，而不是永远说「运行正常」。</p>
+<h3>一份及格答案长什么样</h3>
+<p>只能用经历材料已有的事实组织，不编新数字：</p>
+<blockquote>「上线前按部门铺，我预期是每个部门每周至少有人问一次，因为制度查询本来就是低频、按需的动作，不可能天天用。所以我看的不是日活，是周活覆盖率——多少个部门一周内至少有一次问答。<br>面板上『活跃用户』我按发起过问答算，不按登录算。因为登录可能是被培训推着来的，问答才是真需求。这两个数当时差得挺多，登录数明显虚高。<br>判定死掉的信号有三个：一是周活部门数连续四周往下走；二是问答集中在同两三个人身上，其他人一次没问过；三是培训完第二周就没人再打开。这三个只要中一个，我就得当交付没成，而不是等验收期过了再说。」</blockquote>
+<p><strong>注意它做了什么</strong>：把「满意」换成了「周活覆盖率」，把「活跃」定义清楚了，把「死掉」变成了三个可观测信号。全程没有编一个新数字——它用的是经历材料里已经有的「按部门看活跃用户」这个能力。</p>
+<h3>判分</h3>
+<div class="tw"><table><thead><tr><th>情况</th><th>分</th></tr></thead><tbody><tr><td>说清了预期、口径、失效信号三样，且口径能自圆其说</td><td>1</td></tr><tr><td>能说口径，但说不出预期和失效信号</td><td>0.5</td></tr><tr><td>只能说「客户挺满意的」「系统一直很稳」</td><td>0</td></tr></tbody></table></div>
+<h3>今天该补的一课</h3>
+<p><strong>去把自己那个统计面板最近 30 天的数据拉出来，按部门看一遍。</strong></p>
+<p>具体看三件事：</p>
+<ol><li>多少部门有过至少一次问答（覆盖率）</li><li>问答量是不是集中在两三个人身上（集中度）</li><li>提问的时间分布是均匀的，还是只在培训后那一周有个尖峰（留存）</li></ol>
+<p>看完你会发现，「上线成功」和「被用起来」是两个不同的数。面试时能报出这三个数的人，和只能说「客户满意」的人，不在一个层级。</p></div></details>
+<hr class="rule">
+<h2>参考</h2>
+<p>本期事实全部来自 （示例材料）相关段落结果段，未引入任何外部数据。</p>
+<div class="foot">本文为「认知拓展」每日一篇的页面版，正文与答案同源于归档 Markdown。页面不含个人信息与内部路径，可直接对外分享。</div>
+</main>
+<a href="../index.html" style="position:fixed;left:14px;bottom:18px;z-index:99;
+background:#141414;color:#F2E9D8;text-decoration:none;font:700 13px/1 -apple-system,sans-serif;
+padding:10px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.22)">← 全部问题</a>
+</body>
+</html>

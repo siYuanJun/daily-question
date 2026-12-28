@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖”</title>
+<style>
+:root{--paper:#F2E9D8;--ink:#141414;--rust:#D96C2B;--olive:#6D7B4B;--line:rgba(20,20,20,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:0 0 56px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header{padding:24px 18px 14px;border-bottom:3px solid var(--ink)}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--olive);font-weight:700}
+header h1{font-size:24px;line-height:1.32;margin:8px 0 0}
+main{padding-top:6px}
+h1{font-size:23px;line-height:1.35;margin:22px 0 10px}
+h2{font-size:17px;margin:26px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
+h2 .num{color:var(--rust);font-weight:800;margin-right:6px}
+h3{font-size:15.5px;margin:18px 0 8px;color:#2a2a2a}
+p{margin:0 0 13px}
+strong{font-weight:800}
+em{font-style:italic}
+a{color:var(--rust);word-break:break-all}
+code{background:#e9dfc9;padding:1px 5px;border-radius:2px;font-size:14px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#fffdf6;border:1px solid #cfc3aa;padding:12px;overflow:auto;font-size:13px;line-height:1.6}
+blockquote{margin:14px 0;padding:10px 14px;background:#fff8ea;border-left:3px solid var(--olive);font-size:15px;color:#333}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:5px 0}
+hr.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
+th,td{border:1px solid #c9bda4;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#e9dfc9;font-weight:800}
+details.fold{border:1px solid #c9bda4;background:#fff8ea;padding:10px 13px;margin:14px 0}
+details.fold summary{cursor:pointer;font-weight:800;color:var(--rust)}
+details.fold .fold-body{margin-top:8px;font-size:15px}
+sup.ref{color:var(--olive);font-weight:700;font-size:11px;padding-left:1px}
+.foot{margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:#4a4a4a}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">认知拓展</div>
+    <h1>为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖”</h1>
+  </div>
+</header>
+<main class="wrap">
+<blockquote>上次三道题未作答，难度按住（L2）。<br>本期一句话：忙到接近满负荷，吞吐只涨一点，等待却会陡增。<br>为什么此刻有用：资源申请、交付工单和 15+ Agent 的任务调度，都在这条曲线上。</blockquote>
+<h2><span class="num">一</span>场景</h2>
+<p>资源申请工单从提交到拿到环境，排了三周。看板上每个环节都有人，事情就是不动。</p>
+<p>同一周，你给 15 个 Agent 派了 12 个任务。每个都在跑，最早那个却拖到下午。会上有人说：再加两个人、再加两个 worker。</p>
+<p>直觉是“资源闲着才慢”。可这次偏偏是“资源都在忙”。</p>
+<h2><span class="num">二</span>反直觉判断</h2>
+<p>在活儿来得忽多忽少、每件活用时长短不一的系统里，把“忙的时间占比”从 80% 推到 90%，单位时间完成的活只增加约 12.5%，平均排队时间却会变成原来的约 2.25 倍；到 95%，等待项到 19。<sup class="ref">3</sup></p>
+<p>最后那 10% 的“满”，买的不是产出，是把每次波动都放大成拥堵。</p>
+<h2><span class="num">三</span>机制拆解</h2>
+<p>第一层是 Little's Law（一个排队规律）：系统里的任务数 L = 到达率 λ × 平均停留时间 W。<sup class="ref">1</sup></p>
+<p>它说的是“存量 = 流入 × 停留”。吞吐不变，在办任务翻倍，周期就翻倍。所以“把并行开满”往往只是把队列从系统外搬进系统内。</p>
+<p>第二层是一个估算平均排队时间的经验公式（叫 Kingman 近似，也叫 VUT 公式）：平均排队时间 ≈ 波动 × 忙闲比 × 服务时间。这里的“忙闲比”就是“忙的时间 ÷ 闲的时间”，用符号写是 u/(1-u)。<sup class="ref">2</sup></p>
+<p>这里的 u 是“有多忙”：u=50% 时忙闲比是 1，80% 时是 4，90% 时是 9，95% 时是 19。多台 worker 不会消灭这条曲线，只是把“一个窗口”换成“m 个窗口”；任务仍然扎堆到达，忙闲比继续变大时，等待照样陡增。</p>
+<p>把它想成超市收银台。80% 忙时，一单慢两分钟，空闲能消化；95% 忙时，前面一单慢两分钟，后面全顶住。加人手有用，更便宜的是降低到达波动，以及给急件留专用空位。</p>
+<h2><span class="num">四</span>案例</h2>
+<p>正例来自一家大银行呼叫中心。按常用排队模型 Erlang-C（它假设电话是均匀到达的），某服务 37 人就能把等待概率压到 10%；按真实到达的忽多忽少做模拟，要 44 人。另一个服务从 169 人涨到 218 人。<sup class="ref">4</sup></p>
+<p>差出来的人不是浪费，是给“成簇到达”留的余量。</p>
+<p>反例在医院急诊。Hoot 等人的仿真指出，已收住院的病人在急诊等床位，是急诊拥堵的重要来源。这时再加急诊医生未必有用：病人“服务完”却没离开系统，床位被占着，新病人进不来。<sup class="ref">5</sup></p>
+<p>排队公式默认“服务完就离开”。一旦下游堵住，先查离开路径，而不是继续加服务台。</p>
+<h2><span class="num">五</span>跨学科联想</h2>
+<p>把 L = λW 移到财务：平均应收账款 = 日均销售额 × 应收账款周转天数。</p>
+<p>同构点是都在看“存量 = 流入 × 停留”。不同构点是财务核算是事后算账，不预测忽多忽少的等待；排队模型要看活儿怎么来、系统是否稳定，不能拿恒等式直接当预测。</p>
+<h2><span class="num">六</span>落到你手上</h2>
+<p>选一条正在排队的线——资源申请工单、客户交付任务、Agent 子任务队列，任选其一——做三件事：</p>
+<ol><li>数此刻在办数量 L，记最近一周到达速率 λ，用 L/λ 算“按现在存量，一件要待多久”，再和实际 W 对。</li><li>把同时开工上限压到产能的 75%–80%，剩下 20%–25% 只接急件。</li><li>如果 L 高、W 不长，先查“做完却不离开”的环节：等审批、等资源、等验收。</li></ol>
+<p>一周后只看两个数：在办数量有没有降、最慢那 10% 的工单有没有变快。</p>
+<h2><span class="num">七</span>今天的三道题</h2>
+<p><strong>为什么做</strong>：不是考试，是检查三件事——会不会算、会不会辨、会不会迁移。答完我按判分点记进 <code>FEEDBACK.md</code>，用来定下一期难度。</p>
+<p><strong>怎么答</strong>：用大白话，每题 1–3 句；不会就写“不会，卡在……”，这也算有效反馈。</p>
+<p><strong>怎么判</strong>：每题 2–3 个判分点；全中算对，中一半算半对，核心方向反了算错。3 题全对下一期 L3，2 题对保持 L2，0–1 题下一期 L1。</p>
+<h3>第 1 题 · 计算</h3>
+<p>已知：单窗口，活儿来得忽多忽少；每件活平均用时不变；窗口“忙的时间占比”从 75% 升到 93.75%。</p>
+<p>问：平均排队时间约变成原来的几倍？</p>
+<p>答题格式：把“忙的时间 ÷ 闲的时间”各算一次，再算后者是前者的几倍。</p>
+<p>这题在考：忙闲比变化后，排队时间怎么放大。三步都对算对；只写对“忙÷闲”算半对。</p>
+<h3>第 2 题 · 辨错</h3>
+<p>有人说：“把团队人均利用率拉到 95%，产出就接近最大，值得。”</p>
+<p>问：这句话最关键漏了什么？</p>
+<p>A. 只看到产出增加，没看到越接近满负荷，排队时间涨得越陡 B. 只算了人力成本，没算培训成本 C. 任务时长假设固定，所以排队不会变 D. 高估了到达波动，实际到达很均匀</p>
+<p>答题格式：选字母 + 一句话理由。</p>
+<p>这题在考：为什么“95% 忙”不等于“接近最高产出”。选对并说出“越满，排队越陡”算对；只选对字母算半对。</p>
+<h3>第 3 题 · 诊断</h3>
+<p>已知：每天新增 10 张工单，平均 6 天结单。下面用到的规律是：在办 = 每天新增 × 平均停留天数。</p>
+<p>问：①在办工单理论上是多少？②如果实际在办 90 张，写一个能解释差额的原因，并说明它属于哪类：A. 实际停留时间变长；B. 统计口径把已结单未关闭也算进在办；C. 短期到达/结单波动。</p>
+<p>答题格式：① 算式 + 结果；② 一句原因 + A/B/C。</p>
+<p>这题在考：“在办 = 每天新增 × 平均停留天数”怎么用，以及实际数据对不上时怎么排查。①对、②自洽算对；只算对①算半对。</p>
+<details class="fold"><summary>答案与判分点（答完再看）</summary><div class="fold-body"><p><strong>Q1</strong> 5 倍。忙闲比：0.75/0.25 = 3；0.9375/0.0625 = 15；15 ÷ 3 = 5。判分点：①写出“忙÷闲”；②两个值 3 与 15；③比值 5。</p>
+<p><strong>Q2</strong> A。判分点：①选 A；②理由提到越接近满负荷，等待时间按“忙÷闲”放大、涨得越陡；③补一个会让 95% 更危险的条件：到达成簇、任务大小差异大或下游阻塞。</p>
+<p><strong>Q3</strong> ①60 张（10 × 6）。②例如：平均停留变成约 9 天（90 ÷ 10），属 A；或已结单未关闭也被算进在办，属 B；或短期到达/结单不稳定造成积压，属 C。判分点：①60 张；②原因自洽并标对 A/B/C。</p></div></details>
+<hr class="rule">
+<p>参考来源（2026-12-24 实测可达）：</p>
+<ol><li>John D. C. Little, <em>A Proof for the Queuing Formula: L = λW</em>, Operations Research, 1961. https://fisherp.scripts.mit.edu/wordpress/wp-content/uploads/2015/11/ContentServer.pdf</li><li>Michael G. Kay, <em>System Performance Estimation</em>（VUT 公式讲义）. https://mgkay.github.io/ise754f26/1-introduction/1-intr-3.html</li><li>Erik Bernhardsson, <em>Waiting time, load factor, and queueing theory</em>, 2018. https://erikbern.com/2018/03/27/waiting-time-load-factor-and-queueing-theory.html</li><li>Jean-Christophe Van den Schrieck, Zeynep Akşin &amp; Philippe Chevalier, <em>Peakedness-Based Staffing for Call Center Outsourcing</em>, Production and Operations Management, 2014. https://research.dial.uclouvain.be/bitstreams/6f1a3117-6e7f-4145-9994-2b1b31dbbcef/download</li><li>Nathan R. Hoot et al., <em>Forecasting Emergency Department Crowding: A Discrete Event Simulation</em>, Annals of Emergency Medicine, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC7252622/</li></ol>
+<div class="foot">本文为「认知拓展」每日一篇的页面版，正文与答案同源于归档 Markdown。页面不含个人信息与内部路径，可直接对外分享。</div>
+</main>
+<a href="../index.html" style="position:fixed;left:14px;bottom:18px;z-index:99;
+background:#141414;color:#F2E9D8;text-decoration:none;font:700 13px/1 -apple-system,sans-serif;
+padding:10px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.22)">← 全部问题</a>
+</body>
+</html>
