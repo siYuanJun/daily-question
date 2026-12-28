@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="岗位自查">
+<meta name="level" content="L2">
+<title>数据是谁的：交付时没人回答的那一句 · 每天一问</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:2px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.opt .mk{margin-left:auto;flex:0 0 auto;white-space:nowrap;
+  font:700 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;padding-top:2px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
+</style>
+<!-- dq-theme -->
+<style id="dq-theme">
+/* 与首页共用一套令牌：纸、墨、朱红、细线 */
+:root{
+  --paper:#F4F0E6; --bg:#F4F0E6; --bg2:#F4F0E6;
+  --ink:#12110F; --sub:#6E675C; --mut:#6E675C;
+  --line:rgba(18,17,15,.15); --hair:rgba(18,17,15,.15);
+  --red:#B23A2E; --rust:#B23A2E; --olive:#6E675C;
+  --card:#FFFDF7; --card2:#FFFDF7;
+  --blue:#4A5A6B; --yellow:#C8A24A;
+  --r:3px;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:#F4F0E6;color:#12110F;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;letter-spacing:-.01em}
+h2,h3,.h h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600}
+h1{font-size:clamp(26px,5.6vw,34px);line-height:1.24}
+a{color:#B23A2E}
+.card,.box,.case,.hint,blockquote{background:#FFFDF7;border-color:rgba(18,17,15,.15)}
+.card,.box,.case,details.fold{border-radius:3px}
+.tags span{border-radius:2px}
+hr,.h{border-color:rgba(18,17,15,.15)}
+/* 顶部墨条：与首页 .topbar 同构 */
+.dq-bar{height:5px;background:#12110F;position:relative;z-index:20}
+.dq-bar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:#B23A2E}
+.dq-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  max-width:680px;margin:0 auto;padding:14px 20px 12px;border-bottom:1px solid rgba(18,17,15,.15);
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#6E675C}
+.dq-meta .l{display:flex;align-items:center;gap:9px;text-decoration:none;color:#6E675C}
+.dq-meta .sq{width:7px;height:7px;background:#B23A2E;display:inline-block;flex:0 0 auto}
+/* 页面自带的吸顶栏若存在，让位给统一的 dq-meta，避免出现两条栏 */
+.dq-bar ~ .top{display:none}
+.dq-foot{max-width:680px;margin:44px auto 0;padding:16px 20px 56px;
+  border-top:1px solid rgba(18,17,15,.15);font-size:12px;line-height:1.9;color:#6E675C}
+.dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
+.dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
+</head><body>
+<!-- dq-theme -->
+<div class="dq-bar"></div>
+<div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.29 · L2 · 岗位自查</span></div>
+
+<main class="wrap">
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 岗位自查</b></div>
+  <h1>数据是谁的：交付时没人回答的那一句</h1>
+  <p class="lede">岗位自查 · 2026-12-29 · AI 全栈工程师 ｜ 能力格：数据 × 交付力</p>
+  <div class="meta-row"><span class="chip hot">岗位自查</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="A"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">客户当场问「这条指标的数据从哪来、谁维护」，你只有半天。先交哪一件？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>指标口径文档 + 数据源清单：谁出数、存在哪、多久更新一次</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>把灌数脚本再跑一遍，当场证明能跑通</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>先上一块看板，让客户看见数在动</span></button></div><div class="why"><b>答案 A · 为什么</b><p>客户问的是来源与责任人，只有清单能回答；脚本和看板回答的是「它能跑」。能跑通不等于来源清楚，跑十次也不产生 owner。</p></div></div><div class="qc" data-ans="A"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">下面哪种情形，会让「数据从哪来」当场变成交付事故？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>数据由客户侧另一个部门手工导出，每周发一次</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>你把口径写进交付文档，并随版本冻结</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>灌数失败能回滚到上一个快照</span></button></div><div class="why"><b>答案 A · 为什么</b><p>数据源跨出你的控制边界、交接靠手工，是口径漂移的高发点，而且你无法感知。冻结口径和可回滚都是正确做法——回滚只能保证退得回去，不保证进来的东西是对的。</p></div></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">要证明这套数据口径是稳的，哪条证据算数？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>一次成功灌数的截图</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>连续三次对账零差异，加上每次口径变更的签字记录</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>客户在评审会上口头认可</span></button></div><div class="why"><b>答案 B · 为什么</b><p>稳定性只能靠重复观测加变更留痕。一次成功是样本量 1，口头认可只针对当下这一版，都不构成稳定性的证据。</p></div></div></section>
+<article class="body"><blockquote>岗位自查 · 2026-12-29 · AI 全栈工程师 ｜ 能力格：数据 × 交付力<br>面试官会追问：数据从哪来，谁维护<br>难度：L2（上次岗位线三题未作答，难度按住）</blockquote>
+<h2><span class="num">一</span>今天这一格，面试官会问什么</h2>
+<p>一句追问：<strong>「这条指标的数据从哪来？谁维护？」</strong></p>
+<p>听着像流程问题，其实在查一件事——你有没有把数据当成交付物。</p>
+<p>面试官不关心你能否跑通一次导入。他关心的是：这个数会不会在下个月悄悄变形，而你还在拿它汇报。</p>
+<h2><span class="num">二</span>你现在的写法</h2>
+<p>（出处：本人材料 ，「四库并存」段、「规则快照」段、「制度知识库」段；原文归档备查，以下为摘录。）</p>
+<p>四库并存那一段：</p>
+<blockquote>索引只认一份权威 Mapping，重建走先建、灌数据、校验、切别名，失败可回滚。</blockquote>
+<p>同一份材料里还有规则快照：任务启动时冻结规则版本与分值口径，后续迭代不影响在途任务，审计按快照复算。另一段写制度文档上百份入库，对齐同一件事在不同文件里的说法，找条款级冲突。</p>
+<p>三处都在讲「数据怎么被处理」，讲得很实。缺的那一半不在技术里。</p>
+<h2><span class="num">三</span>半截在哪</h2>
+<p><strong>你证明了数据可重建、可回滚，没证明数据可交付。</strong></p>
+<p>可回滚解决的是「我改坏了能退回去」；可交付要回答的是「改的人是谁、他凭什么改、改完谁签字、客户怎么在坏之前发现」。前者是工程能力，后者是交付责任。</p>
+<p>面试官问「谁维护」，问的就是这份责任落在谁名下。答「有脚本、能回滚」，等于答了另一个问题。</p>
+<h2>【本期基准】</h2>
+<ul><li>名称：交付效能四指标（DORA，Google Cloud 支持的研究项目）</li><li>判据：交付好坏用四个可测指标说，不靠感觉；每个指标都要说得清定义、数据来源与测量方式。</li><li>三题怎么落：假设＝这个数是谁统计的（来源）；边界＝手工交接的链路什么时候断（边界条件）；证据＝零差异能不能当稳定（证据强度）。</li><li>实测：https://dora.dev/guides/dora-metrics-four-keys/ （200）</li></ul>
+<h2>参考来源</h2>
+<ol><li>DORA, <em>DORA's software delivery metrics: the four keys</em>, 2026. https://dora.dev/guides/dora-metrics-four-keys/</li><li>W3C, <em>PROV-O: The PROV Ontology</em>, W3C Recommendation, 2013. https://www.w3.org/TR/prov-o/</li><li>OpenLineage, <em>OpenLineage Documentation</em>. https://openlineage.io/docs/</li><li>Marilyn Strathern, <em>"Improving ratings": audit in the British University system</em>, European Review, 1997. DOI: 10.1002/(SICI)1234-981X(199707)5:3&lt;305::AID-EURO184&gt;3.0.CO;2-4</li></ol></article>
+</main>
+
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
+<div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
+</body></html>
