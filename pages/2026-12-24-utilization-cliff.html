@@ -1,49 +1,91 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖”</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="通用">
+<meta name="level" content="">
+<title>为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖” · 每天一问</title>
 <style>
-:root{--paper:#F4F0E6;--ink:#12110F;--rust:#B23A2E;--olive:#6E675C;--line:rgba(20,20,20,.14)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
- font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
- padding:0 0 56px}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-header{padding:24px 18px 14px;border-bottom:3px solid var(--ink)}
-.kicker{font-size:12px;letter-spacing:.16em;color:var(--olive);font-weight:700}
-header h1{font-size:24px;line-height:1.32;margin:8px 0 0}
-main{padding-top:6px}
-h1{font-size:23px;line-height:1.35;margin:22px 0 10px}
-h2{font-size:17px;margin:26px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
-h2 .num{color:var(--rust);font-weight:800;margin-right:6px}
-h3{font-size:15.5px;margin:18px 0 8px;color:#443E35}
-p{margin:0 0 13px}
-strong{font-weight:800}
-em{font-style:italic}
-a{color:var(--rust);word-break:break-all}
-code{background:#EBE4D6;padding:1px 5px;border-radius:2px;font-size:14px;
- font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-pre{background:#FFFDF7;border:1px solid #D8CEBA;padding:12px;overflow:auto;font-size:13px;line-height:1.6}
-blockquote{margin:14px 0;padding:10px 14px;background:#F8F4EA;border-left:3px solid var(--olive);font-size:15px;color:#333}
-ul,ol{padding-left:22px;margin:0 0 14px}
-li{margin:5px 0}
-hr.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
-.tw{overflow-x:auto;margin:14px 0}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
-th,td{border:1px solid #D8CEBA;padding:7px 9px;text-align:left;vertical-align:top}
-th{background:#EBE4D6;font-weight:800}
-details.fold{border:1px solid #D8CEBA;background:#F8F4EA;padding:10px 13px;margin:14px 0}
-details.fold summary{cursor:pointer;font-weight:800;color:var(--rust)}
-details.fold .fold-body{margin-top:8px;font-size:15px}
-sup.ref{color:var(--olive);font-weight:700;font-size:11px;padding-left:1px}
-.foot{margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:#544E45}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:4px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.opt .mk{margin-left:auto;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;padding-top:4px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
 </style>
-<script>
-window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']]},svg:{fontCache:'global'}};
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <!-- dq-theme -->
 <style id="dq-theme">
 /* 与首页共用一套令牌：纸、墨、朱红、细线 */
@@ -84,20 +126,20 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 .dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
 .dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
   font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
-</head>
-<body>
+</head><body>
 <!-- dq-theme -->
 <div class="dq-bar"></div>
 <div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.24 · L2 · 通用</span></div>
 
-<header>
-  <div class="wrap">
-    <div class="kicker">认知拓展</div>
-    <h1>为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖”</h1>
-  </div>
-</header>
 <main class="wrap">
-<blockquote>上次三道题未作答，难度按住（L2）。<br>本期一句话：忙到接近满负荷，吞吐只涨一点，等待却会陡增。<br>为什么此刻有用：资源申请、交付工单和 15+ Agent 的任务调度，都在这条曲线上。</blockquote>
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 通用</b></div>
+  <h1>为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖”</h1>
+  <p class="lede">忙到接近满负荷，吞吐只涨一点，等待却会陡增。</p>
+  <div class="meta-row"><span class="chip hot">通用</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">忙闲比从 3 涨到 15，平均排队时间大约变成原来的几倍？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>2 倍，工作量只多了这么多</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>12 倍</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>5 倍——忙闲比本身就涨了 5 倍</span></button></div><div class="why"><b>答案 C · 为什么</b><p>排队时间近似正比于忙闲比 u/(1−u)：0.75/0.25=3，0.9375/0.0625=15，15÷3=5。吞吐几乎没涨，等待先放大 5 倍。</p></div></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">利用率推到 95%，真正危险的是什么？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>成本上升，加班费变多</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>任何一次波动都会被放大成拥堵</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>人手看起来不够</span></button></div><div class="why"><b>答案 B · 为什么</b><p>95% 忙时忙闲比是 19。系统没有余量吸收抖动，一单慢两分钟，后面全部顶住——危险不是「忙」，是没有缓冲。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">加了两个 worker，等待时间没降。先查哪一条？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>谁在偷懒，是不是执行不力</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>监控面板的数字准不准</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>离开路径：活儿是不是「干完了」却没离开系统</span></button></div><div class="why"><b>答案 C · 为什么</b><p>排队公式默认服务完就离开。下游堵住时，加服务台只是把队列堆在系统里。先查出口，再谈加人。</p></div></div></section>
+<article class="body"><blockquote>上次三道题未作答，难度按住（L2）。<br>本期一句话：忙到接近满负荷，吞吐只涨一点，等待却会陡增。<br>为什么此刻有用：资源申请、交付工单和 15+ Agent 的任务调度，都在这条曲线上。</blockquote>
 <h2><span class="num">一</span>场景</h2>
 <p>资源申请工单从提交到拿到环境，排了三周。看板上每个环节都有人，事情就是不动。</p>
 <p>同一周，你给 15 个 Agent 派了 12 个任务。每个都在跑，最早那个却拖到下午。会上有人说：再加两个人、再加两个 worker。</p>
@@ -122,36 +164,27 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 <h2><span class="num">六</span>落到你手上</h2>
 <p>选一条正在排队的线——资源申请工单、客户交付任务、Agent 子任务队列，任选其一——做三件事：</p>
 <ol><li>数此刻在办数量 L，记最近一周到达速率 λ，用 L/λ 算“按现在存量，一件要待多久”，再和实际 W 对。</li><li>把同时开工上限压到产能的 75%–80%，剩下 20%–25% 只接急件。</li><li>如果 L 高、W 不长，先查“做完却不离开”的环节：等审批、等资源、等验收。</li></ol>
-<p>一周后只看两个数：在办数量有没有降、最慢那 10% 的工单有没有变快。</p>
-<h2><span class="num">七</span>今天的三道题</h2>
-<p><strong>为什么做</strong>：不是考试，是检查三件事——会不会算、会不会辨、会不会迁移。答完我按判分点记进 <code>FEEDBACK.md</code>，用来定下一期难度。</p>
-<p><strong>怎么答</strong>：用大白话，每题 1–3 句；不会就写“不会，卡在……”，这也算有效反馈。</p>
-<p><strong>怎么判</strong>：每题 2–3 个判分点；全中算对，中一半算半对，核心方向反了算错。3 题全对下一期 L3，2 题对保持 L2，0–1 题下一期 L1。</p>
-<h3>第 1 题 · 计算</h3>
-<p>已知：单窗口，活儿来得忽多忽少；每件活平均用时不变；窗口“忙的时间占比”从 75% 升到 93.75%。</p>
-<p>问：平均排队时间约变成原来的几倍？</p>
-<p>答题格式：把“忙的时间 ÷ 闲的时间”各算一次，再算后者是前者的几倍。</p>
-<p>这题在考：忙闲比变化后，排队时间怎么放大。三步都对算对；只写对“忙÷闲”算半对。</p>
-<h3>第 2 题 · 辨错</h3>
-<p>有人说：“把团队人均利用率拉到 95%，产出就接近最大，值得。”</p>
-<p>问：这句话最关键漏了什么？</p>
-<p>A. 只看到产出增加，没看到越接近满负荷，排队时间涨得越陡 B. 只算了人力成本，没算培训成本 C. 任务时长假设固定，所以排队不会变 D. 高估了到达波动，实际到达很均匀</p>
-<p>答题格式：选字母 + 一句话理由。</p>
-<p>这题在考：为什么“95% 忙”不等于“接近最高产出”。选对并说出“越满，排队越陡”算对；只选对字母算半对。</p>
-<h3>第 3 题 · 诊断</h3>
-<p>已知：每天新增 10 张工单，平均 6 天结单。下面用到的规律是：在办 = 每天新增 × 平均停留天数。</p>
-<p>问：①在办工单理论上是多少？②如果实际在办 90 张，写一个能解释差额的原因，并说明它属于哪类：A. 实际停留时间变长；B. 统计口径把已结单未关闭也算进在办；C. 短期到达/结单波动。</p>
-<p>答题格式：① 算式 + 结果；② 一句原因 + A/B/C。</p>
-<p>这题在考：“在办 = 每天新增 × 平均停留天数”怎么用，以及实际数据对不上时怎么排查。①对、②自洽算对；只算对①算半对。</p>
-<details class="fold"><summary>答案与判分点（答完再看）</summary><div class="fold-body"><p><strong>Q1</strong> 5 倍。忙闲比：0.75/0.25 = 3；0.9375/0.0625 = 15；15 ÷ 3 = 5。判分点：①写出“忙÷闲”；②两个值 3 与 15；③比值 5。</p>
-<p><strong>Q2</strong> A。判分点：①选 A；②理由提到越接近满负荷，等待时间按“忙÷闲”放大、涨得越陡；③补一个会让 95% 更危险的条件：到达成簇、任务大小差异大或下游阻塞。</p>
-<p><strong>Q3</strong> ①60 张（10 × 6）。②例如：平均停留变成约 9 天（90 ÷ 10），属 A；或已结单未关闭也被算进在办，属 B；或短期到达/结单不稳定造成积压，属 C。判分点：①60 张；②原因自洽并标对 A/B/C。</p></div></details>
-<hr class="rule">
-<p>参考来源（2026-12-24 实测可达）：</p>
-<ol><li>John D. C. Little, <em>A Proof for the Queuing Formula: L = λW</em>, Operations Research, 1961. https://fisherp.scripts.mit.edu/wordpress/wp-content/uploads/2015/11/ContentServer.pdf</li><li>Michael G. Kay, <em>System Performance Estimation</em>（VUT 公式讲义）. https://mgkay.github.io/ise754f26/1-introduction/1-intr-3.html</li><li>Erik Bernhardsson, <em>Waiting time, load factor, and queueing theory</em>, 2018. https://erikbern.com/2018/03/27/waiting-time-load-factor-and-queueing-theory.html</li><li>Jean-Christophe Van den Schrieck, Zeynep Akşin &amp; Philippe Chevalier, <em>Peakedness-Based Staffing for Call Center Outsourcing</em>, Production and Operations Management, 2014. https://research.dial.uclouvain.be/bitstreams/6f1a3117-6e7f-4145-9994-2b1b31dbbcef/download</li><li>Nathan R. Hoot et al., <em>Forecasting Emergency Department Crowding: A Discrete Event Simulation</em>, Annals of Emergency Medicine, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC7252622/</li></ol>
-<div class="foot">本文为「认知拓展」每日一篇的页面版，正文与答案同源于归档 Markdown。页面不含个人信息与内部路径，可直接对外分享。</div>
+<p>一周后只看两个数：在办数量有没有降、最慢那 10% 的工单有没有变快。</p></article>
 </main>
 
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
 <div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
-</body>
-</html>
+</body></html>

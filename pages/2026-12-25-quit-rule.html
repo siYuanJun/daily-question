@@ -1,49 +1,91 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>什么时候该停：退出条件不是感觉，是「状态 + 日期」</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="通用">
+<meta name="level" content="">
+<title>什么时候该停：退出条件不是感觉，是「状态 + 日期」 · 每天一问</title>
 <style>
-:root{--paper:#F4F0E6;--ink:#12110F;--rust:#B23A2E;--olive:#6E675C;--line:rgba(20,20,20,.14)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
- font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
- padding:0 0 56px}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-header{padding:24px 18px 14px;border-bottom:3px solid var(--ink)}
-.kicker{font-size:12px;letter-spacing:.16em;color:var(--olive);font-weight:700}
-header h1{font-size:24px;line-height:1.32;margin:8px 0 0}
-main{padding-top:6px}
-h1{font-size:23px;line-height:1.35;margin:22px 0 10px}
-h2{font-size:17px;margin:26px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
-h2 .num{color:var(--rust);font-weight:800;margin-right:6px}
-h3{font-size:15.5px;margin:18px 0 8px;color:#443E35}
-p{margin:0 0 13px}
-strong{font-weight:800}
-em{font-style:italic}
-a{color:var(--rust);word-break:break-all}
-code{background:#EBE4D6;padding:1px 5px;border-radius:2px;font-size:14px;
- font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-pre{background:#FFFDF7;border:1px solid #D8CEBA;padding:12px;overflow:auto;font-size:13px;line-height:1.6}
-blockquote{margin:14px 0;padding:10px 14px;background:#F8F4EA;border-left:3px solid var(--olive);font-size:15px;color:#333}
-ul,ol{padding-left:22px;margin:0 0 14px}
-li{margin:5px 0}
-hr.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
-.tw{overflow-x:auto;margin:14px 0}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
-th,td{border:1px solid #D8CEBA;padding:7px 9px;text-align:left;vertical-align:top}
-th{background:#EBE4D6;font-weight:800}
-details.fold{border:1px solid #D8CEBA;background:#F8F4EA;padding:10px 13px;margin:14px 0}
-details.fold summary{cursor:pointer;font-weight:800;color:var(--rust)}
-details.fold .fold-body{margin-top:8px;font-size:15px}
-sup.ref{color:var(--olive);font-weight:700;font-size:11px;padding-left:1px}
-.foot{margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:#544E45}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:4px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.opt .mk{margin-left:auto;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;padding-top:4px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
 </style>
-<script>
-window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']]},svg:{fontCache:'global'}};
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <!-- dq-theme -->
 <style id="dq-theme">
 /* 与首页共用一套令牌：纸、墨、朱红、细线 */
@@ -84,20 +126,20 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 .dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
 .dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
   font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
-</head>
-<body>
+</head><body>
 <!-- dq-theme -->
 <div class="dq-bar"></div>
 <div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.25 · 通用</span></div>
 
-<header>
-  <div class="wrap">
-    <div class="kicker">认知拓展</div>
-    <h1>什么时候该停：退出条件不是感觉，是「状态 + 日期」</h1>
-  </div>
-</header>
 <main class="wrap">
-<blockquote>线别：通用线（提问训练）<br>日期：2026-12-25<br>本期基准：Annie Duke 退出法则（kill criteria）<br>图：第 1 张 https://aka.doubaocdn.com/s/spgEH74s7i ｜ 第 2 张 https://aka.doubaocdn.com/s/zEUAAVRVJi ｜ 第 3 张 https://aka.doubaocdn.com/s/6HVjPDiOeB<br>风格：vintage_newspaper（旧报纸半调）｜主角：beret_observer（贝雷帽、耳后夹铅笔、格纹外套）</blockquote>
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 通用</b></div>
+  <h1>什么时候该停：退出条件不是感觉，是「状态 + 日期」</h1>
+  <p class="lede">线别：通用线（提问训练）</p>
+  <div class="meta-row"><span class="chip hot">通用</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">「再试一次」算不算一个决策？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>算，只要还在往前走</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>不算，除非写清「什么状态 + 哪一天」</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>看老板同不同意继续投入</span></button></div><div class="why"><b>答案 B · 为什么</b><p>退出条件 = 一个可量化的状态 + 一个检验日期。缺这两样，「再试试」只是拖延换了说法。</p></div></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">连续换了几种解法都没用，先问什么？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>是不是该换更强的模型</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>这些失败是不是同一类，是否都指向上游</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>要不要再加人</span></button></div><div class="why"><b>答案 B · 为什么</b><p>几次失败如果是同一类，换解法等于重复交学费；如果都指向上游，问题根本不在你换的那一层。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">多个因素一起变，结果能归功于某个人吗？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>能，看谁最努力</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>能，看谁的 KPI 涨得最多</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>不能，只能算整体效果</span></button></div><div class="why"><b>答案 C · 为什么</b><p>多个变量同时变，只能算整体。把整体归给单点，是叙事需要，不是因果证据。</p></div></div></section>
+<article class="body"><blockquote>线别：通用线（提问训练）<br>日期：2026-12-25<br>本期基准：Annie Duke 退出法则（kill criteria）<br>图：第 1 张 https://aka.doubaocdn.com/s/spgEH74s7i ｜ 第 2 张 https://aka.doubaocdn.com/s/zEUAAVRVJi ｜ 第 3 张 https://aka.doubaocdn.com/s/6HVjPDiOeB<br>风格：vintage_newspaper（旧报纸半调）｜主角：beret_observer（贝雷帽、耳后夹铅笔、格纹外套）</blockquote>
 <h2><span class="num">一</span>本期基准</h2>
 <div class="tw"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>基准</td><td>退出条件（kill criteria）——Annie Duke，决策研究</td></tr><tr><td>判据原话意思</td><td>退出条件 = 一个可量化的状态 + 一个检验日期；事前写下才算条件，事后补的不算</td></tr><tr><td>直链</td><td>https://behavioralscientist.org/annie-duke-quit-mental-models-to-help-you-cut-your-losses/</td></tr><tr><td>补充</td><td>https://www.annieduke.com/terrified-of-small-bets/</td></tr><tr><td>可达性</td><td>两条均 curl 实测 200（2026-12-25）</td></tr></tbody></table></div>
 <p>三题分别落在它的三个面：<strong>假设</strong>（该不该继续投）、<strong>边界</strong>（什么算触发）、<strong>证据</strong>（结果能不能当证据）。</p>
@@ -108,34 +150,28 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 <ul><li>钩子：什么时候认输？</li><li>局面条：方案跑了三个月没起色，会上没人提停</li><li>选项：A. 再给三个月试试？／B. 当初说好什么情况下停？／C. 谁负责这个项目？／D. 预算还剩多少？</li><li>对照条：不问：再烧三个月 ｜ 问了：提前定好退出线</li></ul>
 <h3>第 3 张 · 证据</h3>
 <ul><li>钩子：涨的是谁的功劳？</li><li>局面条：三个改动一起上线，指标涨了两成</li><li>选项：A. 涨了多少？／B. 二十个点算多吗？／C. 三个改动，能分开验吗？／D. 什么时候上线的？</li><li>对照条：不问：功劳归给方案 ｜ 问了：拆开验谁在起作用</li></ul>
-<h2><span class="num">三</span>【本期答案】</h2>
-<p>【第 1 张 · 答案】 正解：B 为什么是它：它把「不行」拆成一个可归类的失败类型；分类结果直接决定该不该换模型——错在同一类，说明问题在上游，换解法是往错的方向加注。 另外三个为什么不行：</p>
-<ul><li>A 只肯在时间上让步，没有判定内容，等于把停下来无限推迟。</li><li>C 是成本问题，只影响换不换得起，不影响换完有没有用。</li><li>D 方向对但不够：它解释的是上一次为什么没效果，是事后复盘，推不出这一次该不该换。</li></ul>
-<p>可复用判据：连续换了几次解法都没用，先问失败是不是同一类；同类失败指向上游，不指向解法。 凭据：Annie Duke 退出法则，https://behavioralscientist.org/annie-duke-quit-mental-models-to-help-you-cut-your-losses/ （curl 200）</p>
-<p>【第 2 张 · 答案】 正解：B 为什么是它：它问的是退出条件本身——一个可量化的状态加一个检验日期；有这两样才能当场判断该不该停，没有就只剩情绪和面子。 另外三个为什么不行：</p>
-<ul><li>A 把停的时点往后挪一格，仍然没有状态定义，等于没有条件。</li><li>C 是事后追责，划清谁的责任，不产生「什么时候停」的判据。</li><li>D 问的是还能撑多久，是资源余量，不是触发条件。</li></ul>
-<p>可复用判据：没有「什么状态 + 哪一天」这两样，任何「再试试」都不是决策，是拖延。 凭据：Annie Duke 退出法则，同上；补充 https://www.annieduke.com/terrified-of-small-bets/ （curl 200）</p>
-<p>【第 3 张 · 答案】 正解：C 为什么是它：三个改动同时上线，结果无法单独归因；先问能不能分开验，才知道涨的部分该记在谁头上，也才知道下一步该给谁加资源。 另外三个为什么不行：</p>
-<ul><li>A 只关心涨幅大小，是结果本身，不解决「谁带来的」。</li><li>B 方向对但不够：二十个点算不算多取决于基线，回答了仍然分不出功劳。</li><li>D 只能排除季节性等外部因素，范围太窄，解释不了内部三个改动。</li></ul>
-<p>可复用判据：多个因素一起变，结果只能算整体，不能算某一个人的功劳。 凭据：Annie Duke 退出法则，同上；结果不等于决策质量的部分见 https://www.annieduke.com/terrified-of-small-bets/ （curl 200）</p>
-<h2><span class="num">四</span>评论区置顶话术（可直接复制）</h2>
-<p><strong>第 1 张</strong></p>
-<blockquote>正解是 B。连续换解法都没用的时候，该问的不是「再换哪个」，而是「错的那些是不是同一类」——同类失败指向上游，不指向解法。</blockquote>
-<p><strong>第 2 张</strong></p>
-<blockquote>正解是 B。退出条件得是一个状态加一个日期，而且事前写；只有「再试试」，就等于没有条件。</blockquote>
-<p><strong>第 3 张</strong></p>
-<blockquote>正解是 C。几个改动一起上的时候，涨了也只能算整体的，分不出是谁的功劳，先拆开验。</blockquote>
-<h2><span class="num">五</span>【发布文案 · 一次复制整段】</h2>
-<p>我们习惯问「还要不要继续」，很少问「当初到底说好什么算失败」。 没有可量化的状态和一个日期，「再试试」就不是决策，是拖延。 这三张是一组：先看错在哪一类，再定什么时候停，最后看涨的那部分能不能算谁的功劳。 顺序错了，前一步的结论会把后一步带偏。 你的答案是哪个字母？评论区说字母 + 理由。</p>
-<p>第 1 张：正解 B。连续换解法都没用的时候，该问的不是「再换哪个」，而是「错的那些是不是同一类」——同类失败指向上游，不指向解法。</p>
-<p>第 2 张：正解 B。退出条件得是一个状态加一个日期，而且事前写；只有「再试试」，就等于没有条件。</p>
-<p>第 3 张：正解 C。几个改动一起上的时候，涨了也只能算整体的，分不出是谁的功劳，先拆开验。</p>
-<p>#先问哪一句 #提问力 #决策质量 #沉没成本 #复盘方法</p>
 <h2><span class="num">七</span>参考</h2>
-<ol><li>Annie Duke, <em>Quit: The Mental Models That Help You Cut Your Losses</em>, Behavioral Scientist. https://behavioralscientist.org/annie-duke-quit-mental-models-to-help-you-cut-your-losses/</li><li>Annie Duke, <em>Terrified of Small Bets</em>, annieduke.com. https://www.annieduke.com/terrified-of-small-bets/</li></ol>
-<div class="foot">本文为「认知拓展」每日一篇的页面版，正文与答案同源于归档 Markdown。页面不含个人信息与内部路径，可直接对外分享。</div>
+<ol><li>Annie Duke, <em>Quit: The Mental Models That Help You Cut Your Losses</em>, Behavioral Scientist. https://behavioralscientist.org/annie-duke-quit-mental-models-to-help-you-cut-your-losses/</li><li>Annie Duke, <em>Terrified of Small Bets</em>, annieduke.com. https://www.annieduke.com/terrified-of-small-bets/</li></ol></article>
 </main>
 
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
 <div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
-</body>
-</html>
+</body></html>

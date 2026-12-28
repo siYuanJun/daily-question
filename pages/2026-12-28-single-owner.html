@@ -1,65 +1,90 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>共同负责，就是没人负责 · 认知拓展 2026-12-28</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="通用">
+<meta name="level" content="">
+<title>共同负责，就是没人负责 · 每天一问</title>
 <style>
-:root{
-  --paper:#F4F0E6; --ink:#12110F; --rust:#B23A2E; --olive:#6E675C;
-  --soft:#e7dcc6; --line:#12110F1f;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  padding:0 0 56px;
-}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-header{padding:26px 18px 14px;border-bottom:3px solid var(--ink)}
-.kicker{font-size:12px;letter-spacing:.18em;color:var(--olive);font-weight:700}
-h1{font-size:26px;line-height:1.3;margin:8px 0 10px;letter-spacing:.01em}
-.oneline{background:var(--ink);color:var(--paper);padding:12px 14px;border-radius:2px;font-size:15px;line-height:1.6}
-.why{margin-top:12px;font-size:14px;color:#3a3a3a}
-.badge{display:inline-block;font-size:12px;border:1px solid var(--ink);padding:1px 7px;border-radius:99px;margin-right:6px}
-section{padding:22px 0;border-bottom:1px dashed var(--line)}
-h2{font-size:17px;margin:0 0 10px;letter-spacing:.02em}
-h2 .num{color:var(--rust);font-weight:800;margin-right:6px}
-p{margin:0 0 12px}
-.lead{font-weight:700}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
-.grid4 div{background:#F8F4EA;border-left:3px solid var(--rust);padding:8px 10px;font-size:14px}
-.grid4 b{display:block;font-size:12px;color:var(--olive);letter-spacing:.06em}
-.fail{border:2px solid var(--ink);padding:12px 14px;background:#F8F4EA;margin-bottom:10px}
-.fail .t{font-weight:800;margin-bottom:4px}
-.fail .t i{font-style:normal;color:var(--rust);margin-right:6px}
-/* 题目卡 */
-.qcard{border:2px solid var(--ink);background:#F8F4EA;padding:14px;margin:14px 0}
-.qmeta{font-size:12px;letter-spacing:.08em;color:var(--olive);font-weight:700;margin-bottom:6px}
-.qtext{font-weight:800;margin-bottom:10px}
-.opt{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.5;
-  background:#fff;border:1.5px solid #b9ac92;border-radius:2px;padding:10px 12px;margin:8px 0;cursor:pointer;color:var(--ink)}
-.opt:active{transform:scale(.995)}
-.opt.sel{border-color:var(--rust);box-shadow:inset 0 0 0 1px var(--rust)}
-.opt.ok{background:#e8eedd;border-color:var(--olive);font-weight:700}
-.opt.bad{background:#f7e2d6;border-color:var(--rust)}
-.opt[disabled]{cursor:default}
-.submit{font:inherit;font-weight:800;background:var(--ink);color:var(--paper);border:0;padding:11px 18px;border-radius:2px;margin-top:4px}
-.exp{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
-.exp.show{display:block}
-.exp .h{font-weight:800;color:var(--rust)}
-.exp ul{padding-left:18px;margin:8px 0}
-.exp li{margin:4px 0}
-.score{font-size:13px;color:var(--olive);margin-top:8px}
-details{border:1px solid #D8CEBA;background:#F8F4EA;padding:10px 12px;margin:12px 0}
-summary{cursor:pointer;font-weight:700}
-pre{white-space:pre-wrap;word-break:break-word;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;
-  background:#FFFDF7;border:1px solid #D8CEBA;padding:12px;margin:8px 0;max-height:320px;overflow:auto}
-.copy{font:inherit;font-size:13px;font-weight:700;background:var(--olive);color:#fff;border:0;padding:7px 12px;border-radius:2px}
-.copy.done{background:var(--rust)}
-a{color:var(--rust)}
-.foot{font-size:13px;color:#544E45}
-.tag{display:inline-block;font-size:12px;background:#eee3cd;padding:2px 8px;border-radius:99px;margin:2px 4px 2px 0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:4px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.opt .mk{margin-left:auto;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;padding-top:4px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
 </style>
 <!-- dq-theme -->
 <style id="dq-theme">
@@ -101,352 +126,65 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 .dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
 .dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
   font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
-</head>
-<body>
+</head><body>
 <!-- dq-theme -->
 <div class="dq-bar"></div>
 <div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.28 · L1 · 通用</span></div>
 
-<header>
-  <div class="wrap">
-    <div class="kicker">认知拓展 · 2026-12-28 · <span id="lvl">L1</span></div>
-    <h1>共同负责，就是没人负责</h1>
-    <div class="oneline">一份文件里只要出现「共同」「配合」「协商解决」，出事那天就找不到人。</div>
-    <div class="why">为什么此刻有用：你手上大概率有一份正在推进的分工或合同。签字前花二十分钟改几个词，比事后追三个月便宜。<br><span class="badge">上次未作答，难度按住</span><span class="badge">通用线</span></div>
-  </div>
-</header>
-
 <main class="wrap">
-
-<section>
-  <h2><span class="num">1</span>场景：一句「共同把关」，把渗水拖了三个月</h2>
-  <p>装修报价单尾页写着「水电与泥瓦由双方共同把关，出现问题协商解决」，销售口头说「你放心，我们全包」。你签了。</p>
-  <p>三个月后卫生间渗水。泥瓦说水电没做好，水电说泥瓦破坏了防水层，项目经理说「我在协调」。你手里只有一句「共同把关」。</p>
-  <div class="grid4">
-    <div><b>谁受益</b>公司可以把责任摊薄</div>
-    <div><b>谁受损</b>你先垫返工费</div>
-    <div><b>瓶颈在哪</b>验收签字权在谁手上</div>
-    <div><b>什么算成功</b>漏水后 24 小时内有人必须到场，名字在纸上，迟到有罚则</div>
-  </div>
-</section>
-
-<section>
-  <h2><span class="num">2</span>反直觉判断</h2>
-  <p class="lead">不是问「写没写清」，是问「写没写成人」。</p>
-  <p>大多数人拿到这种文件，问的是「这条能不能写清楚一点」「能不能加个质保」。</p>
-  <p>真正该问的是另一层：<b>出事那天，谁是那个必须到场的具体人？他不到场，付什么代价？</b>写清楚是文字问题，落到人是结构问题。文字再细，只要主体写的是「双方」，责任就没有主人。</p>
-</section>
-
-<section>
-  <h2><span class="num">3</span>反向知识：三个失效点</h2>
-  <div class="fail"><div class="t"><i>①</i>隐藏假设</div>以为「写清责任」等于「责任会落地」。但「双方」不是人，是一种关系；人越多，每个人感到的责任越少。</div>
-  <div class="fail"><div class="t"><i>②</i>边界条件</div>共同负责不是处处都坏。判断质量类任务（两双眼睛看同一份方案）它能减少单点偏见；结果承诺类任务（谁在几点交什么）它必坏。</div>
-  <div class="fail"><div class="t"><i>③</i>证据缺口</div>签完怎么知道真有人负责？三样：他有没有否决权、有没有被追过、有没有为此付出过代价。都没有，「负责人」只是头衔。</div>
-</section>
-
-<section>
-  <h2><span class="num">4</span>案例：一个人在场 vs 五个人在场</h2>
-  <p>正例：综述复述那个经典实验——独自在场的人几乎都会出手，而处于五人小组中的参与者，只有 <b>62%</b> 出手。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6099971/" target="_blank" rel="noopener">[综述]</a> 同一件事，多四个人在场，出手比例掉了近四成。综述把原因归成三条：责任分散（人越多每人感到的责任越少）、评价顾虑（怕帮错被人看笑话）、多元无知（没人动，就判断这不是急事）。</p>
-  <p>反例不是「人多必然坏」，而是「人多且没指定人」才坏。同一篇综述指出：当旁观者彼此认识时，这种失助会减弱（引 Fischer 等 2011 元分析，作者标注为间接证据）。效应消失的条件不是人变少，而是关系变具体。同一段还写到消防与急救现场的做法——只允许受过训练的人上前，受训学员被排除在外。不是不信群众，是必须有人被指定。</p>
-</section>
-
-  <h2><span class="num">5</span>跨领域同构：开源仓库与连带责任</h2>
-  <p><b>同构</b>：开源仓库最常出现的一句话是「应该有人修一下」，然后三个月没人动；同一个问题一旦被 assign 给某个账号，通常一周内就有动静。机制一样——责任要落到可指认的主体上。</p>
-  <p><b>不同构</b>：法律上的「连带责任」看着也是「共同」，但它故意不要求谁主动担，而是保证债权人能挑任意一个来追。「共同」在合同里有时是武器，不是疏忽；区别在它有没有给出追责入口——你能告谁、按第几条告。</p>
-</section>
-
-<section>
-  <h2><span class="num">6</span>你先问 3 个问题</h2>
-  <p>主训练是提问，不是答题：下面每题给四个「问法」，选你最想先问的那一句，选完立刻给解释。三题取平均分。</p>
-
-  <div class="qcard" id="q1">
-    <div class="qmeta">第 1 题 · 假设 · 单选</div>
-    <div class="qtext">合同写「双方共同把关」，漏水后互相推。你先问哪一句？</div>
-    <div class="opts"></div>
-    <div class="exp"></div>
-  </div>
-
-  <div class="qcard" id="q2">
-    <div class="qmeta">第 2 题 · 边界 · 单选</div>
-    <div class="qtext">五个人都说「我来配合」，交付前夜没人动。你先问哪一句？</div>
-    <div class="opts"></div>
-    <div class="exp"></div>
-  </div>
-
-  <div class="qcard" id="q3">
-    <div class="qmeta">第 3 题 · 证据 · 多选（选了就提交，多勾算错）</div>
-    <div class="qtext">供应商说「从没出过事」，催你签独家。哪些问法能拿到可核查的证据？</div>
-    <div class="opts"></div>
-    <button class="submit" id="sub3">提交这道多选</button>
-    <div class="exp"></div>
-  </div>
-
-  <div class="score" id="score">当前得分：—</div>
-</section>
-
-<section>
-  <h2><span class="num">7</span>三张提问卡提示词（复制即用）</h2>
-  <p>木刻版画风格，三张共用主角「贝雷帽观察者」，只给提示词，不出图。</p>
-  <details><summary>第 1 张 · 假设</summary><pre id="p1"></pre><button class="copy" data-t="p1">复制</button></details>
-  <details><summary>第 2 张 · 边界</summary><pre id="p2"></pre><button class="copy" data-t="p2">复制</button></details>
-  <details><summary>第 3 张 · 证据</summary><pre id="p3"></pre><button class="copy" data-t="p3">复制</button></details>
-  <details><summary>本期答案（三张的正解与判据）</summary>
-    <p><b>第 1 张：B。</b>只有它把「关系」换成「人」。A 只是把话说细、没换主体；C 问资历无关；D 质保管事后赔偿，管不了谁到场。</p>
-    <p><b>第 2 张：A。</b>问「什么时候这套不成立」逼出边界。B 是态度呼吁；C 可能只是再开一次没人负责的会；D 是事后追责且没指认到人。</p>
-    <p><b>第 3 张：B（及同类的「要记录」问法）。</b>「从没出事」不可证伪，要换成次数、赔付、时间。</p>
-  </details>
-</section>
-
-<section>
-  <h2><span class="num">8</span>发布物料（一整段可复制）</h2>
-  <pre id="pub"></pre><button class="copy" data-t="pub">复制</button>
-</section>
-
-<section>
-  <h2>本期基准</h2>
-  <p><b>领导力准则（Amazon 公开的招聘与考核准则）</b><br>判据：这份准则里 Owner 条原话是「Leaders are owners… They never say "that's not my job."」——判断一个安排是不是 owner 制，就看能不能指出「谁」，而不是「哪些人」。三题分别落在：这份「共同」能否落成一个人（假设）／什么情况必须收权（边界）／拿什么证明他真在负责（证据）。<br><a href="https://www.amazon.jobs/content/en/our-workplace/leadership-principles" target="_blank" rel="noopener">打开准则原文</a></p>
-</section>
-
-<section class="foot">
-  <h2>参考来源</h2>
-  <p>[1] Amazon Leadership Principles — <a href="https://www.amazon.jobs/content/en/our-workplace/leadership-principles" target="_blank" rel="noopener">amazon.jobs</a></p>
-  <p>[2] Hortensius, R., &amp; de Gelder, B. (2018). From Empathy to Apathy: The Bystander Effect Revisited. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6099971/" target="_blank" rel="noopener">PMC 开放全文</a>（含独处在场 vs 五人组 62%、三条机制、熟人环境减弱、只允许受训者上前）</p>
-  <p style="margin-top:14px">答完把分数告诉我（或直接说「我选了什么」），我会记进 <code>archive/FEEDBACK.md</code>，下一次的难度按最近两次结果调。</p>
-</section>
-
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 通用</b></div>
+  <h1>共同负责，就是没人负责</h1>
+  
+  <div class="meta-row"><span class="chip hot">通用</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">合同里写「双方共同负责」，先问哪一句？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>违约金是多少</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>出事那天谁是必须到场的具体人，不到场付什么代价</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>这份合同是谁起草的</span></button></div><div class="why"><b>答案 B · 为什么</b><p>「共同负责」在结构上等于无人负责。要把它变成可执行的责任，只有落到具体人加具体后果。</p></div></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">「写清楚」要写到什么程度，才不是文字游戏？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>措辞更严谨、用词更专业</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>责任落到具体主体，且后果可执行</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>律师看过并盖章</span></button></div><div class="why"><b>答案 B · 为什么</b><p>文字细不细不重要，主体是否唯一、后果是否可执行才重要。没有后果的责任，只是修辞。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">判断一份分工文件靠不靠得住，看哪条？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>有没有出现「共同」「配合」「协商解决」这类词</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>篇幅够不够长、看起来专不专业</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>每个动作后面有没有单一责任人和验收签字权</span></button></div><div class="why"><b>答案 C · 为什么</b><p>「共同」「配合」是免责词，越多越模糊。真正靠得住的文件，每个动作都能指到一个名字和一个签字权。</p></div></div></section>
+<article class="body"><p>【认知拓展 · 2026-12-28 · L1】</p>
+<p><strong>本期一句话</strong>：一份文件里只要出现「共同」「配合」「协商解决」，出事那天就找不到人。</p>
+<p><strong>为什么此刻有用</strong>：你手上大概率有一份正在推进的分工或合同。签字前花二十分钟改几个词，比事后追三个月便宜。</p>
+<blockquote>难度说明：上次提问未作答，难度按住，本期走 L1（补缝）。</blockquote>
+<hr class="rule">
+<h2>1 场景：一句「共同把关」，把渗水拖了三个月</h2>
+<p>装修报价单尾页写着「水电与泥瓦由双方共同把关，出现问题协商解决」，销售口头说「你放心，我们全包」。你签了。</p>
+<p>三个月后卫生间渗水。泥瓦说水电没做好，水电说泥瓦破坏了防水层，项目经理说「我在协调」。你手里只有一句「共同把关」。</p>
+<p>签之前该先花二十分钟弄清四件事：<strong>谁受益</strong>（装修公司可以把责任摊薄）、<strong>谁受损</strong>（你先垫返工费）、<strong>瓶颈在哪</strong>（验收签字权在谁手上）、<strong>什么算成功</strong>（漏水后 24 小时内有一个人必须到场，名字写在纸上，迟到有罚则）。</p>
+<h2>2 反直觉判断：不是问「写没写清」，是问「写没写成人」</h2>
+<p>大多数人拿到这种文件，问的是「这条能不能写清楚一点」「能不能加个质保」。</p>
+<p>真正该问的是另一层：<strong>出事那天，谁是那个必须到场的具体人？他不到场，付什么代价？</strong></p>
+<p>写清楚是文字问题，落到人是结构问题。文字再细，只要主体写的是「双方」，责任就没有主人。</p>
+<h2>3 反向知识：三个失效点</h2>
+<p><strong>隐藏假设</strong>：以为「写清责任」等于「责任会落地」。但「双方」不是人，是一种关系；人越多，每个人感到的责任越少。<sup class="ref">2</sup></p>
+<p><strong>边界条件</strong>：共同负责不是处处都坏。在「判断质量」类任务里（两双眼睛看同一份方案）它能减少单点偏见；在「结果承诺」类任务里（谁在几点把什么东西交出来）它必坏。</p>
+<p><strong>证据缺口</strong>：签完怎么知道真有人负责？看三件事——他有没有否决权、他有没有被追过、他有没有为此付出过代价。三样都没有，「负责人」只是个头衔。</p>
+<h2>4 案例：一个人在场 vs 五个人在场</h2>
+<p>正例：综述复述那个经典实验——独自在场的人几乎都会出手，而处于五人小组中的参与者，只有 <strong>62%</strong> 出手。<sup class="ref">2</sup> 同一件事，多四个人在场，出手比例掉了近四成。综述把原因归成三条：责任分散（人越多每人感到的责任越少）、评价顾虑（怕帮错被人看笑话）、多元无知（没人动，就判断这不是急事）。<sup class="ref">2</sup></p>
+<p>反例不是「人多必然坏」，而是「人多且没指定人」才坏：同一篇综述指出，当旁观者彼此认识时，这种失助会减弱（引 Fischer 等 2011 的元分析，作者标注为间接证据）。<sup class="ref">2</sup> 效应消失的条件不是人变少，而是关系变具体。同一段还写到消防与急救现场的做法——只允许受过训练的人上前，受训学员被排除在外。不是不信群众，是必须有人被指定。</p>
+<h2>5 跨领域同构：开源仓库与连带责任</h2>
+<p>同构：开源仓库里最常见的一句话是「应该有人修一下」，然后三个月没人动；同一个问题一旦被 assign 给某个账号，通常一周内就有动静。机制是同一个——责任要落到可指认的主体上。</p>
+<p>不同构：法律上的「连带责任」看着也是「共同」，但它故意不要求谁主动担，而是保证债权人能挑任意一个来追。<strong>「共同」在合同里有时是武器，不是疏忽</strong>；区别在于它有没有给出追责入口——你能告谁、按第几条告。</p>
+<h2>参考来源</h2>
+<p><sup class="ref">1</sup> Amazon Leadership Principles（Owner 条原文）：https://www.amazon.jobs/content/en/our-workplace/leadership-principles <sup class="ref">2</sup> Hortensius, R., &amp; de Gelder, B. (2018). From Empathy to Apathy: The Bystander Effect Revisited. <em>Current Directions in Psychological Science</em>. 开放全文：https://pmc.ncbi.nlm.nih.gov/articles/PMC6099971/ （含独处在场 vs 五人组 62% 的复述、三条机制、熟人环境减弱效应、只允许受训者上前的现场做法）</p>
+<blockquote>本期按完整配置运行；知识库索引已查（无同主题文档），归档 30 天内无同主题。</blockquote></article>
 </main>
 
 <script>
-const Q = [
-  {
-    id:'q1', multi:false, answer:['B'],
-    opts:[
-      ['A','这条能不能写细点','方向对，但只是把话说细，主体还是「双方」，责任仍没落点。'],
-      ['B','出事那天谁必须到场','把关系换成可指认的人，后面所有追责才有落点。正解。'],
-      ['C','你们干过多少年','问资历，跟这次渗水无关。'],
-      ['D','能不能加个质保期','质保管事后赔偿，管不了「出事那天谁到场」。']
-    ],
-    why:'判据：主体不是人名，责任就没有落点。',
-    ref:'依据 · 亚马逊领导力准则'
-  },
-  {
-    id:'q2', multi:false, answer:['A'],
-    opts:[
-      ['A','什么情况必须一人拍板','问出边界条件，才知道何时该收权到一个人。正解。'],
-      ['B','大家能不能上点心','态度呼吁，不产生规则。'],
-      ['C','要不要开个会同步','流程动作，可能只是再开一次没人负责的会。'],
-      ['D','出问题算谁的','仍是「哪些人」层面，且发生在事后。']
-    ],
-    why:'判据：多人都说「配合」时，先定什么情况下必须一个人拍板。',
-    ref:'依据 · 亚马逊领导力准则'
-  },
-  {
-    id:'q3', multi:true, answer:['B'],
-    opts:[
-      ['A','你们客户都有谁','名单本身不说明履约表现，拿不到事故与赔付的数据。'],
-      ['B','出过几次事、怎么赔的有记录吗','次数与赔付可查可核，是证据。正解。'],
-      ['C','能不能再便宜点','价格谈判，换不来证据。'],
-      ['D','合同能不能签三年','期限越长，证据缺口放大越久，签得越久越吃亏。']
-    ],
-    why:'判据：凡是「从没出过问题」，都要换成「出过几次、怎么赔的」。证据题只要一条能落地，多勾一个就多一份噪音，所以本道多选正解只有一个。',
-    ref:'依据 · 亚马逊领导力准则'
-  }
-];
-
-const scores = {q1:null,q2:null,q3:null};
-
-function renderQ(q){
-  const box=document.getElementById(q.id);
-  const wrap=box.querySelector('.opts');
-  wrap.innerHTML='';
-  q.opts.forEach(([k,txt])=>{
-    const b=document.createElement('button');
-    b.className='opt'; b.type='button'; b.dataset.k=k;
-    b.innerHTML='<b>'+k+'.</b> '+txt;
-    b.onclick=()=> onPick(q,b);
-    wrap.appendChild(b);
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
   });
-}
-
-function onPick(q,btn){
-  const box=document.getElementById(q.id);
-  if(q.multi){
-    btn.classList.toggle('sel');
-    return;
-  }
-  const k=btn.dataset.k;
-  box.querySelectorAll('.opt').forEach(x=>{
-    x.disabled=true;
-    x.classList.remove('sel');
-    if(q.answer.includes(x.dataset.k)) x.classList.add('ok');
-  });
-  if(!q.answer.includes(k)) btn.classList.add('bad');
-  const hit=q.answer.includes(k)?'1':'0';
-  scores[q.id]=(hit==='1')?1:0;
-  showExp(q, box, hit==='1'?'选对了':'这题的正解是 '+q.answer.join(''), k);
-  updateScore();
-}
-
-function showExp(q, box, verdict, pickedKey){
-  const exp=box.querySelector('.exp');
-  const items=q.opts.map(([k,txt,why])=>{
-    const tag=q.answer.includes(k)?'✅':'✗';
-    return '<li>'+tag+' <b>'+k+'.</b> '+txt+' —— '+why+'</li>';
-  }).join('');
-  exp.innerHTML='<div class="h">'+verdict+'</div><div>'+q.why+'</div><ul>'+items+'</ul><div class="score">'+q.ref+'</div>';
-  exp.classList.add('show');
-}
-
-document.getElementById('sub3').onclick=()=>{
-  const q=Q[2], box=document.getElementById('q3');
-  const picked=[...box.querySelectorAll('.opt.sel')].map(x=>x.dataset.k).sort();
-  if(!picked.length){ alert('先勾选至少一项，再提交'); return; }
-  const correct=q.answer.slice().sort();
-  const exact = picked.length===correct.length && picked.every((v,i)=>v===correct[i]);
-  const noWrong = picked.every(k=>correct.includes(k));
-  const sc = exact?1:(noWrong?0.5:0);
-  scores.q3=sc;
-  box.querySelectorAll('.opt').forEach(x=>{
-    x.disabled=true;
-    if(correct.includes(x.dataset.k)) x.classList.add('ok');
-    if(picked.includes(x.dataset.k) && !correct.includes(x.dataset.k)) x.classList.add('bad');
-  });
-  document.getElementById('sub3').style.display='none';
-  const verdict = exact?'全对（1 分）':(noWrong?'漏选（0.5 分）':'含错选（0 分）');
-  showExp(q, box, verdict, null);
-  updateScore();
-};
-
-function updateScore(){
-  const done=['q1','q2','q3'].filter(k=>scores[k]!==null);
-  if(!done.length){ document.getElementById('score').textContent='当前得分：—'; return; }
-  const avg=done.reduce((s,k)=>s+scores[k],0)/done.length;
-  document.getElementById('score').textContent='当前得分：'+avg.toFixed(2)+'（已答 '+done.length+'/3；全对 1 / 漏选 0.5 / 选错 0）';
-}
-
-Q.forEach(renderQ);
-
-document.querySelectorAll('.copy').forEach(btn=>{
-  btn.onclick=async()=>{
-    const t=document.getElementById(btn.dataset.t).innerText;
-    try{ await navigator.clipboard.writeText(t); btn.textContent='已复制'; btn.classList.add('done'); setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done')},1400); }
-    catch(e){ const r=document.createRange(); r.selectNodeContents(document.getElementById(btn.dataset.t)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); btn.textContent='已复制'; }
-  };
 });
-
-const P1 = `你是一位中文杂志视觉编辑，请生成一张 9:16 竖版中文"提问卡"，用于自媒体图文，读者只看这张图就能参与。
-
-【固定骨架】
-- 画幅 1080×1920；顶部和底部各留 15% 安全区。
-- 左上角小徽标："第 1 张 / 共 3 张 · 假设"；徽标右侧一行极小灰字："依据 · 亚马逊领导力准则"。
-- 顶部钩子标题（12 字内，大字两行内）：共同，就是没人
-- 钩子下方局面条（≤20 字）：合同写双方共同把关，漏水后互推
-- 中部视觉隐喻区（不超过画面 35%）：两只空椅子被一条红绳拴在一起，绳子中间打了一个结，结上写着"共同"；不画完整办公室。
-- 下半部题字板（浅色底、粗边框）：第一行大字"你先问哪一句？"；四个选项：
-  A. 这条能不能写细点
-  B. 出事那天谁必须到场
-  C. 你们干过多少年
-  D. 能不能加个质保期
-  选项每条不超过 18 个汉字；答案、解析、对错标记不放进图里。
-- 题字板最底部一条对照条（深色底反白字，左右竖线分隔）："不问：签字即认账 ｜ 问了：揪出必须到场的人"
-- 底部固定引导："评论区答字母 + 理由"
-
-【本期随机风格】
-风格族：木刻版画（linocut_woodcut）
-色板：米白 #F4F0E6、炭黑 #12110F、赭橙 #B23A2E、橄榄绿 #6E675C
-质感：木刻刀痕、粗粝印刷纹理、边缘不平的色块
-标题字体：木刻感粗标题，笔画带刀刻缺口但仍须清晰
-主角（三张共用，特征固定）：贝雷帽观察者——瘦削、戴贝雷帽、耳朵上夹着铅笔、格纹外套、歪头看
-本张布局：三段直排（顶部大钩子，中部视觉隐喻，底部整块题字板）
-
-【画面文字】逐字为：第 1 张 / 共 3 张；依据 · 亚马逊领导力准则；共同，就是没人；合同写双方共同把关，漏水后互推；你先问哪一句？；A 这条能不能写细点；B 出事那天谁必须到场；C 你们干过多少年；D 能不能加个质保期；不问：签字即认账 ｜ 问了：揪出必须到场的人；评论区答字母 + 理由
-
-【硬约束】
-- 所有中文必须清晰准确、无乱码；文字大、对比高，手机小图可读。
-- 题字板、选项、对照条压在纯色或半透明底板上，背景不干扰文字。
-- 不出现答案、解析、对错标记、二维码、水印、品牌 logo。
-- 不要企业广告感、柔光写实、米色办公室、赛博朋克、霓虹、机器人、发光大脑。`;
-
-const P2 = `你是一位中文杂志视觉编辑，请生成一张 9:16 竖版中文"提问卡"，用于自媒体图文，读者只看这张图就能参与。
-
-【固定骨架】
-- 画幅 1080×1920；顶部和底部各留 15% 安全区。
-- 左上角小徽标："第 2 张 / 共 3 张 · 边界"；徽标右侧一行极小灰字："依据 · 亚马逊领导力准则"。
-- 顶部钩子标题（12 字内，大字两行内）：五个配合，零个负责
-- 钩子下方局面条（≤20 字）：五人都说来配合，交付前夜没人动
-- 中部视觉隐喻区（不超过画面 35%）：五只手从画面边缘伸向墙上一枚老式拨杆开关，指尖都悬在半空，开关上落满灰；不画会议室全景。
-- 下半部题字板（浅色底、粗边框）：第一行大字"你先问哪一句？"；四个选项：
-  A. 什么情况必须一人拍板
-  B. 大家能不能上点心
-  C. 要不要开个会同步
-  D. 出问题算谁的
-  答案、解析、对错标记不放进图里。
-- 题字板最底部对照条（深色底反白字，左右竖线分隔）："不问：五人都说配合 ｜ 问了：知道何时必须收权"
-- 底部固定引导："评论区答字母 + 理由"
-
-【本期随机风格】
-风格族：木刻版画（linocut_woodcut）
-色板：米白 #F4F0E6、炭黑 #12110F、赭橙 #B23A2E、橄榄绿 #6E675C
-质感：木刻刀痕、粗粝印刷纹理、边缘不平的色块
-标题字体：木刻感粗标题，笔画带刀刻缺口但仍须清晰
-主角（三张共用，特征固定）：贝雷帽观察者——瘦削、戴贝雷帽、耳朵上夹着铅笔、格纹外套、歪头看
-本张布局：票券边框（整张像一张票券/卡牌，粗边框、四角有胶带或铆钉，隐喻居中，题字板在底部）
-
-【画面文字】逐字为：第 2 张 / 共 3 张；依据 · 亚马逊领导力准则；五个配合，零个负责；五人都说来配合，交付前夜没人动；你先问哪一句？；A 什么情况必须一人拍板；B 大家能不能上点心；C 要不要开个会同步；D 出问题算谁的；不问：五人都说配合 ｜ 问了：知道何时必须收权；评论区答字母 + 理由
-
-【硬约束】
-- 所有中文必须清晰准确、无乱码；文字大、对比高，手机小图可读。
-- 题字板、选项、对照条压在纯色或半透明底板上。
-- 不出现答案、解析、对错标记、二维码、水印、品牌 logo。
-- 不要企业广告感、柔光写实、米色办公室、赛博朋克、霓虹、机器人、发光大脑。`;
-
-const P3 = `你是一位中文杂志视觉编辑，请生成一张 9:16 竖版中文"提问卡"，用于自媒体图文，读者只看这张图就能参与。
-
-【固定骨架】
-- 画幅 1080×1920；顶部和底部各留 15% 安全区。
-- 左上角小徽标："第 3 张 / 共 3 张 · 证据"；徽标右侧一行极小灰字："依据 · 亚马逊领导力准则"。
-- 顶部钩子标题（12 字内，大字两行内）：「从没出事」不算证据
-- 钩子下方局面条（≤20 字）：供应商说从未出事，催你签独家
-- 中部视觉隐喻区（不超过画面 35%）：墙上挂一块巨大的空白奖状，落款处只有一枚模糊印章，没有日期；桌上摊着合同。
-- 下半部题字板（浅色底、粗边框）：第一行大字"你先问哪一句？"；四个选项：
-  A. 你们客户都有谁
-  B. 出过几次事、怎么赔的有记录吗
-  C. 能不能再便宜点
-  D. 合同能不能签三年
-  答案、解析、对错标记不放进图里。
-- 题字板最底部对照条（深色底反白字，左右竖线分隔）："不问：听「从没出事」 ｜ 问了：拿到可核查记录"
-- 底部固定引导："评论区答字母 + 理由"
-
-【本期随机风格】
-风格族：木刻版画（linocut_woodcut）
-色板：米白 #F4F0E6、炭黑 #12110F、赭橙 #B23A2E、橄榄绿 #6E675C
-质感：木刻刀痕、粗粝印刷纹理、边缘不平的色块
-标题字体：木刻感粗标题，笔画带刀刻缺口但仍须清晰
-主角（三张共用，特征固定）：贝雷帽观察者——瘦削、戴贝雷帽、耳朵上夹着铅笔、格纹外套、歪头看
-本张布局：大符号压底（一个巨大的问号做背景，隐喻叠在中部，题字板在底部）
-
-【画面文字】逐字为：第 3 张 / 共 3 张；依据 · 亚马逊领导力准则；「从没出事」不算证据；供应商说从未出事，催你签独家；你先问哪一句？；A 你们客户都有谁；B 出过几次事、怎么赔的有记录吗；C 能不能再便宜点；D 合同能不能签三年；不问：听「从没出事」 ｜ 问了：拿到可核查记录；评论区答字母 + 理由
-
-【硬约束】
-- 所有中文必须清晰准确、无乱码；文字大、对比高，手机小图可读。
-- 题字板、选项、对照条压在纯色或半透明底板上；问号符号不得盖住文字区。
-- 不出现答案、解析、对错标记、二维码、水印、品牌 logo。
-- 不要企业广告感、柔光写实、米色办公室、赛博朋克、霓虹、机器人、发光大脑。`;
-
-const PUB = `装修合同上写着「双方共同把关」，漏水后三个月没人认账。共同负责这四个字，是责任的坟。第 1 张问「共同」背后那个人在哪；第 2 张问五个人都说配合时，什么时候必须收权；第 3 张问「从没出过事」这句话能不能当证据。三张看完，你会多问一句：出事那天，谁必须到场？
-
-第 1 张：正解 B。判据——主体不是人名，责任就没有落点。
-第 2 张：正解 A。判据——多人都说配合时，先定什么情况下必须一个人拍板。
-第 3 张：正解 B。判据——「从没出问题」要换成「出过几次、怎么赔的」。
-
-#先问哪一句 #共同负责 #责任分散 #合同避坑 #提问力 #职场沟通`;
-
-document.getElementById('p1').textContent=P1;
-document.getElementById('p2').textContent=P2;
-document.getElementById('p3').textContent=P3;
-document.getElementById('pub').textContent=PUB;
 </script>
 
 <div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
-</body>
-</html>
+</body></html>

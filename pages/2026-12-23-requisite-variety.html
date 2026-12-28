@@ -1,49 +1,91 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>规则越加越多，系统还是崩：必要多样性定律</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="通用">
+<meta name="level" content="">
+<title>规则越加越多，系统还是崩：必要多样性定律 · 每天一问</title>
 <style>
-:root{--paper:#F4F0E6;--ink:#12110F;--rust:#B23A2E;--olive:#6E675C;--line:rgba(20,20,20,.14)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
- font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
- padding:0 0 56px}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-header{padding:24px 18px 14px;border-bottom:3px solid var(--ink)}
-.kicker{font-size:12px;letter-spacing:.16em;color:var(--olive);font-weight:700}
-header h1{font-size:24px;line-height:1.32;margin:8px 0 0}
-main{padding-top:6px}
-h1{font-size:23px;line-height:1.35;margin:22px 0 10px}
-h2{font-size:17px;margin:26px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
-h2 .num{color:var(--rust);font-weight:800;margin-right:6px}
-h3{font-size:15.5px;margin:18px 0 8px;color:#443E35}
-p{margin:0 0 13px}
-strong{font-weight:800}
-em{font-style:italic}
-a{color:var(--rust);word-break:break-all}
-code{background:#EBE4D6;padding:1px 5px;border-radius:2px;font-size:14px;
- font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-pre{background:#FFFDF7;border:1px solid #D8CEBA;padding:12px;overflow:auto;font-size:13px;line-height:1.6}
-blockquote{margin:14px 0;padding:10px 14px;background:#F8F4EA;border-left:3px solid var(--olive);font-size:15px;color:#333}
-ul,ol{padding-left:22px;margin:0 0 14px}
-li{margin:5px 0}
-hr.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
-.tw{overflow-x:auto;margin:14px 0}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
-th,td{border:1px solid #D8CEBA;padding:7px 9px;text-align:left;vertical-align:top}
-th{background:#EBE4D6;font-weight:800}
-details.fold{border:1px solid #D8CEBA;background:#F8F4EA;padding:10px 13px;margin:14px 0}
-details.fold summary{cursor:pointer;font-weight:800;color:var(--rust)}
-details.fold .fold-body{margin-top:8px;font-size:15px}
-sup.ref{color:var(--olive);font-weight:700;font-size:11px;padding-left:1px}
-.foot{margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:#544E45}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:4px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.opt .mk{margin-left:auto;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;padding-top:4px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
 </style>
-<script>
-window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']]},svg:{fontCache:'global'}};
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <!-- dq-theme -->
 <style id="dq-theme">
 /* 与首页共用一套令牌：纸、墨、朱红、细线 */
@@ -84,19 +126,20 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 .dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
 .dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
   font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
-</head>
-<body>
+</head><body>
 <!-- dq-theme -->
 <div class="dq-bar"></div>
 <div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.23 · L2 · 通用</span></div>
 
-<header>
-  <div class="wrap">
-    <div class="kicker">2026-12-23 · L2 进阶 · 控制论</div>
-    <h1>规则越加越多，系统还是崩：必要多样性定律</h1>
-  </div>
-</header>
 <main class="wrap">
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 通用</b></div>
+  <h1>规则越加越多，系统还是崩：必要多样性定律</h1>
+  
+  <div class="meta-row"><span class="chip hot">通用</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">agent 面对 8 类工单、只有 3 条处理路径。现在新增 8 类工单、路径不变，先算哪一步？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>先把模型换成更大的，能力上去了自然能覆盖</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>先算不可控结果的下界：状态数 16 减路径 3，缺口是 13</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>先把日志补全，出了问题好复盘</span></button></div><div class="why"><b>答案 B · 为什么</b><p>多样性守恒大过努力：V(O) ≥ V(D) − V(R)。路径不变、状态翻倍，缺口就从 5 变成 13——先算缺口，再谈买什么。</p></div></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">「SOP 写得足够细，就能覆盖任何现场」，这句话错在哪？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>错在页数太多，一线根本不会看</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>错在细则再多，如果最终只落在少数几种动作上，调节能力一点没变</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>错在现场人员不配合执行</span></button></div><div class="why"><b>答案 B · 为什么</b><p>调节能力看的是「可区分动作」的数量，不是文档条数。SOP 再细，若最后只有「过/不过」两种动作，多样性原封不动穿过去。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">有人说「我们加了 37 条规则，问题解决了」。判断这句话，先要哪条证据？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>规则的条数，37 条够不够多</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>这些规则是谁写的、评审过没有</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>加规则前后，不可控结果的发生分布有没有真的变</span></button></div><div class="why"><b>答案 C · 为什么</b><p>条数是投入，分布才是结果。只看条数，等于用工作量证明能力——这正是多样性理论警告的那种自证。</p></div></div></section>
+<article class="body"><p><strong>2026-12-23 · L2 进阶 · 控制论</strong></p>
 <h2><span class="num">一</span>一个你不会陌生的现场</h2>
 <p>你给客户交付一套 agent 流程，第一版 12 步，跑通了三个现场。第四个现场一来：数据源没有统一时间戳，两个必填字段是空的，用户还会在流程跑到一半时改需求。</p>
 <p>你开始加规则。字段为空走 A 分支，时间戳缺失先补默认值，需求变更回退到第 3 步。两周后规则变成 37 条，某个组合仍然出错。你的直觉是：还差一条。</p>
@@ -125,19 +168,31 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 <p>下周就能动的三件事：</p>
 <ol><li><strong>给 agent 编排加一层准入。</strong> 输入先过模板或 schema，把开放文本收敛成有限字段。这是 attenuate，最便宜，也最容易被跳过。</li><li><strong>把规则清单换成状态机加兜底出口。</strong> 数一数你有几种真正不同的处理路径，而不是数文档有多少行。路径之外的一切，交给一个明确的兜底动作，而不是第 38 条规则。</li><li><strong>KJui 组件库收一收 props。</strong> 每多一个布尔开关，调用方的组合状态翻一倍，测试矩阵和文档也跟着翻。这不是"灵活"，是把多样性推给了使用者。</li></ol>
 <p>一句判断口诀：<strong>先问我能不能不让它进来，再问我能不能多一种应对，最后才问我能不能多写一条规则。</strong></p>
-<h2><span class="num">七</span>今天的三道题</h2>
-<p><strong>Q1（预测）</strong> 某工单 agent 目前面对 8 类工单，只有 3 种处理路径。加入 8 类新工单后路径不变，不可控结果的下界怎么变？要把它压回原来的水平，路径数至少要到多少？</p>
-<p><strong>Q2（辨错）</strong> 有人说："只要 SOP 写得足够细，任何现场都能覆盖。"这句话错在哪？</p>
-<p><strong>Q3（迁移）</strong> 你给团队定了"所有需求必须过 PRD 评审"来应对需求乱变。用必要多样性分析：这属于 amplify 还是 attenuate？它在什么条件下会失效？</p>
-<hr class="rule">
 <h2>来源</h2>
 <ol><li>W. Ross Ashby, <em>Requisite Variety and Its Implications for the Control of Complex Systems</em>, 1958. <a href="https://pespmc1.vub.ac.be/books/AshbyReqVar.pdf" target="_blank" rel="noopener">PDF</a></li><li>The Ostroms on self-governance: the importance of cybernetics, <em>Journal of Institutional Economics</em>, 2024. <a href="https://www.cambridge.org/core/journals/journal-of-institutional-economics/article/ostroms-on-selfgovernance-the-importance-of-cybernetics/65B9EA5959AF74C33449CF64C9ACB533" target="_blank" rel="noopener">Cambridge Core</a></li><li>The Vibe Paradox: What EEG Reveals About Your Brain When Vibe Coding, arXiv:2611.02087, 2026. <a href="https://arxiv.org/abs/2611.02087" target="_blank" rel="noopener">arXiv</a></li><li>Agent Cybernetics Is the Missing Science of Foundation Agents, arXiv:2605.10754, 2026. <a href="https://arxiv.org/abs/2605.10754" target="_blank" rel="noopener">arXiv</a></li></ol>
 <details class="fold"><summary>答案与判分点（答完再看）</summary><div class="fold-body"><p><strong>Q1</strong> 参考答案：按状态数计，\(V(D)\) 从 8 变 16，\(V(R)=3\) 不变，不可控结果的下界由 \(8-3=5\) 变成 \(16-3=13\)。要回到 5，需要 \(V(R)=16-5=11\)，即至少 11 种可区分的处理路径。 判分点：① 用 \(V(O) \geq V(D)-V(R)\) 且以状态数（非比特）计算得 13；② 反解出 11；③ 说明"新增 ticket 类型而不新增路径"等于把负担全推给结果。</p>
 <p><strong>Q2</strong> 参考答案：错在三处。一是 \(V(R)\) 取决于可区分状态数而非条目数，SOP 再细，若最终只落在少数几种动作上，调节能力没变；二是缺"调节器必须是系统模型"这一条，没有对现场类型的建模，细则仍是盲调；三是忽略了 attenuate——收窄输入比无限细化 SOP 便宜得多。 判分点：① 指出"条数≠多样性"；② 指出缺少对干扰的建模/信息；③ 指出还有降低输入多样性这条更优路径（答出两点即可算对）。</p>
-<p><strong>Q3</strong> 参考答案：属于 attenuate——把需求的表达收敛到固定模板与固定字段，减少进入开发侧的多样性。失效条件：评审自身只有"过/不过"一种可区分状态，而需求变异的类型多于评审能区分的类型时，评审退化成盖章，多样性原封不动穿过去。 判分点：① 判定为 attenuate；② 指出评审侧也需要多样性（分类评审路径、不同评审人）；③ 给出失效条件与"多样性穿透"的机制解释。</p></div></details>
-<div class="foot">本文为「认知拓展」每日一篇的页面版，正文与答案同源于归档 Markdown。页面不含个人信息与内部路径，可直接对外分享。</div>
+<p><strong>Q3</strong> 参考答案：属于 attenuate——把需求的表达收敛到固定模板与固定字段，减少进入开发侧的多样性。失效条件：评审自身只有"过/不过"一种可区分状态，而需求变异的类型多于评审能区分的类型时，评审退化成盖章，多样性原封不动穿过去。 判分点：① 判定为 attenuate；② 指出评审侧也需要多样性（分类评审路径、不同评审人）；③ 给出失效条件与"多样性穿透"的机制解释。</p></div></details></article>
 </main>
 
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
 <div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
-</body>
-</html>
+</body></html>

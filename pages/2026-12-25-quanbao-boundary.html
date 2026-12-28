@@ -1,49 +1,91 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>“全包”是最贵的两个字</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="通用">
+<meta name="level" content="">
+<title>“全包”是最贵的两个字 · 每天一问</title>
 <style>
-:root{--paper:#F4F0E6;--ink:#12110F;--rust:#B23A2E;--olive:#6E675C;--line:rgba(20,20,20,.14)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
- font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
- padding:0 0 56px}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-header{padding:24px 18px 14px;border-bottom:3px solid var(--ink)}
-.kicker{font-size:12px;letter-spacing:.16em;color:var(--olive);font-weight:700}
-header h1{font-size:24px;line-height:1.32;margin:8px 0 0}
-main{padding-top:6px}
-h1{font-size:23px;line-height:1.35;margin:22px 0 10px}
-h2{font-size:17px;margin:26px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
-h2 .num{color:var(--rust);font-weight:800;margin-right:6px}
-h3{font-size:15.5px;margin:18px 0 8px;color:#443E35}
-p{margin:0 0 13px}
-strong{font-weight:800}
-em{font-style:italic}
-a{color:var(--rust);word-break:break-all}
-code{background:#EBE4D6;padding:1px 5px;border-radius:2px;font-size:14px;
- font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-pre{background:#FFFDF7;border:1px solid #D8CEBA;padding:12px;overflow:auto;font-size:13px;line-height:1.6}
-blockquote{margin:14px 0;padding:10px 14px;background:#F8F4EA;border-left:3px solid var(--olive);font-size:15px;color:#333}
-ul,ol{padding-left:22px;margin:0 0 14px}
-li{margin:5px 0}
-hr.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
-.tw{overflow-x:auto;margin:14px 0}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
-th,td{border:1px solid #D8CEBA;padding:7px 9px;text-align:left;vertical-align:top}
-th{background:#EBE4D6;font-weight:800}
-details.fold{border:1px solid #D8CEBA;background:#F8F4EA;padding:10px 13px;margin:14px 0}
-details.fold summary{cursor:pointer;font-weight:800;color:var(--rust)}
-details.fold .fold-body{margin-top:8px;font-size:15px}
-sup.ref{color:var(--olive);font-weight:700;font-size:11px;padding-left:1px}
-.foot{margin-top:34px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:#544E45}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:4px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.opt .mk{margin-left:auto;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.12em;padding-top:4px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
 </style>
-<script>
-window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']]},svg:{fontCache:'global'}};
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <!-- dq-theme -->
 <style id="dq-theme">
 /* 与首页共用一套令牌：纸、墨、朱红、细线 */
@@ -84,20 +126,20 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 .dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
 .dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
   font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
-</head>
-<body>
+</head><body>
 <!-- dq-theme -->
 <div class="dq-bar"></div>
 <div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.25 · L1 · 通用</span></div>
 
-<header>
-  <div class="wrap">
-    <div class="kicker">认知拓展 · 2026-12-25 · L1</div>
-    <h1>“全包”是最贵的两个字</h1>
-  </div>
-</header>
 <main class="wrap">
-<p>领域：建筑与装修｜六格主线：边界</p>
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 通用</b></div>
+  <h1>“全包”是最贵的两个字</h1>
+  
+  <div class="meta-row"><span class="chip hot">通用</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">客户说「这个价全包」，先问哪一句？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>能不能再便宜点</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>包到哪一步为止，超出部分怎么算</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>什么时候付款</span></button></div><div class="why"><b>答案 B · 为什么</b><p>「全包」没有边界就等于把解释权交出去。合同天生写不全，谁解释没写的部分，谁就赢——这叫剩余控制权。</p></div></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">「同档次品牌」这类模糊词，危险在哪？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>因为客户一定会砍价</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>因为它没有尺子，验收时谁来解释谁赢</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>因为采购流程会变复杂</span></button></div><div class="why"><b>答案 B · 为什么</b><p>模糊词不是客气，是留给对方的解释空间。你手上没有可对照的清单，就没法反驳「这就是同档次」。</p></div></div><div class="qc" data-ans="A"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">判断一份「全包」报价单的风险，哪条证据最硬？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>合同里对「包含／不包含」的清单，以及变更怎么计价</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>销售在饭桌上说的那句「放心，都给你包了」</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>这个客户以前的口碑</span></button></div><div class="why"><b>答案 A · 为什么</b><p>口头承诺不进合同，出事时无法主张。能落到纸面的只有清单和变更计价——这两样才是可执行的边界。</p></div></div></section>
+<article class="body"><p>【认知拓展 · 2026-12-25 · L1】 领域：建筑与装修｜六格主线：边界</p>
 <hr class="rule">
 <h2><span class="num">一</span>场景</h2>
 <p>装修公司给你一张报价单，末尾补了一句：「这个价全包，不会再加钱。」你问工期，对方说四十天，签完就开工。</p>
@@ -119,82 +161,28 @@ hr,.h{border-color:rgba(18,17,15,.15)}
 <h2><span class="num">五</span>跨领域同构</h2>
 <p>同一个失效模式在软件外包里长得一模一样：需求文档写「界面友好」，交付时就有了争议空间。</p>
 <p><strong>同构点</strong>：都是形容词顶替了可验证的标准。<strong>不同构点</strong>：装修的沉没成本更硬——墙拆了回不去；软件可以重写，贵，但改得动。</p>
-<h2><span class="num">六</span>你先问 3 个问题</h2>
-<p>回放：报价单写着「全包不加钱」，材料是「同档次品牌」，工期「具备施工条件后起算」。</p>
-<p>用大白话写 3 个问题。不会写就写「不会，卡在……」，这也算有效反馈。</p>
-<h2><span class="num">七</span>示范问题与判分</h2>
-<details class="fold"><summary>先写完再展开</summary><div class="fold-body"><p><strong>三个风险点</strong></p>
-<p>① 边界：哪些项目不算「全包」 ② 解释权：模糊词（同档次、国标、具备条件）由谁定义 ③ 证据：口头承诺有没有落纸，工期从哪天算</p>
-<p><strong>示范问法</strong></p>
-<ol><li>报价单里哪些项目不在「全包」范围内？能列一份清单吗？</li></ol>
-<p>（为什么值钱：把「全包」从形容词变成可核对的表，边界当场清楚。）</p>
-<ol><li>「同档次品牌」由谁认定？能不能现在就写死品牌和型号？</li></ol>
-<p>（为什么值钱：解释权一旦归对方，验收时你就没有尺子。）</p>
-<ol><li>四十天从哪天开始算？超期按什么标准赔？</li></ol>
-<p>（为什么值钱：起算点和违约代价，是唯一能约束拖延的两样东西。）</p>
-<p><strong>判分</strong></p>
-<ul><li>命中且能继续追问 = 1 分</li><li>只问「靠谱吗」「会不会加钱」= 0.5 分</li><li>三个问题都在问对方人品 = 0 分</li></ul>
-<p><strong>下次先问这一句</strong>：这件事里，哪个词没有被定义？</p></div></details>
-<hr class="rule">
-<h2>今日提问卡提示词（9:16，三张）</h2>
-<p>风格抽签：撕纸拼贴｜牛皮纸 + 墨黑 + 番茄红 + 灰蓝｜撕纸毛边、旧报纸碎片、半调网点、胶带固定｜粗黑体配剪贴字块｜主角为丸子头女孩（丸子头、眼神锐利、蓝色工装、一根手指指向前方）。</p>
-<pre>【今日提问卡 1/3 · 9:16】
-类型：假设
-事务片段：装修公司说这个价全包，不会再加钱。
-问题：你先问哪一句？
-选项：A. 总共多少钱？；B. 哪些项目不算在全包里？；C. 你们干了多少年？；D. 能不能再便宜点？
-视觉钩子：一个写着“全包”的纸箱，箱底是开的，东西正往下漏
-视觉隐喻：纸箱四面封好，唯独底面没封，钉子、油漆、瓷砖从底下漏出去
-人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向箱底
-画面场景：旧报纸拼贴的工作台，纸箱在中间，四周散落剪报碎片
-构图：大符号压底——背景一个巨大问号，纸箱叠在中部，题字板压在底部
-风格：撕纸拼贴，牛皮纸底、撕纸毛边、半调网点、胶带固定的边角
-色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89
-收益条：答完你能得到：判断这句承诺能信几分
-系列版式：左上角「第 1 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条
-画面文字：左上角徽标「第 1 张 / 共 3 张 · 假设」；顶部钩子「全包，包到哪？」；下半部问题「你先问哪一句？」；选项「A. 总共多少钱？」「B. 哪些项目不算在全包里？」「C. 你们干了多少年？」「D. 能不能再便宜点？」；高亮收益条「答完你能得到：判断这句承诺能信几分」；底部引导「评论区答字母 + 理由」
-画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区
-评论区引导：看图选一句，说说你为什么先问它</pre>
-<pre>【今日提问卡 2/3 · 9:16】
-类型：边界
-事务片段：健身房销售说这张年卡全国门店通用。
-问题：你先问哪一句？
-选项：A. 一年多少钱？；B. 全国哪些店真的能用？；C. 有没有教练带着练？；D. 能不能分期？
-视觉钩子：一张卡插进五个门，只有一个门开了
-视觉隐喻：一排五个门洞，卡片只刷开最左边那扇，其余四扇挂着“不参与”的小牌子
-人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向那四扇关着的门
-画面场景：撕纸拼出的门洞排列，地面是旧报纸碎片
-构图：对角线分区——隐喻在右上，题字板在左下，用粗斜线分开
-风格：撕纸拼贴，牛皮纸底、撕纸毛边、半调网点、胶带固定的边角
-色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89
-收益条：答完你能得到：判断“通用”到底通到哪
-系列版式：左上角「第 2 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条
-画面文字：左上角徽标「第 2 张 / 共 3 张 · 边界」；顶部钩子「全国通用，通几家？」；下半部问题「你先问哪一句？」；选项「A. 一年多少钱？」「B. 全国哪些店真的能用？」「C. 有没有教练带着练？」「D. 能不能分期？」；高亮收益条「答完你能得到：判断“通用”到底通到哪」；底部引导「评论区答字母 + 理由」
-画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区
-评论区引导：看图选一句，说说你为什么先问它</pre>
-<pre>【今日提问卡 3/3 · 9:16】
-类型：证据
-事务片段：培训班说学员就业率 95%。
-问题：你先问哪一句？
-选项：A. 学费多少？；B. 这 95% 的分母是多少人？；C. 老师是哪毕业的？；D. 能不能试听？
-视觉钩子：一个大饼图，95% 涂满颜色，饼图后面站着一群没被画进去的人
-视觉隐喻：饼图只画了回答过的人，没回答的人站在图外，影子落不进饼里
-人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向饼图外面那群影子
-画面场景：撕纸拼出的统计图表格纸，饼图居中，周围是剪报碎片
-构图：上分栏下整板——上部左边是饼图、右边是钩子，下部整块题字板
-风格：撕纸拼贴，牛皮纸底、撕纸毛边、半调网点、胶带固定的边角
-色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89
-收益条：答完你能得到：判断这个数字能不能当真
-系列版式：左上角「第 3 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条
-画面文字：左上角徽标「第 3 张 / 共 3 张 · 证据」；顶部钩子「95% 就业，谁没算？」；下半部问题「你先问哪一句？」；选项「A. 学费多少？」「B. 这 95% 的分母是多少人？」「C. 老师是哪毕业的？」「D. 能不能试听？」；高亮收益条「答完你能得到：判断这个数字能不能当真」；底部引导「评论区答字母 + 理由」
-画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区
-评论区引导：看图选一句，说说你为什么先问它</pre>
-<hr class="rule">
 <h2>参考来源</h2>
-<ol><li>Oliver Hart, <em>Incomplete Contracts and Control</em>, Prize Lecture, 2016. https://www.nobelprize.org/uploads/2018/06/hart-lecture.pdf</li><li>Daniel Kahneman, <em>Maps of Bounded Rationality: A Perspective on Intuitive Judgment and Choice</em>, Prize Lecture, 2002. https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf</li><li>Bent Flyvbjerg, <em>What You Should Know About Megaprojects, and Why: An Overview</em>, 2014. https://arxiv.org/abs/1409.0003</li></ol>
-<div class="foot">本文为「认知拓展」每日一篇的页面版，正文与答案同源于归档 Markdown。页面不含个人信息与内部路径，可直接对外分享。</div>
+<ol><li>Oliver Hart, <em>Incomplete Contracts and Control</em>, Prize Lecture, 2016. https://www.nobelprize.org/uploads/2018/06/hart-lecture.pdf</li><li>Daniel Kahneman, <em>Maps of Bounded Rationality: A Perspective on Intuitive Judgment and Choice</em>, Prize Lecture, 2002. https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf</li><li>Bent Flyvbjerg, <em>What You Should Know About Megaprojects, and Why: An Overview</em>, 2014. https://arxiv.org/abs/1409.0003</li></ol></article>
 </main>
 
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
 <div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
-</body>
-</html>
+</body></html>
