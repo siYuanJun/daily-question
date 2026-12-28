@@ -5,140 +5,324 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>每天一问 · 三分钟练一个别人不会问的问题</title>
 <meta name="description" content="每天一个反向知识 + 三道提问训练：不考记忆力，考你签字前、开会前、下单前先问哪一句。点选即出答案。">
+<meta name="theme-color" content="#F4F0E6">
+<meta property="og:title" content="每天一问 · 每天一个你当场答不上来的问题">
+<meta property="og:description" content="不背知识，只练一句：在签字、开会、下单之前，你先问哪一句。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23B23A2E'/%3E%3C/svg%3E">
+<script>document.documentElement.className+=' js';</script>
 <style>
-:root{--paper:#F2E9D8;--ink:#141414;--rust:#D96C2B;--olive:#6D7B4B}
+:root{
+  --paper:#F4F0E6;
+  --ink:#12110F;
+  --rust:#B23A2E;
+  --mut:#6E675C;
+  --hair:rgba(18,17,15,.15);
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
- font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-.wrap{max-width:680px;margin:0 auto;padding:0 20px}
-header{padding:44px 0 26px;border-bottom:3px solid var(--ink)}
-.brand{font-size:12px;letter-spacing:.22em;color:var(--olive);font-weight:800}
-h1{font-size:30px;line-height:1.3;margin:12px 0 10px;letter-spacing:-.01em}
-.sub{font-size:15px;color:#3a3a3a;margin:0}
-.pills{margin-top:14px}
-.pill{display:inline-block;font-size:12px;border:1px solid var(--ink);border-radius:99px;padding:2px 9px;margin:3px 6px 0 0}
-.today{margin:26px 0 6px;background:var(--ink);color:var(--paper);padding:22px 20px;border-radius:3px}
-.today .lead{font-size:12px;letter-spacing:.16em;color:#c9bda4;font-weight:800}
-.today h2{font-size:22px;line-height:1.35;margin:8px 0 8px}
-.today p{font-size:14.5px;color:#e7dcc6;margin:0 0 16px}
-.cta{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;font-weight:800;
- padding:11px 20px;border-radius:2px}
-.today .meta{font-size:12px;color:#a99c85;margin-top:12px}
-h3.sec{font-size:13px;letter-spacing:.14em;color:var(--olive);margin:32px 0 10px;font-weight:800}
-.row{display:block;text-decoration:none;color:inherit;padding:15px 0;border-bottom:1px solid rgba(20,20,20,.14)}
-.row .d{font-size:12px;color:var(--olive);font-weight:800;letter-spacing:.06em}
-.row .t{font-size:17.5px;font-weight:800;margin:3px 0 4px;line-height:1.4}
-.row .h{font-size:14px;color:#4a4a4a;line-height:1.55}
-.row .b{margin-top:7px;font-size:11px;font-weight:800;color:var(--rust)}
-.row .b .k{color:var(--olive);margin-left:8px}
-.row.hot .t::after{content:"新";font-size:10px;background:var(--rust);color:#fff;
- padding:1px 5px;border-radius:2px;margin-left:7px;vertical-align:3px}
-.how{margin:34px 0 10px;display:grid;gap:10px}
-.how div{background:#fff8ea;border-left:3px solid var(--olive);padding:11px 14px;font-size:14.5px}
-.how b{color:var(--rust)}
-footer{margin:34px 0 60px;padding-top:16px;border-top:3px solid var(--ink);font-size:13px;color:#4a4a4a}
-footer a{color:var(--rust)}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.72 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+.topbar{height:5px;background:var(--ink);position:relative;z-index:1}
+.topbar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:var(--rust)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ── 刊头 ── */
+.meta-bar{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:16px 0 12px;border-bottom:1px solid var(--hair);
+  font:600 10.5px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);
+}
+.meta-bar .l{display:flex;align-items:center;gap:9px}
+.sq{width:7px;height:7px;background:var(--rust);display:inline-block;flex:0 0 auto}
+.masthead{padding:34px 0 26px;border-bottom:3px solid var(--ink)}
+.kicker{font:700 11px/1.4 var(--sans);letter-spacing:.26em;color:var(--rust);text-transform:uppercase}
+h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(30px,6.6vw,50px);line-height:1.16;letter-spacing:-.02em;
+  margin:18px 0 0;
+}
+h1 .dot{display:inline-block;width:9px;height:9px;background:var(--rust);margin-left:6px;vertical-align:.32em}
+.lede{
+  font-size:15.5px;line-height:1.95;color:#443E35;margin:16px 0 0;max-width:33em;
+}
+.lede b{font-weight:700;color:var(--ink);box-shadow:inset 0 -.5em 0 rgba(178,58,46,.14)}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:20px 0 0;font-size:12px;color:var(--mut);letter-spacing:.02em}
+.facts span{display:flex;align-items:center;gap:6px}
+.facts span+span::before{content:"／";margin:0 10px;color:rgba(18,17,15,.28)}
+
+/* ── 今日 ── */
+.today{
+  position:relative;overflow:hidden;margin:34px 0 0;padding:30px 28px 26px;
+  background:var(--ink);color:var(--paper);
+}
+.today .vol{
+  font:700 10.5px/1 var(--mono);letter-spacing:.22em;color:var(--rust);
+  display:flex;align-items:center;gap:8px;
+}
+.today .vol i{width:22px;height:1px;background:var(--rust);display:inline-block}
+.today h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,4.4vw,28px);
+  line-height:1.4;margin:14px 0 10px;letter-spacing:-.01em;position:relative;z-index:1;
+}
+.today p{font-size:14px;line-height:1.8;color:#C9C0B0;margin:0 0 22px;position:relative;z-index:1;max-width:30em}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1;
+  background:var(--rust);color:#fff;text-decoration:none;
+  font:700 14.5px/1 var(--sans);letter-spacing:.02em;
+  padding:13px 22px;transition:background .18s ease;
+}
+.cta em{font-style:normal;transition:transform .22s ease}
+.cta:hover{background:#9C3126}
+.cta:hover em{transform:translateX(5px)}
+.today .meta{
+  margin-top:20px;padding-top:14px;border-top:1px solid rgba(244,240,230,.16);
+  font:500 11px/1.5 var(--mono);letter-spacing:.1em;color:#8C8375;
+}
+.wm{
+  position:absolute;right:-6px;bottom:-46px;z-index:0;
+  font-family:var(--serif);font-size:150px;line-height:1;color:rgba(244,240,230,.055);
+  letter-spacing:-.04em;user-select:none;
+}
+
+/* ── 往期 ── */
+.sec-h{
+  display:flex;align-items:baseline;gap:12px;
+  margin:46px 0 4px;padding-bottom:10px;border-bottom:3px solid var(--ink);
+}
+.sec-h .zh{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.02em}
+.sec-h .en{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--mut);letter-spacing:.1em}
+.sec-h .cnt{margin-left:auto;font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--mut)}
+.row{
+  position:relative;display:grid;grid-template-columns:52px 1fr 22px;gap:2px 14px;align-items:start;
+  padding:20px 0 18px;border-bottom:1px solid var(--hair);
+  text-decoration:none;color:inherit;transition:background .18s ease;
+}
+.row::before{
+  content:"";position:absolute;left:-24px;top:0;bottom:0;width:3px;background:var(--rust);
+  transform:scaleY(0);transform-origin:top;transition:transform .22s ease;
+}
+.row:hover{background:rgba(178,58,46,.045)}
+.row:hover::before{transform:scaleY(1)}
+.no{
+  font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--mut);
+  letter-spacing:.04em;padding-top:2px;transition:color .18s ease;
+}
+.row:hover .no{color:var(--rust)}
+.t{grid-column:2;font-size:17.5px;font-weight:700;line-height:1.5;letter-spacing:.005em;margin:0}
+.h{grid-column:2;font-size:13.5px;line-height:1.7;color:#544E45;margin:4px 0 0}
+.b{grid-column:2;display:flex;align-items:center;gap:10px;margin:9px 0 0;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.b i{font-style:normal;color:var(--rust)}
+.b .k{color:var(--mut);font-family:var(--sans);font-size:10.5px;letter-spacing:.06em}
+.arw{grid-column:3;grid-row:1;font-size:16px;color:rgba(18,17,15,.22);padding-top:1px;transition:color .18s ease,transform .2s ease}
+.row:hover .arw{color:var(--rust);transform:translateX(4px)}
+.row.newest .t::after{
+  content:"NEW";font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--rust);
+  border:1px solid var(--rust);padding:3px 4px;margin-left:8px;vertical-align:2px;display:inline-block;
+}
+.d{grid-column:2;font:600 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--mut);margin:0 0 6px}
+
+/* ── 三格 ── */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:44px 0 0}
+.how div{border-top:2px solid var(--ink);padding-top:12px}
+.how .hno{font:700 9.5px/1 var(--mono);letter-spacing:.16em;color:var(--rust)}
+.how h4{margin:9px 0 6px;font-family:var(--serif);font-size:15px;font-weight:600}
+.how p{margin:0;font-size:13px;line-height:1.8;color:#544E45}
+
+footer{
+  margin:52px 0 0;padding:20px 0 64px;border-top:1px solid var(--hair);
+  font-size:12px;line-height:1.9;color:var(--mut);
+}
+footer .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px;
+  font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rust)}
+
+/* ── 滚动渐显 ── */
+html.js .reveal{opacity:0;transform:translateY(12px)}
+html.js .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .cta,.cta em,.row,.arw,.no{transition:none!important}
+}
+
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .row{grid-template-columns:34px 1fr 16px;gap:2px 10px}
+  .row::before{left:-18px}
+  .t{font-size:16px}
+  .wm{font-size:104px;bottom:-30px}
+  .how{grid-template-columns:1fr;gap:20px}
+  .today{padding:24px 20px 22px}
+  .meta-bar{font-size:9.5px;letter-spacing:.1em}
+}
 </style>
 </head>
 <body>
+<div class="topbar"></div>
 <div class="wrap">
-<header>
-  <div class="brand">每天一问 · 认知拓展</div>
-  <h1>每天一个你当场答不上来的问题</h1>
-  <p class="sub">不背知识，只练一句：在签字、开会、下单之前，你先问哪一句。</p>
-  <div class="pills">
-    <span class="pill">三题·点选即出答案</span>
-    <span class="pill">读完约 3 分钟</span>
-    <span class="pill">不用注册</span>
-  </div>
-</header>
 
-  <section class="today">
-    <div class="lead">今天这一问</div>
+  <div class="meta-bar">
+    <span class="l"><span class="sq"></span>DAILY QUESTION — 每天一问</span>
+    <span>VOL. 011 · 2026.12.28</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">认知拓展 · 提问训练</div>
+    <h1>每天一个<br>你当场答不上来的问题<span class="dot"></span></h1>
+    <p class="lede">不背知识，只练一句：在<b>签字、开会、下单之前</b>，你先问哪一句。</p>
+    <div class="facts">
+      <span><span class="sq"></span>三题 · 点选即出答案</span>
+      <span>读完约 3 分钟</span>
+      <span>不用注册</span>
+    </div>
+  </header>
+
+  <section class="today reveal">
+    <div class="vol"><i></i>TODAY’S QUESTION · 今天这一问</div>
     <h2>共同负责，就是没人负责</h2>
     <p>「双方共同负责」= 出事那天找不到人。</p>
-    <a class="cta" href="pages/2026-12-28-single-owner.html" target="_blank" rel="noopener">开始答题 →</a>
-    <div class="meta">12月28日 · L1 · 三题，点选即出答案</div>
+    <a class="cta" href="pages/2026-12-28-single-owner.html" target="_blank" rel="noopener">开始答题 <em>&rarr;</em></a>
+    <div class="meta">2026.12.28 / L1 / 通用 / 三题，点选即出答案</div>
+    <div class="wm">011</div>
   </section>
 
-<h3 class="sec">往期问题</h3>
-    <a class="row hot" href="pages/2026-12-28-single-owner.html" target="_blank" rel="noopener">
-      <div class="d">12月28日</div>
-      <div class="t">共同负责，就是没人负责</div>
-      <div class="h">「双方共同负责」= 出事那天找不到人。</div>
-      <div class="b">L1<span class="k">通用</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-27-eta-optimism.html" target="_blank" rel="noopener">
-      <div class="d">12月27日</div>
-      <div class="t">导航说快 20 分钟，你晚到 8 分钟</div>
-      <div class="h">导航说快 20 分钟，你晚到 8 分钟：估算只取了一个样本。</div>
-      <div class="b">L2<span class="k">通用</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-26-role-fullstack-deploy.html" target="_blank" rel="noopener">
-      <div class="d">12月26日</div>
-      <div class="t">客户环境和你本地差多少</div>
-      <div class="h">「客户环境和你本地差多少？」</div>
-      <div class="b"><span class="k">岗位自查</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-26-role-fde-launch-ops.html" target="_blank" rel="noopener">
-      <div class="d">12月26日</div>
-      <div class="t">答错一条，面板帮不了你</div>
-      <div class="h">客户在群里甩来一张截图：「为什么它答的是旧口径？」架构师在旁边等你下结论。这一格考的不是你搭没搭起来，是你多久能说清错在四层里的</div>
-      <div class="b"><span class="k">岗位自查</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-25-role-lead-direction.html" target="_blank" rel="noopener">
-      <div class="d">12月25日</div>
-      <div class="t">停掉换模型那天，谁反对过</div>
-      <div class="h">「谁反对，你怎么处理？」</div>
-      <div class="b"><span class="k">岗位自查</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-25-role-launch-ops.html" target="_blank" rel="noopener">
-      <div class="d">12月25日</div>
-      <div class="t">上线后业务真的用了吗</div>
-      <div class="h">目标岗位：FDE 前沿部署工程师</div>
-      <div class="b"><span class="k">岗位自查</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-25-quit-rule.html" target="_blank" rel="noopener">
-      <div class="d">12月25日</div>
-      <div class="t">什么时候该停：退出条件不是感觉，是「状态 + 日期」</div>
-      <div class="h">该不该停不是感觉，是一条「状态 + 日期」。</div>
-      <div class="b"><span class="k">通用</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-25-quanbao-boundary.html" target="_blank" rel="noopener">
-      <div class="d">12月25日</div>
-      <div class="t">“全包”是最贵的两个字</div>
-      <div class="h">「这个价全包」——最贵的三个字就写在这里。</div>
-      <div class="b">L1<span class="k">通用</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-25-cognitive-load.html" target="_blank" rel="noopener">
-      <div class="d">12月25日</div>
-      <div class="t">为什么资料越全，对方越学不会：认知负荷的三笔账</div>
-      <div class="h">一次能装的新信息有上限；讲不清，学习就变成找信息。</div>
-      <div class="b">L2<span class="k">通用</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-24-utilization-cliff.html" target="_blank" rel="noopener">
-      <div class="d">12月24日</div>
-      <div class="t">为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖”</div>
-      <div class="h">忙到九成，吞吐只涨一点；再多一单，等待时间翻倍。</div>
-      <div class="b">L2<span class="k">通用</span></div>
-    </a>
-    <a class="row" href="pages/2026-12-23-requisite-variety.html" target="_blank" rel="noopener">
-      <div class="d">12月23日</div>
-      <div class="t">规则越加越多，系统还是崩：必要多样性定律</div>
-      <div class="h">规则从 12 条加到 37 条，系统还是崩；问题不在数量，在调节器这一侧。</div>
-      <div class="b">L2<span class="k">通用</span></div>
-    </a>
+  <div class="sec-h">
+    <span class="zh">往期问题</span>
+    <span class="en">Archive</span>
+    <span class="cnt">共 11 期</span>
+  </div>
+  <a class="row reveal newest" href="pages/2026-12-28-single-owner.html" target="_blank" rel="noopener">
+    <span class="no">01</span>
+    <span class="d">12.28</span>
+    <span class="t">共同负责，就是没人负责</span>
+    <span class="h">「双方共同负责」= 出事那天找不到人。</span>
+    <span class="b"><i>L1</i><span class="k">通用</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-27-eta-optimism.html" target="_blank" rel="noopener">
+    <span class="no">02</span>
+    <span class="d">12.27</span>
+    <span class="t">导航说快 20 分钟，你晚到 8 分钟</span>
+    <span class="h">导航说快 20 分钟，你晚到 8 分钟：估算只取了一个样本。</span>
+    <span class="b"><i>L2</i><span class="k">通用</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-26-role-fullstack-deploy.html" target="_blank" rel="noopener">
+    <span class="no">03</span>
+    <span class="d">12.26</span>
+    <span class="t">客户环境和你本地差多少</span>
+    <span class="h">「客户环境和你本地差多少？」</span>
+    <span class="b"><i></i><span class="k">岗位自查</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-26-role-fde-launch-ops.html" target="_blank" rel="noopener">
+    <span class="no">04</span>
+    <span class="d">12.26</span>
+    <span class="t">答错一条，面板帮不了你</span>
+    <span class="h">客户在群里甩来一张截图：「为什么它答的是旧口径？」架构师在旁边等你下结论。这一格考的不是你搭没搭起来，是你多久能说清错在四层里的</span>
+    <span class="b"><i></i><span class="k">岗位自查</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-25-role-lead-direction.html" target="_blank" rel="noopener">
+    <span class="no">05</span>
+    <span class="d">12.25</span>
+    <span class="t">停掉换模型那天，谁反对过</span>
+    <span class="h">「谁反对，你怎么处理？」</span>
+    <span class="b"><i></i><span class="k">岗位自查</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-25-role-launch-ops.html" target="_blank" rel="noopener">
+    <span class="no">06</span>
+    <span class="d">12.25</span>
+    <span class="t">上线后业务真的用了吗</span>
+    <span class="h">目标岗位：FDE 前沿部署工程师</span>
+    <span class="b"><i></i><span class="k">岗位自查</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-25-quit-rule.html" target="_blank" rel="noopener">
+    <span class="no">07</span>
+    <span class="d">12.25</span>
+    <span class="t">什么时候该停：退出条件不是感觉，是「状态 + 日期」</span>
+    <span class="h">该不该停不是感觉，是一条「状态 + 日期」。</span>
+    <span class="b"><i></i><span class="k">通用</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-25-quanbao-boundary.html" target="_blank" rel="noopener">
+    <span class="no">08</span>
+    <span class="d">12.25</span>
+    <span class="t">“全包”是最贵的两个字</span>
+    <span class="h">「这个价全包」——最贵的三个字就写在这里。</span>
+    <span class="b"><i>L1</i><span class="k">通用</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-25-cognitive-load.html" target="_blank" rel="noopener">
+    <span class="no">09</span>
+    <span class="d">12.25</span>
+    <span class="t">为什么资料越全，对方越学不会：认知负荷的三笔账</span>
+    <span class="h">一次能装的新信息有上限；讲不清，学习就变成找信息。</span>
+    <span class="b"><i>L2</i><span class="k">通用</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-24-utilization-cliff.html" target="_blank" rel="noopener">
+    <span class="no">10</span>
+    <span class="d">12.24</span>
+    <span class="t">为什么 90% 忙的团队反而更慢：排队论的“利用率悬崖”</span>
+    <span class="h">忙到九成，吞吐只涨一点；再多一单，等待时间翻倍。</span>
+    <span class="b"><i>L2</i><span class="k">通用</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
+  <a class="row reveal" href="pages/2026-12-23-requisite-variety.html" target="_blank" rel="noopener">
+    <span class="no">11</span>
+    <span class="d">12.23</span>
+    <span class="t">规则越加越多，系统还是崩：必要多样性定律</span>
+    <span class="h">规则从 12 条加到 37 条，系统还是崩；问题不在数量，在调节器这一侧。</span>
+    <span class="b"><i>L2</i><span class="k">通用</span></span>
+    <span class="arw">&rarr;</span>
+  </a>
 
-<div class="how">
-  <div><b>怎么玩</b>　点开一期，三道题都是「你先问哪一句」，选一个就给判据和逐项解释。</div>
-  <div><b>为什么这么练</b>　知识会忘，提问的习惯不会。每期只换场景，动作始终是六格：假设、边界、证据。</div>
-  <div><b>答完能拿到什么</b>　一句能直接说出口的问法，下次遇到同一个局面不用现想。</div>
-</div>
+  <div class="how reveal">
+    <div>
+      <div class="hno">01 / 怎么玩</div>
+      <h4>点开一期，选一个</h4>
+      <p>三道题都是「你先问哪一句」，选完立刻给判据和逐项解释，不用写答案。</p>
+    </div>
+    <div>
+      <div class="hno">02 / 为什么这么练</div>
+      <h4>知识会忘，习惯不会</h4>
+      <p>每期只换场景，动作始终是同一组：先问假设、再问边界、最后问证据。</p>
+    </div>
+    <div>
+      <div class="hno">03 / 答完拿到什么</div>
+      <h4>一句能直接说出口的话</h4>
+      <p>下次遇到同一个局面不用现想，照着说就行。</p>
+    </div>
+  </div>
 
-<footer>
-  每天更新一期，题目与判据同源，全部页面只留可迁移的局面，不含任何公司、项目与个人信息。<br>
-  仓库：<a href="https://github.com/siYuanJun/daily-question" target="_blank" rel="noopener">github.com/siYuanJun/daily-question</a>
-</footer>
+  <footer>
+    <div class="fb"><span>每天更新一期</span><span>题目与判据同源</span></div>
+    所有页面只保留可迁移的局面，不含任何公司、项目与个人信息。<br>
+    仓库：<a href="https://github.com/siYuanJun/daily-question" target="_blank" rel="noopener">github.com/siYuanJun/daily-question</a>
+  </footer>
+
 </div>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
