@@ -6,8 +6,8 @@
 <title>导航说快 20 分钟，你晚到 8 分钟</title>
 <style>
 :root{
-  --bg:#F6EEDB; --ink:#141210; --sub:#6B6259; --line:#DDD2B8;
-  --red:#D93A2B; --blue:#2B5FA8; --yellow:#F2C230; --card:#FFFDF6;
+  --bg:#F4F0E6; --ink:#12110F; --sub:#6E675C; --line:#DCD3C0;
+  --red:#B23A2E; --blue:#4A5A6B; --yellow:#C8A24A; --card:#FFFDF7;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -30,11 +30,11 @@ header{padding:34px 0 26px}
 .kicker{font-size:12px;letter-spacing:.18em;color:var(--sub);text-transform:uppercase}
 h1{font-size:34px;line-height:1.22;margin:14px 0 0;letter-spacing:-.5px;font-weight:800}
 h1 em{font-style:normal;color:var(--red)}
-.lede{margin:16px 0 0;color:#3B352E;font-size:15px}
+.lede{margin:16px 0 0;color:#443E35;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tags span{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(217,58,43,.09);
-  color:var(--red);border:1px solid rgba(217,58,43,.22)}
-.tags span.b{background:rgba(43,95,168,.08);color:var(--blue);border-color:rgba(43,95,168,.2)}
+.tags span{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(178,58,46,.09);
+  color:var(--red);border:1px solid rgba(178,58,46,.22)}
+.tags span.b{background:rgba(74,90,107,.08);color:var(--blue);border-color:rgba(74,90,107,.2)}
 
 /* 三步导航 */
 .steps{margin:22px 0 0;border-top:1px solid var(--line)}
@@ -52,14 +52,14 @@ section{margin:44px 0 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
   margin:0 0 14px}
 .card h3{margin:0 0 8px;font-size:16px;font-weight:800}
-.card p{margin:0 0 10px;font-size:15px;color:#2C2721}
+.card p{margin:0 0 10px;font-size:15px;color:#443E35}
 .card p:last-child{margin-bottom:0}
 .quote{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:0 0 12px;
   font-size:16px;font-weight:700;line-height:1.6}
 .small{font-size:13px;color:var(--sub)}
-.hint{background:rgba(242,194,48,.16);border:1px solid rgba(242,194,48,.5);border-radius:12px;
+.hint{background:rgba(200,162,74,.16);border:1px solid rgba(200,162,74,.5);border-radius:12px;
   padding:12px 14px;font-size:14px;margin:14px 0 0}
-.hint b{color:#8A6100}
+.hint b{color:#8A6A2A}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
 @media(max-width:520px){.grid2{grid-template-columns:1fr}}
@@ -77,8 +77,8 @@ section{margin:44px 0 0}
 .case{border-radius:14px;padding:14px 16px;margin:0 0 12px;background:var(--card);border:1px solid var(--line)}
 .case .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:8px;
   letter-spacing:.06em}
-.case.ok .tag{background:rgba(43,95,168,.12);color:var(--blue)}
-.case.no .tag{background:rgba(217,58,43,.12);color:var(--red)}
+.case.ok .tag{background:rgba(74,90,107,.12);color:var(--blue)}
+.case.no .tag{background:rgba(178,58,46,.12);color:var(--red)}
 
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;margin:0 0 12px;overflow:hidden}
 details>summary{cursor:pointer;padding:14px 16px;font-size:14px;font-weight:700;list-style:none;
@@ -92,7 +92,7 @@ details[open]>summary{border-bottom:1px solid var(--line)}
 .dbody ul{margin:0 0 10px;padding-left:18px}
 .dbody li{margin:5px 0}
 
-pre{margin:0;background:#141210;color:#F1E9D6;border-radius:12px;padding:14px;
+pre{margin:0;background:#12110F;color:#F1E9D6;border-radius:12px;padding:14px;
   font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:260px;overflow:auto}
 .copy{display:block;width:100%;margin:10px 0 0;padding:11px;border-radius:10px;border:1px solid var(--ink);
@@ -117,8 +117,51 @@ footer{margin:52px 0 0;padding-top:18px;border-top:1px solid var(--line);font-si
 footer a{color:var(--blue)}
 a{color:var(--blue)}
 </style>
+<!-- dq-theme -->
+<style id="dq-theme">
+/* 与首页共用一套令牌：纸、墨、朱红、细线 */
+:root{
+  --paper:#F4F0E6; --bg:#F4F0E6; --bg2:#F4F0E6;
+  --ink:#12110F; --sub:#6E675C; --mut:#6E675C;
+  --line:rgba(18,17,15,.15); --hair:rgba(18,17,15,.15);
+  --red:#B23A2E; --rust:#B23A2E; --olive:#6E675C;
+  --card:#FFFDF7; --card2:#FFFDF7;
+  --blue:#4A5A6B; --yellow:#C8A24A;
+  --r:3px;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:#F4F0E6;color:#12110F;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;letter-spacing:-.01em}
+h2,h3,.h h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600}
+h1{font-size:clamp(26px,5.6vw,34px);line-height:1.24}
+a{color:#B23A2E}
+.card,.box,.case,.hint,blockquote{background:#FFFDF7;border-color:rgba(18,17,15,.15)}
+.card,.box,.case,details.fold{border-radius:3px}
+.tags span{border-radius:2px}
+hr,.h{border-color:rgba(18,17,15,.15)}
+/* 顶部墨条：与首页 .topbar 同构 */
+.dq-bar{height:5px;background:#12110F;position:relative;z-index:20}
+.dq-bar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:#B23A2E}
+.dq-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  max-width:680px;margin:0 auto;padding:14px 20px 12px;border-bottom:1px solid rgba(18,17,15,.15);
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#6E675C}
+.dq-meta .l{display:flex;align-items:center;gap:9px;text-decoration:none;color:#6E675C}
+.dq-meta .sq{width:7px;height:7px;background:#B23A2E;display:inline-block;flex:0 0 auto}
+/* 页面自带的吸顶栏若存在，让位给统一的 dq-meta，避免出现两条栏 */
+.dq-bar ~ .top{display:none}
+.dq-foot{max-width:680px;margin:44px auto 0;padding:16px 20px 56px;
+  border-top:1px solid rgba(18,17,15,.15);font-size:12px;line-height:1.9;color:#6E675C}
+.dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
+.dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
 </head>
 <body>
+<!-- dq-theme -->
+<div class="dq-bar"></div>
+<div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.27 · L2 · 通用</span></div>
 
 <div class="top"><div class="in">
   <b>认知拓展 · 12-27</b>
@@ -291,7 +334,7 @@ a{color:var(--blue)}
 <section>
   <div class="h"><i>09</i><h2>今日三张卡（9:16）</h2></div>
   <div class="card">
-    <p class="small">风格：包豪斯几何｜奶油 #F6EEDB、黑 #111111、红 #D93A2B、蓝 #2B5FA8、黄 #F2C230｜主角：八字胡绅士（礼帽、驼色风衣、一手托下巴）</p>
+    <p class="small">风格：包豪斯几何｜奶油 #F4F0E6、黑 #111111、红 #B23A2E、蓝 #4A5A6B、黄 #C8A24A｜主角：八字胡绅士（礼帽、驼色风衣、一手托下巴）</p>
     <p class="small">基准：大型项目超支规律（Flyvbjerg）。判据：<strong>一个数如果没有参照类，它就只是愿望。</strong>三张分别问假设 / 边界 / 证据。</p>
   </div>
 
@@ -314,7 +357,7 @@ a{color:var(--blue)}
 画面场景：包豪斯平面构成，奶油底、粗黑线、红蓝黄三色几何块
 构图：贴纸钩子——钩子像斜贴的贴纸压在左上，隐喻居中，题字板压在底部
 风格：包豪斯几何，圆、三角、粗线、几何拼贴，平面构成，无渐变
-色彩：奶油 #F6EEDB、黑 #111111、红 #D93A2B、蓝 #2B5FA8、黄 #F2C230
+色彩：奶油 #F4F0E6、黑 #111111、红 #B23A2E、蓝 #4A5A6B、黄 #C8A24A
 收益条：答完你能得到：一句话把「愿望」问成「分布」
 系列版式：左上角「第 1 张 / 共 3 张 · 假设」徽标，右侧极小红字「依据 · 大型项目铁律」；底部固定「评论区答字母 + 理由」
 画面文字：徽标「第 1 张 / 共 3 张 · 假设」；钩子「两周能上，凭什么？」；局面条「同事说这个接口两周能上」；中部数字牌「2 周」；题字板「你先问哪一句？」；选项 A/B/C/D；对照条「不问：两周够不够 ｜ 问了：这数从哪类事来的」；收益条「答完你能得到：一句话把「愿望」问成「分布」」；底部「评论区答字母 + 理由」
@@ -346,7 +389,7 @@ B 把问题从「这个数够不够」扳到「它从哪个分布里取的」，
 画面场景：包豪斯平面构成，奶油底、粗黑边框、红蓝黄色块
 构图：三段直排——顶部大钩子，中部视觉隐喻，底部整块题字板
 风格：包豪斯几何，圆、三角、粗线、几何拼贴，平面构成，无渐变
-色彩：奶油 #F6EEDB、黑 #111111、红 #D93A2B、蓝 #2B5FA8、黄 #F2C230
+色彩：奶油 #F4F0E6、黑 #111111、红 #B23A2E、蓝 #4A5A6B、黄 #C8A24A
 收益条：答完你能得到：判断「同类」到底同不同类
 系列版式：左上角「第 2 张 / 共 3 张 · 边界」徽标，右侧极小红字「依据 · 大型项目铁律」；底部固定「评论区答字母 + 理由」
 画面文字：徽标「第 2 张 / 共 3 张 · 边界」；钩子「上次两周，这次也算两周？」；局面条「对方说上次同类只花了两周」；中部左块「上次」右块「这次」，红线旁小字「同类？」；题字板「你先问哪一句？」；选项 A/B/C/D；对照条「不问：那就照两周来 ｜ 问了：上次和这次差在哪」；收益条「答完你能得到：判断「同类」到底同不同类」；底部「评论区答字母 + 理由」
@@ -378,7 +421,7 @@ A 只问执行人，C 只问人数，D 跳到方案——都在回避「可比�
 画面场景：包豪斯平面构成，奶油底、粗黑圆环、红蓝黄扇形
 构图：对角线分区——隐喻在右上，题字板在左下，用粗斜线分区
 风格：包豪斯几何，圆、三角、粗线、几何拼贴，平面构成，无渐变
-色彩：奶油 #F6EEDB、黑 #111111、红 #D93A2B、蓝 #2B5FA8、黄 #F2C230
+色彩：奶油 #F4F0E6、黑 #111111、红 #B23A2E、蓝 #4A5A6B、黄 #C8A24A
 收益条：答完你能得到：分清「预估」和「记录」
 系列版式：左上角「第 3 张 / 共 3 张 · 证据」徽标，右侧极小红字「依据 · 大型项目铁律」；底部固定「评论区答字母 + 理由」
 画面文字：徽标「第 3 张 / 共 3 张 · 证据」；钩子「快 20 分钟，谁量的？」；局面条「导航说这条路快 20 分钟」；中部钟面「预估 / 实际 / 差」，红色弧上「?」；题字板「你先问哪一句？」；选项 A/B/C/D；对照条「不问：它准不准 ｜ 问了：这类行程它偏几成」；收益条「答完你能得到：分清「预估」和「记录」」；底部「评论区答字母 + 理由」
@@ -465,5 +508,7 @@ if('IntersectionObserver' in window){
   secs.forEach(function(s){ io.observe(s); });
 }
 </script>
+
+<div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
 </body>
 </html>
