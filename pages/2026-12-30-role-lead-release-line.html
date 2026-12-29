@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="岗位自查">
+<meta name="level" content="L2">
+<title>该保进度还是保质量：先分级，再定放行线 · 每天一问</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:2px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.sel{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.submit{margin:11px 0 0;padding:9px 14px;cursor:pointer;background:#12110F;color:#F4F0E6;
+  border:0;border-radius:3px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.submit:hover{background:#B23A2E}
+.qc.done .submit{display:none}
+.res{display:none;margin:11px 0 0;font:700 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E}
+.qc.done .res{display:block}
+.opt .mk{margin-left:auto;flex:0 0 auto;white-space:nowrap;
+  font:700 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;padding-top:2px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
+</style>
+<!-- dq-theme -->
+<style id="dq-theme">
+/* 与首页共用一套令牌：纸、墨、朱红、细线 */
+:root{
+  --paper:#F4F0E6; --bg:#F4F0E6; --bg2:#F4F0E6;
+  --ink:#12110F; --sub:#6E675C; --mut:#6E675C;
+  --line:rgba(18,17,15,.15); --hair:rgba(18,17,15,.15);
+  --red:#B23A2E; --rust:#B23A2E; --olive:#6E675C;
+  --card:#FFFDF7; --card2:#FFFDF7;
+  --blue:#4A5A6B; --yellow:#C8A24A;
+  --r:3px;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:#F4F0E6;color:#12110F;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;letter-spacing:-.01em}
+h2,h3,.h h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600}
+h1{font-size:clamp(26px,5.6vw,34px);line-height:1.24}
+a{color:#B23A2E}
+.card,.box,.case,.hint,blockquote{background:#FFFDF7;border-color:rgba(18,17,15,.15)}
+.card,.box,.case,details.fold{border-radius:3px}
+.tags span{border-radius:2px}
+hr,.h{border-color:rgba(18,17,15,.15)}
+/* 顶部墨条：与首页 .topbar 同构 */
+.dq-bar{height:5px;background:#12110F;position:relative;z-index:20}
+.dq-bar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:#B23A2E}
+.dq-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  max-width:680px;margin:0 auto;padding:14px 20px 12px;border-bottom:1px solid rgba(18,17,15,.15);
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#6E675C}
+.dq-meta .l{display:flex;align-items:center;gap:9px;text-decoration:none;color:#6E675C}
+.dq-meta .sq{width:7px;height:7px;background:#B23A2E;display:inline-block;flex:0 0 auto}
+/* 页面自带的吸顶栏若存在，让位给统一的 dq-meta，避免出现两条栏 */
+.dq-bar ~ .top{display:none}
+.dq-foot{max-width:680px;margin:44px auto 0;padding:16px 20px 56px;
+  border-top:1px solid rgba(18,17,15,.15);font-size:12px;line-height:1.9;color:#6E675C}
+.dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
+.dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
+</head><body>
+<!-- dq-theme -->
+<div class="dq-bar"></div>
+<div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.30 · L2 · 岗位自查</span></div>
+
+<main class="wrap">
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 岗位自查</b></div>
+  <h1>该保进度还是保质量：先分级，再定放行线</h1>
+  <p class="lede">进度和质量的冲突，绝大多数不是「二选一」，是「哪一级债可以带着走、谁签字、什么时候回填」没人写下来。</p>
+  <div class="meta-row"><span class="chip hot">岗位自查</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">离发版两天，验收还剩 3 个 B 级、2 个 C 级、11 个 D 级未结，客户窗口不能挪。你先动哪一步？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>把 3 个 B 级重新定成 C 级，压到窗口之后修</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>按现有分级过一遍放行线：D 级记账上线，B/C 逐条要决策人签字</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>整体延期，一个都不放</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>先发，出问题走热修</span></button></div><div class="why"><b>答案 B · 为什么</b><p>分级已经存在，缺的只是放行这个动作。改判据（A）会让账永远对不上；整体延期（C）没算代价，后面三期挤在一起；先发热修（D）把风险挪到客户现场且不留证据。</p></div></div><div class="qc" data-ans="A,B" data-multi="1"><div class="qh"><span class="tag">边界 · 多选</span><span class="no">02 / 03</span></div><p class="q">下面哪些事必须你本人签字，不能交执行单元自己判？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>允许 B 级缺陷带病上线</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>把某条原本「必须过」的判据降为「观察项」</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>把 D 级缺陷记进台账、排进下一期回填</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>把发版窗口从本周挪到下周</span></button></div><button class="submit" type="button">提交答案</button><div class="res"></div><div class="why"><b>答案 A B · 为什么</b><p>签字的对象是「判据变不变」，不是「活干不干完」。A 和 B 都在改变「什么算过」，只能由对结果负责的人签；C 是常规记账，规则定死谁记都一样；D 是排期，属项目与客户侧，混进质量签字等于用技术身份替商务背书。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">事后要证明「这期没拿质量换进度」，哪条证据最硬？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>上线后一周零投诉</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>缺陷总数从 40 降到 12</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>本期放行单：带上去的缺陷条目、级别、签字人、回填期次，能和下一期台账逐条对上</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>复盘会上团队一致认为「这期质量可控」</span></button></div><div class="why"><b>答案 C · 为什么</b><p>要证明的不是「没出事」，而是「带上去的每一笔都被记着、有人认、有期次」。零投诉只证明没人报；缺陷总数会随分母和分级口径变化自己下降；复盘结论是最容易被进度压力污染的材料。</p></div></div></section>
+<article class="body"><blockquote>本期一句话：进度和质量的冲突，绝大多数不是「二选一」，是「哪一级债可以带着走、谁签字、什么时候回填」没人写下来。<br>岗位自查 · 2026-12-30 · AI 技术负责人 ｜ 能力格：控节奏 × 验收治理<br>面试官会追问：进度和质量冲突时保哪个<br>难度：L2（上次提问未作答，难度按住）</blockquote>
+<h2><span class="num">一</span>今天这一格，面试官会问什么</h2>
+<p>一句追问：<strong>「进度和质量冲突的时候，你保哪个？」</strong></p>
+<p>这题看着像价值观题，其实是分级题。答「保质量」是正确废话，答「看情况」等于没有章法。行家要听的是：你怎么把「这期带什么上线」变成一件有等级、有人签、有账可查的事。</p>
+<h2><span class="num">二</span>你现在的写法</h2>
+<p>材料里能查到三句：</p>
+<blockquote>四路取证，证据分 A–D 级，D 级只开单不结案。</blockquote>
+<blockquote>资源不够时先砍范围，不砍判据。范围砍了还能交付，判据松了整个结论就不可信。</blockquote>
+<blockquote>统一编号、逐条定位……清零才算上线。</blockquote>
+<p>三句都硬。分级、立场、口径都有。</p>
+<h2><span class="num">三</span>半截在哪</h2>
+<p><strong>分级有了，放行线没有。</strong></p>
+<p>「D 级只开单不结案」和「清零才算上线」放一起就露馅了：如果各级都必须清零，那 D 级为什么能留？如果 D 级可以带着上线，那放行到底是谁批的、批的时候依据哪一级、带上去的这些账记在谁那里、什么时候必须回填——一句都没写。</p>
+<p>「先砍范围不砍判据」也一样：砍范围谁定、砍完还算不算这期交付、砍掉的部分在哪一期补回来，全空着。</p>
+<p>半截话的具体缺口：<strong>只有分级标准，没有「哪一级可带、谁签、怎么回填」的放行规则。</strong></p>
+<h2>【本期基准】</h2>
+<ul><li>名称：Cynefin 决策框架（David Snowden，哈佛商业评论 2007）</li><li>判据：先判情境类型再选决策方式——有最佳实践可用的情境可以按流程压缩，只能试探—响应的情境压不得，压了就是把试错成本挪到现场。</li><li>三题怎么落：假设＝先分级还是先放行（决策顺序）；边界＝「小问题」由谁定义（情境判错）；证据＝数字变好是不是口径变了（测量失真）。</li><li>实测：https://hbr.org/2007/11/a-leaders-framework-for-decision-making （200）</li></ul>
+<h2>参考来源</h2>
+<ol><li>David J. Snowden, Mary E. Boone, <em>A Leader's Framework for Decision-Making</em>, Harvard Business Review, November 2007. https://hbr.org/2007/11/a-leaders-framework-for-decision-making</li><li>DORA, <em>DORA's software delivery metrics: the four keys</em>. https://dora.dev/guides/dora-metrics-four-keys/</li></ol></article>
+</main>
+
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  var multi = card.dataset.multi === '1';
+  var ansset = ans.split(',').map(function(s){ return s.trim(); });
+  if (multi) card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      btn.classList.toggle('sel');
+    });
+  });
+  var sub = card.querySelector('.submit');
+  if (sub) sub.addEventListener('click', function(){
+    if (card.classList.contains('done')) return;
+    card.classList.add('done');
+    var sel = [];
+    card.querySelectorAll('.opt').forEach(function(o){
+      var k = o.dataset.k, pick = o.classList.contains('sel');
+      if (pick) sel.push(k);
+      var mk = document.createElement('span');
+      mk.className = 'mk';
+      o.classList.remove('sel');
+      if (ansset.indexOf(k) >= 0) { o.classList.add('good'); mk.textContent = '正确答案'; }
+      else if (pick) { o.classList.add('bad'); mk.textContent = '你选的'; }
+      o.appendChild(mk);
+    });
+    var all = ansset.every(function(k){ return sel.indexOf(k) >= 0; });
+    var clean = sel.every(function(k){ return ansset.indexOf(k) >= 0; });
+    card.querySelector('.res').textContent = sel.length === 0 ? '没选就提交 · 0 分'
+      : (all && clean) ? '全对 · 1 分'
+      : (clean ? '漏选 · 0.5 分：正确的选项没收全' : '含错选 · 0 分：选了不该选的');
+  });
+  card.querySelectorAll('.opt').forEach(function(btn){
+    if (multi) return;
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
+<div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
+</body></html>
