@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="通用">
+<meta name="level" content="L1">
+<title>血压降了，是药还是它自己回来的 · 每天一问</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:2px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.sel{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.submit{margin:11px 0 0;padding:9px 14px;cursor:pointer;background:#12110F;color:#F4F0E6;
+  border:0;border-radius:3px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.submit:hover{background:#B23A2E}
+.qc.done .submit{display:none}
+.res{display:none;margin:11px 0 0;font:700 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E}
+.qc.done .res{display:block}
+.opt .mk{margin-left:auto;flex:0 0 auto;white-space:nowrap;
+  font:700 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;padding-top:2px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
+</style>
+<!-- dq-theme -->
+<style id="dq-theme">
+/* 与首页共用一套令牌：纸、墨、朱红、细线 */
+:root{
+  --paper:#F4F0E6; --bg:#F4F0E6; --bg2:#F4F0E6;
+  --ink:#12110F; --sub:#6E675C; --mut:#6E675C;
+  --line:rgba(18,17,15,.15); --hair:rgba(18,17,15,.15);
+  --red:#B23A2E; --rust:#B23A2E; --olive:#6E675C;
+  --card:#FFFDF7; --card2:#FFFDF7;
+  --blue:#4A5A6B; --yellow:#C8A24A;
+  --r:3px;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:#F4F0E6;color:#12110F;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;letter-spacing:-.01em}
+h2,h3,.h h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600}
+h1{font-size:clamp(26px,5.6vw,34px);line-height:1.24}
+a{color:#B23A2E}
+.card,.box,.case,.hint,blockquote{background:#FFFDF7;border-color:rgba(18,17,15,.15)}
+.card,.box,.case,details.fold{border-radius:3px}
+.tags span{border-radius:2px}
+hr,.h{border-color:rgba(18,17,15,.15)}
+/* 顶部墨条：与首页 .topbar 同构 */
+.dq-bar{height:5px;background:#12110F;position:relative;z-index:20}
+.dq-bar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:#B23A2E}
+.dq-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  max-width:680px;margin:0 auto;padding:14px 20px 12px;border-bottom:1px solid rgba(18,17,15,.15);
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#6E675C}
+.dq-meta .l{display:flex;align-items:center;gap:9px;text-decoration:none;color:#6E675C}
+.dq-meta .sq{width:7px;height:7px;background:#B23A2E;display:inline-block;flex:0 0 auto}
+/* 页面自带的吸顶栏若存在，让位给统一的 dq-meta，避免出现两条栏 */
+.dq-bar ~ .top{display:none}
+.dq-foot{max-width:680px;margin:44px auto 0;padding:16px 20px 56px;
+  border-top:1px solid rgba(18,17,15,.15);font-size:12px;line-height:1.9;color:#6E675C}
+.dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
+.dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
+</head><body>
+<!-- dq-theme -->
+<div class="dq-bar"></div>
+<div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2026.12.31 · L1 · 通用</span></div>
+
+<main class="wrap">
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 通用</b></div>
+  <h1>血压降了，是药还是它自己回来的</h1>
+  
+  <div class="meta-row"><span class="chip hot">通用</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">家里长辈体检量出 165，吃了两周保健品复查 138。要判断这东西有没有效，先做哪一步？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>先查成分表，看有没有降压成分</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>先问他近半年量过几次、平时的平均值是多少</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>再买两盒继续吃，观察一个月再说</span></button></div><div class="why"><b>答案 B · 为什么</b><p>回归均值的前提是「在一堆读数里挑了最高的那次」。先问平时是多少，才知道 165 是不是极端值；是的话，回落可能跟保健品无关。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">「挑最慢的那台机器去优化，一周后它自己快了」——这句话在什么情况下不能算成绩？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>当这台机器是团队唯一一台时</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>当负责优化的人不是核心成员时</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>当没有别的机器做对照、也没法回答「不挑它会不会也变快」时</span></button></div><div class="why"><b>答案 C · 为什么</b><p>效果来自「按极端值挑选再复测」这个动作本身。没有对照，「挑最差」就足以制造改善；有对照才能把真优化和回归拆开。</p></div></div><div class="qc" data-ans="A"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">对方给你一张「改造前 300ms、改造后 120ms」的对比表，说方案有效。下面哪一项拿到才算证据？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>改造期间没上线其他变更的记录，加上没改造那组的同时段数据</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>表格制作者的签名和职位</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>至少连续三个月的监控数据</span></button></div><div class="why"><b>答案 A · 为什么</b><p>前后两个数只是线索。要排除同时段的其他变更和自然波动，必须有反事实：没改造的那组在同一时间变成了多少。连续三个月只是更多的前后对比，仍是单组。</p></div></div></section>
+<article class="body"><p>【认知拓展 · 2026-12-31 · L1】</p>
+<p><strong>本期一句话</strong>：从一堆里挑最差的那个去改，改完它多半会自己变好——这叫回归均值，不叫你的功劳。</p>
+<p><strong>为什么此刻有用</strong>：你每天都要判断「这个改动有没有效」。改之前先分清「回落」和「被拉下来」，能省掉一整轮白折腾。</p>
+<blockquote>难度：L1（上次提问未作答，难度按住；答一次就能升到 L2）</blockquote>
+<hr class="rule">
+<h2>1 场景：两次读数之间的两周</h2>
+<p>家里长辈上个月体检，血压量出 165。回来急了，当天买了保健品，也把咸菜停了、觉睡得早了。两周后复查 138，全家认定这东西管用，开始往亲戚群里推。</p>
+<p>先花二十分钟弄清四件事：<strong>谁受益</strong>（卖保健品的，和需要一个「我有办法」的家人）、<strong>谁受损</strong>（继续花钱买无效的东西，真问题被这份心安盖住）、<strong>瓶颈在哪</strong>（拿不到「这两周什么都不做」的那组数）、<strong>什么算成功</strong>（把「回到他自己的常态」和「被这个东西压下来」分开）。</p>
+<p>有三处最容易假：第一次 165 可能只是那天没睡好、走路急了、袖带没绑对；同时改了饮食和作息，分不清是谁起的作用；复查换了机器、换了时间段，两次量的根本不是一回事。</p>
+<h2>2 反直觉判断：别问「有效吗」，问「不做会怎样」</h2>
+<p>大多数人拿到这种结果，问的是「这东西有效吗、降了多少」。</p>
+<p>真正该问的是另一层：<strong>如果这两周什么都不做，这个数会变成多少？</strong> 前一个问题是查效果，后一个问题是查反事实。没有反事实，任何「前后对比」都只是两个数摆在一起。</p>
+<h2>3 反向知识：三个失效点</h2>
+<p><strong>隐藏假设</strong>：以为两次量的是同一个真值。可极端读数本身就掺着随机误差——血压、绩点、延迟、转化率都一样，第一次冲到极端，多数只是「那天偏高」，下一次自然往中间走。<sup class="ref">1</sup></p>
+<p><strong>边界条件</strong>：回归均值不是到处都强。它是「按极端值挑人、再复测」这个动作带来的；随机抽一群人测两次，不会有系统性回落。<sup class="ref">4</sup> 换句话说，是「挑最差的」这个筛选动作制造了效果，不是干预本身。</p>
+<p><strong>证据缺口</strong>：单组前后对比永远拿不到反事实，这是设计层面的缺口，靠加样本量补不上。<sup class="ref">3</sup> 补法只有两种：同一个体多测几次取平均，或者找一个没接受干预的对照。<sup class="ref">3</sup><sup class="ref">4</sup></p>
+<h2>4 案例：一次被误读的「政策见效」</h2>
+<p>正例：美国医保对再入院率高的医院罚款，被判罚的医院次年明显改善，看上去是政策奏效。有研究把这些医院往前、往后各推一段时间做比较，结论是改善的 <strong>74.3%–86.5%</strong> 可以由回归均值解释——差医院本来就该往中间走。<sup class="ref">1</sup></p>
+<p>反例：但别把它当万能解释。随机对照试验里，如果两组基线血压本来就不一样，回归均值会把治疗组往上推、对照组往下拉；这时用「变化量」直接比，会低估真实药效，必须做基线校正。<sup class="ref">2</sup> 真正有效的干预在随机对照下依然显著——所以「这是不是回归」是能被判定的，不是玄学。<sup class="ref">2</sup><sup class="ref">3</sup></p>
+<p>判断的分界线：有没有对照组、基线有没有校正。有，就能把真效应和回归拆开；没有，就只能在两种解释之间猜。</p>
+<h2>5 跨领域同构：同一台机器在不同行业里转</h2>
+<p>同构：运维挑最慢的那台机器去优化，一周后它自己就快了；绩效末位的人下季度自然回升；老师挑成绩最差的学生补课，分数必然上去。结构完全一样——<strong>按极端值选人 → 再测一次 → 看到回落</strong>。</p>
+<p>不同构：物理上不可逆的过程不回归。磁盘坏道不会自己好，容量打满不会自己空，代码里写错的判断条件不会随时间变对。分辨标准就一条：这个东西有没有「一个稳定的真值 + 每次测量都掺一点随机波动」。有，就会回归；没有，就不会。</p>
+<h2>6 你先问 3 个问题</h2>
+<p><strong>为什么做</strong>：今天就能做的一件事——把家里那个指标的近三个月读数抄在一张纸上，看它是真的在 165 附近待着，还是只冲高过那一次。</p>
+<p><strong>怎么答</strong>：用大白话写，不用术语；不会就写「不会，卡在……」，这也算有效反馈。</p>
+<p><strong>怎么判</strong>：三个风险点全中 L3，中两个保持 L2，零到一个降 L1。</p>
+<p>场景回放：长辈拿着一份「两周降 27」的记录来找你，说这东西要推荐给全家。</p>
+<p>作答模板：</p>
+<ol><li>那 165 是几次测量里的最高值，还是平时的常态？之前之后各量过几次？</li><li>这两周除了吃这个，还同时变了什么？如果只停这一样、别的照旧，敢不敢再量一次？</li><li>要证明它真有效，你会找谁做对照？那个人凭什么愿意配合？</li></ol>
+<details class="fold"><summary>示范问题与判分（先写再展开）</summary><div class="fold-body"><p><strong>3 个风险点</strong>：① 把「挑最高的一次」当成基线；② 多因素同时变动，归因给了错的那个；③ 没有对照，也没有多次测量。</p>
+<p><strong>示范问法</strong>：</p>
+<ol><li>「165 是这半年里最高的一次，还是每次都这样？之前半年平均是多少？」（为什么值钱：先分清极端值和基线，回归均值的前提就是「挑出来的极端值」）</li><li>「这两周除了保健品，饮食和睡眠也变了。如果只停保健品、别的照旧，还愿意再量一次吗？」（为什么值钱：把多因素拆成单因素，一次只动一个才有得比）</li><li>「要找对照的话，能不能找几个同样偏高、但没吃这个的人，一起量两周？」（为什么值钱：有对照才能把真效应从回归里剥出来，这是唯一能落地的证据）</li></ol>
+<p><strong>判分</strong>：命中且能回答 = 1，泛泛而问 = 0.5，没问到 = 0。</p>
+<p><strong>下次先问</strong>：先问「这次是几次里的最高值吗」，再问「同时还变了什么」，最后问「谁没吃、能一起量吗」。</p></div></details>
+<h2>7 三张提问卡提示词（9:16，只给提示词，不出图）</h2>
+<p>【今日提问卡 1/3 · 9:16】 类型：假设 局面：体检 165，吃两周保健品复查 138，全家说管用 对照条：不问：降了 27 就信 ｜ 问了：先看是不是最高值 问题：你先问哪一句？ 选项：A. 165 是最高一次还是常态；B. 这保健品什么成分；C. 要不要再买两盒巩固；D. 别人吃了管用吗 视觉钩子：一张体检单上，只有一个数字被红笔圈了三圈 视觉隐喻：一条曲线里孤零零一根冲天的尖刺，旁边的平均值是一条平线 人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向前方 画面场景：撕纸拼贴的桌面，一张体检单、一支红笔、半张旧报纸 构图：三段直排，顶部大钩子，中部隐喻，底部整块题字板 风格：撕纸拼贴，撕纸毛边，旧报纸碎片，半调网点，胶带固定 色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89 收益条：答完你能得到：分清「最高一次」和「平时是多少」 系列版式：左上角「第 1 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条 画面文字：左上角徽标「第 1 张 / 共 3 张」；徽标旁小字「依据 · 评测要公开方法」；顶部钩子「降了 27，谁的功劳」；钩子下方局面条「体检 165，两周后 138，全家说管用」；题字板内问题「你先问哪一句？」；选项「A 165 是最高一次还是常态 B 这保健品什么成分 C 要不要再买两盒 D 别人吃了管用吗」；题字板最底部对照条「不问：降了 27 就信 ｜ 问了：先看是不是最高值」；底部引导「评论区答字母 + 理由」 画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区 评论区引导：看图选一句，说说你为什么先问它</p>
+<p>【今日提问卡 2/3 · 9:16】 类型：边界 局面：团队挑最慢那台机器优化，一周后它自己快了 对照条：不问：优化生效了 ｜ 问了：想想不优化会怎样 问题：你先问哪一句？ 选项：A. 换别的不挑机器会变快吗；B. 这周加了几台机器；C. 优化的人是谁；D. 要不要继续优化下一台 视觉钩子：一排机器里只有一台亮红灯，旁边贴了张「已优化」的纸条 视觉隐喻：一排高低不齐的柱子，最高的那根被箭头压下去，其余没动 人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向前方 画面场景：撕纸拼贴的机房一角，几台机器剪影，一张手写便签 构图：上分栏下整板，上部左边隐喻、右边钩子，下部整块题字板 风格：撕纸拼贴，撕纸毛边，旧报纸碎片，半调网点，胶带固定 色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89 收益条：答完你能得到：知道什么时候「挑最差」本身就制造效果 系列版式：左上角「第 2 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条 画面文字：左上角徽标「第 2 张 / 共 3 张」；徽标旁小字「依据 · 评测要公开方法」；顶部钩子「最慢那台，自己变快了」；钩子下方局面条「挑最慢的机器优化，一周后它自己快了」；题字板内问题「你先问哪一句？」；选项「A 换别的不挑机器会变快吗 B 这周加了几台机器 C 优化的人是谁 D 要不要继续优化下一台」；题字板最底部对照条「不问：优化生效了 ｜ 问了：想想不优化会怎样」；底部引导「评论区答字母 + 理由」 画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区 评论区引导：看图选一句，说说你为什么先问它</p>
+<p>【今日提问卡 3/3 · 9:16】 类型：证据 局面：对方给了一张前后对比表，说方案有效，要续费 对照条：不问：看两个数点头 ｜ 问了：要对照组那组数 问题：你先问哪一句？ 选项：A. 有没有没上这套的对照组；B. 这表谁做的；C. 能不能便宜点续；D. 上季度也这么好过吗 视觉钩子：一张只有两条柱子的对比表，旁边空着一大片 视觉隐喻：两张照片并排，一张亮一张暗，中间用一根胶带硬粘在一起 人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向前方 画面场景：撕纸拼贴的桌面，一份两页报告，胶带、剪报、红笔 构图：票券边框，整张像一张票券，粗边框、四角胶带，隐喻居中，题字板在底部 风格：撕纸拼贴，撕纸毛边，旧报纸碎片，半调网点，胶带固定 色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89 收益条：答完你能得到：把「前后两个数」换成「有没有对照」 系列版式：左上角「第 3 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条 画面文字：左上角徽标「第 3 张 / 共 3 张」；徽标旁小字「依据 · 评测要公开方法」；顶部钩子「两个数也算证据？」；钩子下方局面条「对方给前后对比表，说有效，要续费」；题字板内问题「你先问哪一句？」；选项「A 有没有没上这套的对照组 B 这表谁做的 C 能不能便宜点续 D 上季度也这么好过吗」；题字板最底部对照条「不问：看两个数点头 ｜ 问了：要对照组那组数」；底部引导「评论区答字母 + 理由」 画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区 评论区引导：看图选一句，说说你为什么先问它</p>
+<h2>【本期答案】（不进图）</h2>
+<p>【第 1 张 · 答案】 正解：A 为什么是它：只有它先分清「极端值」和「基线」。回归均值的前提就是「在一堆里挑了最极端的那次」，换成平时的平均值，这个 165 可能根本不存在。 另外三个为什么不行：B 问成分，是查产品说明书，不查这次数字怎么来的；C 是加购，把没验证的结论放大；D 问别人的经验，别人的基线和你家人的不是一回事。 可复用判据：看到「前后两个数差很多」，先问前一个数是不是几次里的最高值。 凭据：https://pmc.ncbi.nlm.nih.gov/articles/PMC6997628/</p>
+<p>【第 2 张 · 答案】 正解：A 为什么是它：它问的是边界——「挑最差再改」这个动作本身会不会制造效果。把筛选动作去掉还成立，才叫真优化。 另外三个为什么不行：B 只查环境变化，漏了「挑选」这个机制；C 问执行者，和效果归因无关；D 是把结论外推，在边界没定之前外推只会放大错误。 可复用判据：凡是「挑了最差的去改，然后变好了」，先问不挑会不会也变好。 凭据：https://pdx.pressbooks.pub/psych-research-methods/chapter/one-group-designs/</p>
+<p>【第 3 张 · 答案】 正解：A 为什么是它：它把「两个数」升级成「有没有反事实」。有对照，才能把真效应和回归拆开；没对照，前后对比在设计上就补不回来。 另外三个为什么不行：B 问谁做的，是查信用不是查方法；C 是价格谈判，换不来证据；D 问历史，历史里的波动同样掺着回归，不能当对照。 可复用判据：没有对照组的前后对比，只能算线索，不能算证据。 凭据：https://pmc.ncbi.nlm.nih.gov/articles/PMC5898524/</p>
+<h2>【本期基准】</h2>
+<ul><li><strong>名称</strong>：工程博客（Anthropic 公开的工程实践与评测方法文章）</li><li><strong>判据（我的复述）</strong>：判断一个「效果」结论能不能用，看三件事——评测方法公开没有、样本从哪来、失败是怎么定位的。三件都缺，结论只能当线索。</li><li><strong>三题怎么落</strong>：假设＝这个回落是不是改动带来的（第 1 张）；边界＝什么情况下不能这么归因（第 2 张）；证据＝手上的前后对比够不够当证据（第 3 张）。</li><li><strong>实测链接</strong>：https://www.anthropic.com/engineering （curl 200）</li></ul>
+<h2>【发布物料】（一整段，可直接复制）</h2>
+<p>体检 165，吃了两周保健品复查 138，全家说这东西管用。可从一堆读数里挑最高的那次，再量一次，它本来就会往回走。第 1 张问：165 是最高一次还是常态；第 2 张问：挑最慢的机器去优化，不挑它会不会也变快；第 3 张问：对方给的前后对比表，有没有对照组。三张看完，你会多问一句：不做这个改动，它本来会变成多少？</p>
+<p>第 1 张：正解 A。判据——看到前后两个数差很多，先问前一个是不是几次里的最高值。 第 2 张：正解 A。判据——凡是「挑了最差的去改然后变好」，先问不挑会不会也变好。 第 3 张：正解 A。判据——没有对照组的前后对比，只能算线索，不能算证据。</p>
+<p>#先问哪一句 #回归均值 #前后对比 #指标回落 #提问力 #证据判断</p>
+<h2>参考来源</h2>
+<p><sup class="ref">1</sup> Regression to the Mean in the Medicare Hospital Readmissions Reduction Program（JAMA Internal Medicine 系列，开放全文）：https://pmc.ncbi.nlm.nih.gov/articles/PMC6596330/ （含「被判罚医院 ERR 改善的 74.3%–86.5% 由回归均值解释」） <sup class="ref">2</sup> Different ways to estimate treatment effects in randomised controlled trials（开放全文）：https://pmc.ncbi.nlm.nih.gov/articles/PMC5898524/ （含基线血压不等时，变化量分析低估、重复测量分析高估治疗效应的对照） <sup class="ref">3</sup> Best (but oft-forgotten) practices: identifying and accounting for regression to the mean in nutrition and obesity research（开放全文）：https://pmc.ncbi.nlm.nih.gov/articles/PMC6997628/ （含「excess mean change 不构成因果证据、control-adjusted mean change 才构成」的方法对照表） <sup class="ref">4</sup> One-Group Designs，Psychology Research Methods（Portland State University 开放教材）：https://pdx.pressbooks.pub/psych-research-methods/chapter/one-group-designs/ （单组前后测设计的内部效度威胁，含回归均值）</p>
+<blockquote>本期按完整配置运行；知识库索引已查（（示例材料） 无同主题完整文档），归档 30 天内无同主题（最近同族为 12-27 规划谬误、12-28 责任分散，增量：从「预测为什么乐观」和「责任为什么稀释」转到「改进为什么显得有效」，把归因错误落在统计波动上）。</blockquote></article>
+</main>
+
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  var multi = card.dataset.multi === '1';
+  var ansset = ans.split(',').map(function(s){ return s.trim(); });
+  if (multi) card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      btn.classList.toggle('sel');
+    });
+  });
+  var sub = card.querySelector('.submit');
+  if (sub) sub.addEventListener('click', function(){
+    if (card.classList.contains('done')) return;
+    card.classList.add('done');
+    var sel = [];
+    card.querySelectorAll('.opt').forEach(function(o){
+      var k = o.dataset.k, pick = o.classList.contains('sel');
+      if (pick) sel.push(k);
+      var mk = document.createElement('span');
+      mk.className = 'mk';
+      o.classList.remove('sel');
+      if (ansset.indexOf(k) >= 0) { o.classList.add('good'); mk.textContent = '正确答案'; }
+      else if (pick) { o.classList.add('bad'); mk.textContent = '你选的'; }
+      o.appendChild(mk);
+    });
+    var all = ansset.every(function(k){ return sel.indexOf(k) >= 0; });
+    var clean = sel.every(function(k){ return ansset.indexOf(k) >= 0; });
+    card.querySelector('.res').textContent = sel.length === 0 ? '没选就提交 · 0 分'
+      : (all && clean) ? '全对 · 1 分'
+      : (clean ? '漏选 · 0.5 分：正确的选项没收全' : '含错选 · 0 分：选了不该选的');
+  });
+  card.querySelectorAll('.opt').forEach(function(btn){
+    if (multi) return;
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
+<div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
+</body></html>
