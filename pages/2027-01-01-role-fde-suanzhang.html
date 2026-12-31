@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="岗位自查">
+<meta name="level" content="">
+<title>认知拓展 · 每天一问</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:2px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.sel{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.submit{margin:11px 0 0;padding:9px 14px;cursor:pointer;background:#12110F;color:#F4F0E6;
+  border:0;border-radius:3px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.submit:hover{background:#B23A2E}
+.qc.done .submit{display:none}
+.res{display:none;margin:11px 0 0;font:700 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E}
+.qc.done .res{display:block}
+.opt .mk{margin-left:auto;flex:0 0 auto;white-space:nowrap;
+  font:700 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;padding-top:2px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
+</style>
+<!-- dq-theme -->
+<style id="dq-theme">
+/* 与首页共用一套令牌：纸、墨、朱红、细线 */
+:root{
+  --paper:#F4F0E6; --bg:#F4F0E6; --bg2:#F4F0E6;
+  --ink:#12110F; --sub:#6E675C; --mut:#6E675C;
+  --line:rgba(18,17,15,.15); --hair:rgba(18,17,15,.15);
+  --red:#B23A2E; --rust:#B23A2E; --olive:#6E675C;
+  --card:#FFFDF7; --card2:#FFFDF7;
+  --blue:#4A5A6B; --yellow:#C8A24A;
+  --r:3px;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:#F4F0E6;color:#12110F;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;letter-spacing:-.01em}
+h2,h3,.h h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600}
+h1{font-size:clamp(26px,5.6vw,34px);line-height:1.24}
+a{color:#B23A2E}
+.card,.box,.case,.hint,blockquote{background:#FFFDF7;border-color:rgba(18,17,15,.15)}
+.card,.box,.case,details.fold{border-radius:3px}
+.tags span{border-radius:2px}
+hr,.h{border-color:rgba(18,17,15,.15)}
+/* 顶部墨条：与首页 .topbar 同构 */
+.dq-bar{height:5px;background:#12110F;position:relative;z-index:20}
+.dq-bar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:#B23A2E}
+.dq-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  max-width:680px;margin:0 auto;padding:14px 20px 12px;border-bottom:1px solid rgba(18,17,15,.15);
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#6E675C}
+.dq-meta .l{display:flex;align-items:center;gap:9px;text-decoration:none;color:#6E675C}
+.dq-meta .sq{width:7px;height:7px;background:#B23A2E;display:inline-block;flex:0 0 auto}
+/* 页面自带的吸顶栏若存在，让位给统一的 dq-meta，避免出现两条栏 */
+.dq-bar ~ .top{display:none}
+.dq-foot{max-width:680px;margin:44px auto 0;padding:16px 20px 56px;
+  border-top:1px solid rgba(18,17,15,.15);font-size:12px;line-height:1.9;color:#6E675C}
+.dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
+.dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
+</head><body>
+<!-- dq-theme -->
+<div class="dq-bar"></div>
+<div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2027.01.01 · 岗位自查</span></div>
+
+<main class="wrap">
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 岗位自查</b></div>
+  <h1>认知拓展</h1>
+  
+  <div class="meta-row"><span class="chip hot">岗位自查</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">乙方说系统已私有化、数据不出域。面试官问「合规成本算进去了吗」，你先拆哪两块？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>硬件采购价 + 我们的报价单</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>每多一个客户就多一遍的动作 + 哪条是硬约束、哪条是我自己加的</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>客户预算上限 + 竞品报价</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>现有人力能扛几个客户 + 排期</span></button></div><div class="why"><b>答案 B · 为什么</b><p>合规成本不是一笔钱，是一串随客户数重复的动作。算报价、算产能都没算这套架构让交付变多重；先分清硬约束与自选加固，才知道哪块能砍。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">密钥加密落库、页面只回显「已配置」。这套做法最容易被漏掉的代价是哪一项？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>没有代价，这是行业标准做法</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>开发要多写一段加解密，约一天工作量</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>密钥的建立、备份、轮换、丢失恢复全变成运维动作，排障链路更长</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>页面少显示一个字段，客户会追问</span></button></div><div class="why"><b>答案 C · 为什么</b><p>加密的成本不在写代码那一刻，在密钥活着的那几年。把标准当免罪符、把一次性开发当全部成本，都会漏掉生命周期成本。</p></div></div><div class="qc" data-ans="A,B,C" data-multi="1"><div class="qh"><span class="tag">边界 · 多选</span><span class="no">03 / 03</span></div><p class="q">哪些信号说明「数据不出客户域 + 私有化模型」这套已失效或不成立？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>业务方开始把内容复制到外部工具里用</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>密钥轮换没有接手人，证书过期没人发现</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>合规条款自相矛盾：要留痕可查，又不许落日志</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>上线三个月使用率只有 8%</span></button><button class="opt" data-k="E" type="button"><i>E</i><span>客户要求明年降价 20%</span></button></div><button class="submit" type="button">提交答案</button><div class="res"></div><div class="why"><b>答案 A B C · 为什么</b><p>看控制点还有没有覆盖面。隔离还在但数据从人这侧流出、密钥轮换断档、约束互相打架，三种都会让这套做法失效；使用率低是采用问题，降价是商务问题。</p></div></div></section>
+<article class="body"><hr class="rule">
+<p>date: 2027-01-01 mode: role role: fde cell: 算账 × 合规安全层 level: L2 benchmark: 十二要素应用（12-Factor）</p>
+<hr class="rule">
+<h1>合规成本算进去了吗：安全做到位以后，那笔每客户多一遍的账</h1>
+<p>【岗位自查 · 2027-01-01 · FDE 前沿部署工程师｜能力格：算账 × 合规安全层】</p>
+<h2><span class="num">1</span>今天这一格，面试官会问</h2>
+<p><strong>面试官不会问「你做了哪些安全措施」，会问这套措施让每多一个客户贵了多少。</strong></p>
+<p>追问就一句：<strong>合规成本算进去了吗？</strong></p>
+<p>这句话不好答，因为「安全做到了」是一句状态，「贵了多少」是一笔增量。状态可以复述，增量必须算。</p>
+<h2><span class="num">2</span>这类写法常见的样子</h2>
+<p>底稿引用：（示例材料）正文标 ）。</p>
+<blockquote>合规与安全层：数据不出客户域，模型私有化；对象存储密钥加密落库，页面只回显「已配置」；配置与存储变更全程可回退。</blockquote>
+<blockquote>私有化模型对接：客户自己的 DeepSeek、rerank、embedding，按私有接口对接，数据不出客户域。</blockquote>
+<h2><span class="num">3</span>半截在哪</h2>
+<p><strong>这两句把「怎么做」和「做成了」都写了，唯独没写「这套做法长出了什么成本形状」——缺的是代价。</strong></p>
+<p>具体缺三样东西：</p>
+<p>一是<strong>增量动作清单</strong>。每接一个新客户，这套架构要多走哪些步骤：准入线（最长瓶颈是资源申请一到两周）、堡垒机传介质与镜像逐文件导入校验、密钥与配置按环境重建一遍、私有模型六阶段探针。这些动作合起来折多少天、多少人，经历材料里没有。</p>
+<p>二是<strong>约束的性质</strong>。「数据不出客户域」是客户那边的硬要求；密钥加密落库、页面只回显「已配置」是你自己加的加固。两样混在一句里，被问「哪些能砍」就答不出来。</p>
+<p>三是<strong>失效信号</strong>。如果客户改口要「各部门共享一套模型服务」，客户级隔离这套会怎么塌，经历材料里没有一句。</p>
+<h2><span class="num">4</span>你先答这 3 个问题</h2>
+<p>先交代三件事。</p>
+<p><strong>为什么练这个</strong>：算账不是把发票加起来，是把「每多一个客户就多一遍的动作」折成天和人。答不上这一句，安全写十页也只算做了事，不算想清了账。</p>
+<p><strong>怎么答</strong>：点选项，不用写字。答完当场出正解和判据。</p>
+<p><strong>怎么判</strong>：单选对 1 分；多选全对 1 分、漏选无错选 0.5 分、含错选 0 分；三题取平均，记入 FEEDBACK 的 role 行。</p>
+<p><strong>题 1【单选 · 取舍层】</strong></p>
+<p>客户说「数据不出域」，你做了每客户一套私有模型。面试官问：这笔合规成本算进去了吗。你先拆成哪两块，才答得住？</p>
+<p>A. 硬件采购价，加上我们的报价单 B. 每多一个客户就多一遍的动作（准入天数、镜像与介质、密钥与配置重建、模型对接探针），加上这些要求里哪条是硬约束、哪条是我自己加的 C. 客户的预算上限，加上竞品报价 D. 现有人力能扛几个客户，加上客户排期</p>
+<p><strong>题 2【单选 · 取舍层】</strong></p>
+<p>密钥加密落库、页面只回显「已配置」。这套做法最容易被漏掉的代价是哪一项？</p>
+<p>A. 没有代价，这是行业标准做法 B. 开发要多写一段加解密代码，大约一天工作量 C. 密钥的建立、备份、轮换、丢失恢复全变成运维动作，出事时排障链路更长 D. 页面少显示一个字段，客户会追问</p>
+<p><strong>题 3【多选 · 边界层】</strong></p>
+<p>下面哪些信号说明「数据不出客户域 + 私有化模型」这套已经不起作用，或者根本不成立？选出所有成立的。</p>
+<p>A. 业务方开始把系统里的内容复制到外部工具里用 B. 交付后密钥轮换没有接手人，证书过期没人发现 C. 客户的合规条款自相矛盾：既要留痕可查，又不许落任何日志 D. 上线三个月，使用率只有 8% E. 客户要求明年降价 20%</p>
+<details class="fold"><summary>正解、判据、及格答案（先自己选，再展开）</summary><div class="fold-body"><p><strong>题 1 · 正解 B</strong></p>
+<p>判据：合规成本不是一笔钱，是<strong>一串随客户数重复的动作</strong>。答 A 和 C 是在算报价，答 D 是在算产能，都没算「这套架构让交付变多重」。答 B 才同时给了增量清单和可砍边界。</p>
+<p><strong>题 2 · 正解 C</strong></p>
+<p>判据：加密的成本不在写代码那一刻，在<strong>密钥活着的那几年</strong>。A 是把标准当成免罪符；B 是把一次性开发当全部成本；D 只是界面问题。</p>
+<p><strong>题 3 · 正解 A、B、C</strong></p>
+<p>判据：看这套控制点还有没有覆盖面。</p>
+<ul><li>A 对：隔离还在，但数据从人这一侧流出去了，控制点设计时漏了人。</li><li>B 对：加密的价值挂在密钥可用上；轮换断档后要么过期停摆，要么被迫关掉加密。</li><li>C 对：约束互相打架时，任何实现都不合规，得先改要求。</li><li>D 错：使用率低是采用问题（培训、场景不足），不代表合规失效。</li><li>E 错：这是商务问题。</li></ul>
+<p><strong>一份及格答案长什么样</strong>（只用经历材料已有事实组织）</p>
+<p>「这套是每客户一套私有模型、独立密钥、离线部署。成本我按三块算：一是准入线，最长瓶颈资源申请一到两周，评审通过当天就提，等待期并行做入场和介质准备；二是介质与镜像，堡垒机上传、逐文件导入校验，镜像从 3.45GB 压到 3.15GB 也是为了少传少等；三是密钥与配置，每个环境重建一遍，存储接入走六阶段探针，失败可回退。这三块里只有『数据不出域』是客户硬要求，密钥加密落库和只回显『已配置』是我自己加的加固——真要压成本，先动这部分。代价是每多一个客户的边际工时按周算，而且密钥轮换得有人接。」</p>
+<p><strong>今天该补的一课</strong></p>
+<p>去看 12-Factor 的第 3 条「配置存于环境」和第 10 条「开发生产等价」。重点不是背这两条，是理解它的成本含义：配置外置让同一份代码能换环境跑，代价是<strong>每套环境都要重建一遍配置与凭据</strong>，这正是你那份增量清单的来源。</p>
+<p>再对照 GB/T 22239-2019（等保 2.0）里「数据保密性」和「安全审计」两条，分清哪条是合规硬项、哪条是工程加分项——这决定你下次能不能说出「这部分我不做也合规」。</p>
+<p>去哪看：<code>12factor.net/config</code>；国家标准全文公开系统（<code>openstd.samr.gov.cn</code>）搜 GB/T 22239-2019。</p></div></details>
+<h2>本期基准</h2>
+<ul><li>名称：十二要素应用（12-Factor，Heroku 提出，业界通用）</li><li>判据（一句话）：<strong>同一份代码换环境必须靠重配而不是改代码；每多一套环境，就多一份配置与凭据的建立、校验、托管成本。</strong></li><li>三题怎么落：题 1 落「假设」——这笔成本的前提是每客户一套环境；题 2 落「边界」——凭据生命周期谁接；题 3 落「证据」——什么现象能证明控制点已经失效。</li><li>实测：<code>https://12factor.net/</code> 200</li></ul>
+<h2>今日三张卡（9:16，只给提示词，不生成图）</h2>
+<pre>【今日提问卡 1/3 · 9:16】
+类型：假设
+局面：乙方说系统已私有化，数据不出域
+对照条：不问：验收就签字 ｜ 问了：拿到增量清单
+问题：你先问哪一句？
+选项：A. 一共几套环境？B. 每套环境要重配什么、建哪些凭据？C. 报价里含不含这些工时？D. 用的是哪家模型？
+视觉钩子：一台机器被拆成三个相同的箱子，每个箱子上都挂着一把新锁
+视觉隐喻：三把锁对应三套环境，钥匙串在一个人手上
+人物特征：圆眼镜分析者，乱发、圆框眼镜、皱眉、芥末黄外套，手举放大镜
+画面场景：雾白底、严格网格，三个几何色块箱子横排，锁用信号红
+构图：票券边框，整张像一张卡牌，粗边框四角铆钉，隐喻居中，题字板在底部
+风格：瑞士现代主义海报，极粗无衬线标题左对齐，严格网格、扁平图标、大面积留白
+色彩：雾白 #F1F1EE、纯黑 #111111、信号红 #E63329、钴蓝 #2457C5
+收益条：答完你能得到：一份按环境数算的增量成本
+系列版式：左上角「第 1 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条
+画面文字：左上角徽标「第 1 张 / 共 3 张」；顶部钩子「私有化不等于便宜」；钩子下方局面条「乙方说系统已私有化，数据不出域」；题字板内问题「你先问哪一句？」；选项「A 一共几套环境？ B 每套要重配什么、建哪些凭据？」；题字板最底部对照条「不问：验收就签字 ｜ 问了：拿到增量清单」；底部引导「评论区答字母 + 理由」
+画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区
+评论区引导：看图选一句，说说你为什么先问它</pre>
+<pre>【今日提问卡 2/3 · 9:16】
+类型：边界
+局面：客户说合规审过了，可以上线
+对照条：不问：出事一起背 ｜ 问了：写清谁维护密钥
+问题：你先问哪一句？
+选项：A. 审的是哪一版方案？B. 上线后密钥轮换谁接、过期怎么发现？C. 审的人签字了吗？D. 下次复审什么时候？
+视觉钩子：一把挂锁挂在日历上，日历翻到一年后，锁已经锈穿
+视觉隐喻：锁的价值有保质期，过期那天没人看日历
+人物特征：圆眼镜分析者，乱发、圆框眼镜、皱眉、芥末黄外套，手举放大镜
+画面场景：雾白底，巨大日历网格，一格被信号红圈出，挂锁悬在其上
+构图：对角线分区，隐喻在右上，题字板在左下，粗斜线分开
+风格：瑞士现代主义海报，极粗无衬线标题左对齐，严格网格、扁平图标、大面积留白
+色彩：雾白 #F1F1EE、纯黑 #111111、信号红 #E63329、钴蓝 #2457C5
+收益条：答完你能得到：一句能写进交接单的责任人
+系列版式：左上角「第 2 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条
+画面文字：左上角徽标「第 2 张 / 共 3 张」；顶部钩子「合规过了，不等于一直合规」；钩子下方局面条「客户说合规审过了，可以上线」；题字板内问题「你先问哪一句？」；选项「A 审的是哪一版？ B 密钥轮换谁接？」；题字板最底部对照条「不问：出事一起背 ｜ 问了：写清谁维护密钥」；底部引导「评论区答字母 + 理由」
+画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区
+评论区引导：看图选一句，说说你为什么先问它</pre>
+<pre>【今日提问卡 3/3 · 9:16】
+类型：证据
+局面：供应商说合规成本只占预算 5%
+对照条：不问：砍价砍错地方 ｜ 问了：知道 5% 里含什么
+问题：你先问哪一句？
+选项：A. 5% 是哪些科目？B. 这 5% 含不含我们自己出的工时？C. 谁算的？D. 同行都是多少？
+视觉钩子：一个饼图被切开，5% 那一角里塞满了看不见的小人
+视觉隐喻：比例看着小，因为把人力折进了别人账上
+人物特征：圆眼镜分析者，乱发、圆框眼镜、皱眉、芥末黄外套，手举放大镜
+画面场景：雾白底，巨大几何饼图，5% 扇形里画密集小人剪影
+构图：三段直排，顶部大钩子，中部视觉隐喻，底部整块题字板
+风格：瑞士现代主义海报，极粗无衬线标题左对齐，严格网格、扁平图标、大面积留白
+色彩：雾白 #F1F1EE、纯黑 #111111、信号红 #E63329、钴蓝 #2457C5
+收益条：答完你能得到：能拿去对账的成本口径
+系列版式：左上角「第 3 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条
+画面文字：左上角徽标「第 3 张 / 共 3 张」；顶部钩子「5% 是真的吗」；钩子下方局面条「供应商说合规成本只占预算 5%」；题字板内问题「你先问哪一句？」；选项「A 5% 是哪些科目？ B 含不含我们自己出的工时？」；题字板最底部对照条「不问：砍价砍错地方 ｜ 问了：知道 5% 里含什么」；底部引导「评论区答字母 + 理由」
+画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区
+评论区引导：看图选一句，说说你为什么先问它</pre>
+<p>依据 · 12-Factor</p>
+<h2>本期答案（三张卡，不进图）</h2>
+<p><strong>第 1 张 · 假设｜正解 B</strong></p>
+<p>为什么是它：私有化的成本不在"能不能跑"，在"要跑几套、每套重建什么"。"每套要重配什么、建哪些凭据"这一问直接逼出环境数与增量动作，报价才有对照。</p>
+<p>另外三个为什么不行：A 只问数量，不逼成本项；C 是在谈判报价，还没拿到口径；D 问的是技术选型，与算账无关。</p>
+<p>可复用判据：凡是"已私有化/已隔离"的结论，先问它按环境数复制了几遍。</p>
+<p>凭据：12-Factor 第 3 条「配置存于环境」，https://12factor.net/config （实测 200）</p>
+<p>置顶话术：先问"几套环境、每套重建什么"，比问报价有用——报价可以含水分，动作清单不能。</p>
+<p><strong>第 2 张 · 边界｜正解 B</strong></p>
+<p>为什么是它：合规审查通过是<strong>某一时点</strong>的结论，密钥和证书有生命周期。"谁接、过期怎么发现"把审查从一次性事件变成可持续状态。</p>
+<p>另外三个为什么不行：A 问版本，属于文档核对；C 问签字，是责任归属不是边界；D 问复审时间，是被动等下一次。</p>
+<p>可复用判据：任何"审过了/通过了"的结论，追问它的有效期与维护人。</p>
+<p>凭据：NIST SP 800-57 Part 1 Rev.5（密钥管理指南），https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final （实测 200）</p>
+<p>置顶话术：合规是时点，安全是过程。问一句"一年后谁管密钥"，就能看出这套是不是只为了过审。</p>
+<p><strong>第 3 张 · 证据｜正解 B</strong></p>
+<p>为什么是它：5% 的分母里如果只算采购和授权，把乙方自己的现场工时剔出去，比例当然小。"含不含我们自己出的工时"直接决定这个数能不能当证据。</p>
+<p>另外三个为什么不行：A 问科目，方向对但停在表面，不会逼出被移走的那部分；C 问谁算的，是质疑动机；D 问同行，是拿别人的口径代替自己的账。</p>
+<p>可复用判据：看比例先问分母；分母里没有你的工时，这个比例与你无关。</p>
+<p>凭据：12-Factor 第 10 条「开发/生产等价」，https://12factor.net/dev-prod-parity （实测 200）</p>
+<p>置顶话术：比例小通常不是花得少，是没算你那份。问"含不含我出的工时"，一句话见分晓。</p>
+<h2>发布物料（整段复制）</h2>
+<p>私有化不等于便宜。三张图问的是同一件事：这套"安全做到了"的账，到底谁在付。第 1 张问环境数，第 2 张问密钥谁接，第 3 张问 5% 的分母。</p>
+<p>第 1 张：正解 B。判据——按环境数复制的结论，先问每套重建什么。 第 2 张：正解 B。判据——审过了是时点，追问有效期与维护人。 第 3 张：正解 B。判据——看比例先看分母，分母里没有你的工时就不算数。</p>
+<p>#先问哪一句 #合规成本 #私有化部署 #算账 #密钥管理 #交付成本</p>
+<h2>参考来源</h2>
+<ol><li>十二要素应用（12-Factor），配置与可移植性原则，https://12factor.net/ （2027-01-01 实测 200）</li><li>12-Factor · III. Config：配置存于环境，https://12factor.net/config （2027-01-01 实测 200）</li><li>12-Factor · X. Dev/prod parity：开发与生产等价，https://12factor.net/dev-prod-parity （2027-01-01 实测 200）</li><li>NIST SP 800-57 Part 1 Rev.5，密钥管理建议，https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final （2027-01-01 实测 200）</li><li>国家标准全文公开系统（GB/T 22239-2019 查询入口），https://openstd.samr.gov.cn/bzgk/gb/index （2027-01-01 实测 200）</li></ol></article>
+</main>
+
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  var multi = card.dataset.multi === '1';
+  var ansset = ans.split(',').map(function(s){ return s.trim(); });
+  if (multi) card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      btn.classList.toggle('sel');
+    });
+  });
+  var sub = card.querySelector('.submit');
+  if (sub) sub.addEventListener('click', function(){
+    if (card.classList.contains('done')) return;
+    card.classList.add('done');
+    var sel = [];
+    card.querySelectorAll('.opt').forEach(function(o){
+      var k = o.dataset.k, pick = o.classList.contains('sel');
+      if (pick) sel.push(k);
+      var mk = document.createElement('span');
+      mk.className = 'mk';
+      o.classList.remove('sel');
+      if (ansset.indexOf(k) >= 0) { o.classList.add('good'); mk.textContent = '正确答案'; }
+      else if (pick) { o.classList.add('bad'); mk.textContent = '你选的'; }
+      o.appendChild(mk);
+    });
+    var all = ansset.every(function(k){ return sel.indexOf(k) >= 0; });
+    var clean = sel.every(function(k){ return ansset.indexOf(k) >= 0; });
+    card.querySelector('.res').textContent = sel.length === 0 ? '没选就提交 · 0 分'
+      : (all && clean) ? '全对 · 1 分'
+      : (clean ? '漏选 · 0.5 分：正确的选项没收全' : '含错选 · 0 分：选了不该选的');
+  });
+  card.querySelectorAll('.opt').forEach(function(btn){
+    if (multi) return;
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
+<div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
+</body></html>
