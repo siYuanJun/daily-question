@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="通用">
+<meta name="level" content="L1">
+<title>任务自己跑了一夜，「成功」两个字能信吗 · 每天一问</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:2px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.sel{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.submit{margin:11px 0 0;padding:9px 14px;cursor:pointer;background:#12110F;color:#F4F0E6;
+  border:0;border-radius:3px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.submit:hover{background:#B23A2E}
+.qc.done .submit{display:none}
+.res{display:none;margin:11px 0 0;font:700 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E}
+.qc.done .res{display:block}
+.opt .mk{margin-left:auto;flex:0 0 auto;white-space:nowrap;
+  font:700 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;padding-top:2px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
+</style>
+<!-- dq-theme -->
+<style id="dq-theme">
+/* 与首页共用一套令牌：纸、墨、朱红、细线 */
+:root{
+  --paper:#F4F0E6; --bg:#F4F0E6; --bg2:#F4F0E6;
+  --ink:#12110F; --sub:#6E675C; --mut:#6E675C;
+  --line:rgba(18,17,15,.15); --hair:rgba(18,17,15,.15);
+  --red:#B23A2E; --rust:#B23A2E; --olive:#6E675C;
+  --card:#FFFDF7; --card2:#FFFDF7;
+  --blue:#4A5A6B; --yellow:#C8A24A;
+  --r:3px;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:#F4F0E6;color:#12110F;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;letter-spacing:-.01em}
+h2,h3,.h h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600}
+h1{font-size:clamp(26px,5.6vw,34px);line-height:1.24}
+a{color:#B23A2E}
+.card,.box,.case,.hint,blockquote{background:#FFFDF7;border-color:rgba(18,17,15,.15)}
+.card,.box,.case,details.fold{border-radius:3px}
+.tags span{border-radius:2px}
+hr,.h{border-color:rgba(18,17,15,.15)}
+/* 顶部墨条：与首页 .topbar 同构 */
+.dq-bar{height:5px;background:#12110F;position:relative;z-index:20}
+.dq-bar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:#B23A2E}
+.dq-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  max-width:680px;margin:0 auto;padding:14px 20px 12px;border-bottom:1px solid rgba(18,17,15,.15);
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#6E675C}
+.dq-meta .l{display:flex;align-items:center;gap:9px;text-decoration:none;color:#6E675C}
+.dq-meta .sq{width:7px;height:7px;background:#B23A2E;display:inline-block;flex:0 0 auto}
+/* 页面自带的吸顶栏若存在，让位给统一的 dq-meta，避免出现两条栏 */
+.dq-bar ~ .top{display:none}
+.dq-foot{max-width:680px;margin:44px auto 0;padding:16px 20px 56px;
+  border-top:1px solid rgba(18,17,15,.15);font-size:12px;line-height:1.9;color:#6E675C}
+.dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
+.dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
+</head><body>
+<!-- dq-theme -->
+<div class="dq-bar"></div>
+<div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2027.01.01 · L1 · 通用</span></div>
+
+<main class="wrap">
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 通用</b></div>
+  <h1>任务自己跑了一夜，「成功」两个字能信吗</h1>
+  <div class="meta-row"><span class="chip hot">通用</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">长假前挂了一批定时任务，早上日志全绿写着「执行成功」。你先假设哪一件事？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>它已经把业务结果办成了，可以直接截图发群</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>「成功」只是它按指令跑完了动作，有没有核对结果还不知道</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>日志不会骗人，先把这轮任务标记完成</span></button></div><div class="why"><b>答案 B · 为什么</b><p>执行回执和业务结果是两回事。自动化偏误的第一步，就是把「系统说成功」当成「事情做成了」；它只证明动作被执行，不证明结果正确。</p></div></div><div class="qc" data-ans="B"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">哪些动作可以放心交给它夜里自动跑？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>所有动作，反正都有日志留痕</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>可逆、影响面小、有兜底的；外发、付费、删除、不可逆的动作必须人确认</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>只要它报成功，就可以自动发布、自动发消息</span></button></div><div class="why"><b>答案 B · 为什么</b><p>自动跑的边界不是「它能不能跑」，而是「错了能不能回头」。可逆、可回滚、影响面小的可以放手；外发、付费、删除、发布这类不可逆动作保留人的确认闸门。</p></div></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">证据</span><span class="no">03 / 03</span></div><p class="q">怎么证明它夜里真的跑对了？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>看日志里没有报错</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>看它自己汇报的完成截图</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>用独立校验或对账核对结果、保留回滚点，并参考它报的置信度，而不是只看成功回执</span></button></div><div class="why"><b>答案 C · 为什么</b><p>日志成功是自检，自报截图也是它自己说的。要拿独立证据：换一个通道核对结果、和预期对账、留好回滚点；系统给的置信度只是参考，不能代替人的复核。</p></div></div></section>
+<article class="body"><p>【认知拓展 · 2027-01-01 · L1】</p>
+<p><strong>本期一句话</strong>：机器说「成功」，只代表它把动作跑完了；有没有办成事，得另外核对。</p>
+<p><strong>为什么此刻有用</strong>：元旦假期，很多人会把定时任务、Agent 挂上让它自己跑。假期没人盯，恰恰是「自动化偏误」最容易钻空子的时候。</p>
+<blockquote>难度：L1（上次提问未作答，难度按住；答一次就能升到 L2）</blockquote>
+<hr class="rule">
+<h2>1 场景：假期前的那一夜</h2>
+<p>放假前，你把一批定时任务和 Agent 挂上：夜里自动整理资料、生成草稿、跑一轮检查。早上醒来，日志全绿，每条都写着「执行成功」。你准备直接把结果转发出去。</p>
+<p>先花二十分钟弄清四件事：<strong>谁受益</strong>（任务跑完的回执，还是真正被完成的业务）、<strong>谁受损</strong>（把错误结果当成正确的发出去，或者错过它根本没发现的失败）、<strong>瓶颈在哪</strong>（夜里没人复核，错了要到早上才被看见）、<strong>什么算成功</strong>（动作执行完，还是结果通过了独立核对）。</p>
+<p>有三处最容易假：日志的「成功」是程序自己报的，它只知道自己没报错；它可能把「任务跑完」当成「事情做好」；真出了错，假期里没有第二个人在旁边拦。</p>
+<h2>2 反直觉判断：别问「它成功了吗」，问「回执和结果是不是一回事」</h2>
+<p>大多数人看到绿色日志，问的是「跑成功了吗」。</p>
+<p>真正该问的是另一层：<strong>它报的成功，是「动作执行完了」，还是「结果被核对过、符合预期」？</strong>前者是机器的自检，后者才是你要的交付。没有独立核对，「成功」只是一个状态字。</p>
+<h2>3 反向知识：自动化偏误和自动化自满</h2>
+<p><strong>自动化偏误（automation bias）</strong>：人倾向于过度接受机器的输出，把它当成偷懒的替代，甚至推翻自己已经做对的判断。研究里，临床决策支持系统即使 80–90% 准确，偶尔的错误建议也会让医生把自己正确的决定改成错的；错误分两类：照做了错建议（commission），和因为系统没提示就没动作（omission）。<sup class="ref">1</sup></p>
+<p><strong>自动化自满（automation complacency）</strong>：任务一多、人一忙，就不再认真盯自动化的输出，尤其在系统看起来一直可靠的时候。它和偏误是同一类问题的两面：一个是盲目信，一个是懒得看。<sup class="ref">2</sup></p>
+<p><strong>关键边界</strong>：训练和提醒并不能根治偏误，专家也会犯；真正有效的是把「人的责任」写进流程、让系统给出置信度、把「给信息」和「替你做决定」分开。<sup class="ref">1</sup></p>
+<h2>4 案例：80–90% 准确，照样会引入新错误</h2>
+<p>一篇覆盖 74 项研究的系统综述发现，决策支持系统整体改善表现，但会带来它自己的新错误：过度依赖、该动没动。缓解手段包括：让使用者看到系统的推理过程、强调人对决定的责任、附上实时置信度、把建议改成信息而不是直接替人拍板。<sup class="ref">1</sup></p>
+<p>反例：别把「自动化」当成「可以无人负责」。哪怕系统 99% 准确，剩下 1% 落在外发、付费、删除这类不可逆动作上，代价由人承担，所以这些动作必须保留确认闸门。</p>
+<h2>5 跨领域同构：同一套「信还是核」在不同行业转</h2>
+<p>同构：客服机器人自动回复，人不看就发出去；定时任务夜里批量发稿，日志绿了就当已发布；Agent 跑完一轮自检，直接把结果当成交付。结构完全一样——<strong>机器报成功 → 人停止复核 → 错误被当成正确结果流出去</strong>。</p>
+<p>不同构：纯机械、确定性的动作（固定脚本备份、按规则复制文件）风险低，因为结果可预期、可直接回滚；越是「需要判断、影响外部、不可逆」的动作，越不能只信回执。</p>
+<h2>6 你先问 3 个问题</h2>
+<p><strong>为什么做</strong>：假期里挂自动任务前，先给每一条定好「错了能不能回头」。</p>
+<p><strong>怎么答</strong>：用大白话写，不用术语；不会就写「不会，卡在……」，这也算有效反馈。</p>
+<p><strong>怎么判</strong>：三个风险点全中 L3，中两个保持 L2，零到一个降 L1。</p>
+<p>场景回放：早上看到一排「执行成功」，你准备直接转发。</p>
+<p>作答模板：</p>
+<ol><li>这条「成功」是动作跑完了，还是结果被独立核对过？谁来核对、用什么核对？</li><li>这个动作错了能不能撤回？哪些动作必须等我确认才能做？</li><li>夜里如果它报了成功但结果是错的，我靠什么证据发现，留了什么回滚点？</li></ol>
+<details class="fold"><summary>示范问题与判分（先写再展开）</summary><div class="fold-body"><p><strong>3 个风险点</strong>：① 把机器回执当业务结果；② 没区分可逆与不可逆，把外发/付费/删除也放给自动；③ 只有自检，没有独立校验和回滚点。</p>
+<p><strong>示范问法</strong>：</p>
+<ol><li>「这条成功是动作跑完了，还是结果被核对过？谁来核、用什么核？」（为什么值钱：先把「回执」和「交付」分开，自动化偏误就是从把回执当结果开始的）</li><li>「这个动作错了能不能撤回？外发、付费、删除这些，是不是必须等我确认？」（为什么值钱：按可逆性划边界，而不是按它能不能跑）</li><li>「它报成功但结果是错的，我靠什么独立证据发现？回滚点留在哪？」（为什么值钱：自检不算证据，独立对账和回滚点才是兜底）</li></ol>
+<p><strong>判分</strong>：命中且能回答 = 1，泛泛而问 = 0.5，没问到 = 0。</p>
+<p><strong>下次先问</strong>：先问「成功是动作还是结果」，再问「错了能不能回头」，最后问「靠什么独立证据发现」。</p></div></details>
+<h2>7 三张提问卡提示词（9:16，只给提示词，不出图）</h2>
+<p>【今日提问卡 1/3 · 9:16】 类型：假设 局面：假期前挂定时任务，早上日志全绿写着执行成功 对照条：不问：日志绿了就是办成了 ｜ 问了：成功是动作还是结果 问题：你先问哪一句？ 选项：A. 它已经把业务结果办成了；B. 成功只是跑完动作，结果还没核对；C. 日志不会骗人直接标记完成；D. 先截图发群 视觉钩子：一排绿色「成功」日志里，只有一行被红笔圈住，旁边空着一张核对单 视觉隐喻：一个机器手按下「完成」按钮，按钮后面的盒子还是空的 人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向前方 画面场景：撕纸拼贴的桌面，一份夜间任务日志、一支红笔、一张空白核对单 构图：三段直排，顶部大钩子，中部隐喻，底部整块题字板 风格：撕纸拼贴，撕纸毛边，旧报纸碎片，半调网点，胶带固定 色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89 收益条：答完你能得到：分清「回执成功」和「结果办成」 系列版式：左上角「第 1 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条 画面文字：左上角徽标「第 1 张 / 共 3 张」；徽标旁小字「依据 · 自动化偏误」；顶部钩子「日志全绿，事办成了吗」；钩子下方局面条「假期挂的任务，早上全部执行成功」；题字板内问题「你先问哪一句？」；选项「A 已经办成了 B 只是跑完动作 C 直接标记完成 D 先截图发群」；题字板最底部对照条「不问：日志绿了就是办成了 ｜ 问了：成功是动作还是结果」；底部引导「评论区答字母 + 理由」 画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区 评论区引导：看图选一句，说说你为什么先问它</p>
+<p>【今日提问卡 2/3 · 9:16】 类型：边界 局面：问哪些动作能交给它夜里自动跑 对照条：不问：能跑就都放手 ｜ 问了：错了能不能回头 问题：你先问哪一句？ 选项：A. 所有动作反正有日志；B. 可逆影响小的放手，外发付费删除必须人确认；C. 报成功就自动发布；D. 先让它跑一晚看看 视觉钩子：一条流水线，前半段是绿色自动轨道，尽头是一道红色闸门 视觉隐喻：能掉头的小路和一去不回的断桥并排 人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向前方 画面场景：撕纸拼贴的闸门与轨道，一张写着「可逆」的便签 构图：上分栏下整板，上部左边隐喻、右边钩子，下部整块题字板 风格：撕纸拼贴，撕纸毛边，旧报纸碎片，半调网点，胶带固定 色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89 收益条：答完你能得到：按可逆性划自动边界 系列版式：左上角「第 2 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条 画面文字：左上角徽标「第 2 张 / 共 3 张」；徽标旁小字「依据 · 人在回路」；顶部钩子「能跑，就都放手吗」；钩子下方局面条「夜里哪些动作可以自动跑」；题字板内问题「你先问哪一句？」；选项「A 所有动作都放手 B 可逆的放手，不可逆的人确认 C 报成功就自动发布 D 先跑一晚看看」；题字板最底部对照条「不问：能跑就都放手 ｜ 问了：错了能不能回头」；底部引导「评论区答字母 + 理由」 画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区 评论区引导：看图选一句，说说你为什么先问它</p>
+<p>【今日提问卡 3/3 · 9:16】 类型：证据 局面：日志没报错，怎么证明夜里真跑对了 对照条：不问：没报错就是对的 ｜ 问了：要独立校验和回滚点 问题：你先问哪一句？ 选项：A. 看日志没有报错；B. 看它自己的完成截图；C. 独立对账+回滚点+置信度；D. 再跑一遍就行 视觉钩子：一张写满绿色勾的日志，旁边放着一把独立的尺子 视觉隐喻：机器自己的镜子和另一把核对的尺子并排，镜子照不到的地方有个缺口 人物特征：丸子头女孩，眼神锐利，蓝色工装，一根手指指向前方 画面场景：撕纸拼贴的桌面，日志、对账表、一枚回滚钥匙 构图：票券边框，整张像一张票券，粗边框、四角胶带，隐喻居中，题字板在底部 风格：撕纸拼贴，撕纸毛边，旧报纸碎片，半调网点，胶带固定 色彩：牛皮纸 #D8B98A、墨黑 #161616、番茄红 #E34B36、灰蓝 #5C7C89 收益条：答完你能得到：自检不算证据，要独立核对 系列版式：左上角「第 3 张 / 共 3 张」徽标；底部固定「评论区答字母 + 理由」条 画面文字：左上角徽标「第 3 张 / 共 3 张」；徽标旁小字「依据 · 独立证据」；顶部钩子「没报错，就是对的吗」；钩子下方局面条「日志全绿，怎么证明真跑对了」；题字板内问题「你先问哪一句？」；选项「A 看日志没报错 B 看自报截图 C 独立对账+回滚点 D 再跑一遍」；题字板最底部对照条「不问：没报错就是对的 ｜ 问了：要独立校验和回滚点」；底部引导「评论区答字母 + 理由」 画幅：9:16 竖版，1080×1920，题字区占画面下半部，顶部/底部留 15% 安全区 评论区引导：看图选一句，说说你为什么先问它</p>
+<h2>【本期答案】（不进图）</h2>
+<p>【第 1 张 · 答案】 正解：B 为什么是它：它先把「回执」和「结果」分开。日志成功只证明动作跑完，不证明结果正确；自动化偏误就是从把回执当结果开始的。 另外三个为什么不行：A 直接把动作完成当成业务办成；C 把自检当定论；D 是把没核对的结果往外发。 可复用判据：看到「执行成功」，先问这是动作跑完还是结果被核对过。 凭据：https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/</p>
+<p>【第 2 张 · 答案】 正解：B 为什么是它：边界按「错了能不能回头」划，而不是按「它能不能跑」。可逆、影响小、有兜底的可以放手；外发、付费、删除、发布这类不可逆动作必须人确认。 另外三个为什么不行：A 把所有动作都交给自动，没有兜底；C 让自动发布跨过确认闸门；D 把风险留到早上才发现。 可复用判据：不可逆动作永远保留人的确认闸门。 凭据：https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/</p>
+<p>【第 3 张 · 答案】 正解：C 为什么是它：日志自检和自报截图都来自机器自己，要靠独立通道对账、留回滚点、参考置信度来兜底。 另外三个为什么不行：A 没报错只是没崩；B 自报截图是它自己说的；D 再跑一遍仍是同一套自检。 可复用判据：没有独立校验和回滚点的「成功」，只能当线索。 凭据：https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/</p>
+<h2>【本期基准】</h2>
+<ul><li><strong>名称</strong>：Automation bias: a systematic review of frequency, effect mediators, and mitigators（PMC 开放全文系统综述，74 项研究）</li><li><strong>判据（我的复述）</strong>：自动化整体改善表现，但会带来过度依赖（照做错建议）和漏动（该做没做）两类新错误；缓解靠强调人的责任、附上置信度、把建议改成信息而非替代决策。</li><li><strong>三题怎么落</strong>：假设＝回执不等于结果（第 1 张）；边界＝按可逆性划自动范围（第 2 张）；证据＝独立校验与回滚点（第 3 张）。</li><li><strong>实测链接</strong>：https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/ （2027-01-01 抓取，开放全文）</li></ul>
+<h2>【发布物料】（一整段，可直接复制）</h2>
+<p>假期前把定时任务挂上去自动跑，早上日志全绿写着「执行成功」。可「成功」只代表动作跑完，不代表事办成了。第 1 张问：成功是动作跑完还是结果被核对；第 2 张问：哪些动作错了能回头、哪些必须人确认；第 3 张问：靠什么独立证据证明它跑对了。三张看完，你会多问一句：这是机器的回执，还是我要的结果？</p>
+<p>第 1 张：正解 B。判据——看到「执行成功」，先问是动作跑完还是结果被核对过。 第 2 张：正解 B。判据——不可逆动作永远保留人的确认闸门。 第 3 张：正解 C。判据——没有独立校验和回滚点的「成功」，只能当线索。</p>
+<p>#先问哪一句 #自动化偏误 #人在回路 #定时任务 #AI Agent #假期值守 #证据判断</p>
+<h2>参考来源</h2>
+<p><sup class="ref">1</sup> Automation bias: a systematic review of frequency, effect mediators, and mitigators（J Am Med Inform Assoc 系统综述，PMC 开放全文）：https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/ （含 commission/omission 两类错误、责任强调、置信度、信息而非推荐等缓解因素） <sup class="ref">2</sup> Complacency and Bias in Human Use of Automation: An Attentional Integration（Parasuraman & Manzey, Human Factors 2010，摘要）：https://journals.sagepub.com/doi/10.1177/0018720810376055 （自动化自满与偏误的注意力整合模型；训练不能根除偏误） <sup class="ref">3</sup> From Trust in Automation to Decision Neuroscience（Frontiers in Human Neuroscience 2016，开放全文）：https://www.frontiersin.org/articles/10.3389/fnhum.2016.00290/full</p>
+<blockquote>本期按完整配置运行；知识库索引已查（无同主题完整文档），归档 30 天内无同主题（最近同族为 12-31 回归均值、12-30 放行线，增量：从「统计上的真假」和「带问题上线的决策」转到「人对自动化回执的过度信任」）。</blockquote></article>
+</main>
+
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  var multi = card.dataset.multi === '1';
+  var ansset = ans.split(',').map(function(s){ return s.trim(); });
+  if (multi) card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      btn.classList.toggle('sel');
+    });
+  });
+  var sub = card.querySelector('.submit');
+  if (sub) sub.addEventListener('click', function(){
+    if (card.classList.contains('done')) return;
+    card.classList.add('done');
+    var sel = [];
+    card.querySelectorAll('.opt').forEach(function(o){
+      var k = o.dataset.k, pick = o.classList.contains('sel');
+      if (pick) sel.push(k);
+      var mk = document.createElement('span');
+      mk.className = 'mk';
+      o.classList.remove('sel');
+      if (ansset.indexOf(k) >= 0) { o.classList.add('good'); mk.textContent = '正确答案'; }
+      else if (pick) { o.classList.add('bad'); mk.textContent = '你选的'; }
+      o.appendChild(mk);
+    });
+    var all = ansset.every(function(k){ return sel.indexOf(k) >= 0; });
+    var clean = sel.every(function(k){ return ansset.indexOf(k) >= 0; });
+    card.querySelector('.res').textContent = sel.length === 0 ? '没选就提交 · 0 分'
+      : (all && clean) ? '全对 · 1 分'
+      : (clean ? '漏选 · 0.5 分：正确的选项没收全' : '含错选 · 0 分：选了不该选的');
+  });
+  card.querySelectorAll('.opt').forEach(function(btn){
+    if (multi) return;
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
+<div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
+</body></html>
