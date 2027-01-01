@@ -32,7 +32,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r index.html pages .nojekyll _site/
+          cp -r index.html pages favicon.svg assets .nojekyll _site/
           touch _site/.nojekyll
 
       - name: Upload artifact
