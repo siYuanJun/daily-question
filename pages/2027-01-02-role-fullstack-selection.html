@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="category" content="岗位自查">
+<meta name="level" content="L2">
+<title>把运行时内核换成 Elixir 之前，先问这套贵在哪 · 每天一问</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F4F0E6;color:#12110F;line-height:1.72;font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 40px}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(27px,6.4vw,40px);line-height:1.24;letter-spacing:-.01em;margin:26px 0 10px}
+h1 em{font-style:normal;color:#B23A2E}
+.hd .kicker{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:#6E675C;margin-top:24px}
+.hd .kicker b{color:#B23A2E;font-weight:700}
+.lede{font-size:15.5px;color:#443E35;margin:0 0 4px;padding-left:11px;border-left:2px solid #B23A2E}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:#443E35;border:1px solid rgba(18,17,15,.3);border-radius:2px;padding:6px 9px}
+.chip.hot{background:#12110F;color:#F4F0E6;border-color:#12110F}
+
+/* —— 三题 · 点选即出答案 —— */
+.quiz{margin:30px 0 8px}
+.quiz .bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-top:1px solid rgba(18,17,15,.15);padding-top:12px;
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#6E675C}
+.quiz .bar b{color:#12110F}
+.qc{background:#FFFDF7;border:1px solid rgba(18,17,15,.15);border-left:3px solid #12110F;
+  border-radius:3px;padding:16px 16px 14px;margin:14px 0}
+.qc.done{border-left-color:#B23A2E}
+.qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.qh .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFFDF7;background:#B23A2E;padding:5px 7px;border-radius:2px}
+.qh .no{margin-left:auto;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.16em;color:#B0A794}
+.q{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:18px;line-height:1.5;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid rgba(18,17,15,.22);border-radius:3px;padding:11px 12px;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:#12110F;transition:background .15s,border-color .15s}
+.opt i{font-style:normal;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E;padding-top:2px;flex:0 0 auto}
+.opt:hover{background:#F8F4EA;border-color:#12110F}
+.qc.done .opt{cursor:default}
+.qc.done .opt:hover{background:transparent;border-color:rgba(18,17,15,.22)}
+.opt.good{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.qc.done .opt.good:hover{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.sel{border-color:#B23A2E;background:rgba(178,58,46,.07)}
+.opt.bad{color:#8B857A;border-style:dashed}
+.submit{margin:11px 0 0;padding:9px 14px;cursor:pointer;background:#12110F;color:#F4F0E6;
+  border:0;border-radius:3px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.submit:hover{background:#B23A2E}
+.qc.done .submit{display:none}
+.res{display:none;margin:11px 0 0;font:700 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.1em;color:#B23A2E}
+.qc.done .res{display:block}
+.opt .mk{margin-left:auto;flex:0 0 auto;white-space:nowrap;
+  font:700 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;padding-top:2px}
+.opt.good .mk{color:#B23A2E}
+.opt.bad .mk{color:#8B857A}
+.why{display:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(18,17,15,.2);
+  font-size:14px;color:#443E35}
+.qc.done .why{display:block}
+.why b{color:#B23A2E;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+
+/* —— 正文 —— */
+.body{margin-top:34px;border-top:1px solid rgba(18,17,15,.15);padding-top:26px}
+.body h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:20px;line-height:1.4;margin:30px 0 10px;padding-top:14px;border-top:1px solid rgba(18,17,15,.12)}
+.body h2:first-child{border-top:0;padding-top:0;margin-top:0}
+.body h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;
+  font-size:16.5px;margin:22px 0 8px}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body li{margin:0 0 7px}
+.body blockquote{margin:0 0 16px;padding:11px 14px;background:#F8F4EA;
+  border-left:3px solid #D8CEBA;border-radius:0 3px 3px 0;color:#443E35;font-size:14.5px}
+.body blockquote p:last-child{margin-bottom:0}
+.body strong{font-weight:600}
+.body a{color:#B23A2E;text-decoration:none;border-bottom:1px solid rgba(178,58,46,.4)}
+.body code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F8F4EA;padding:1px 4px;border-radius:2px}
+.body table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.body th,.body td{border:1px solid rgba(18,17,15,.18);padding:7px 9px;text-align:left}
+.body th{background:#F8F4EA;font-weight:600}
+.body hr{border:0;border-top:1px solid rgba(18,17,15,.15);margin:24px 0}
+.body details{margin:0 0 16px;border:1px solid rgba(18,17,15,.15);border-radius:3px;padding:10px 12px;background:#FFFDF7}
+.body summary{cursor:pointer;font:700 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6E675C}
+@media (max-width:520px){h1{font-size:25px}.q{font-size:17px}}
+</style>
+<!-- dq-theme -->
+<style id="dq-theme">
+/* 与首页共用一套令牌：纸、墨、朱红、细线 */
+:root{
+  --paper:#F4F0E6; --bg:#F4F0E6; --bg2:#F4F0E6;
+  --ink:#12110F; --sub:#6E675C; --mut:#6E675C;
+  --line:rgba(18,17,15,.15); --hair:rgba(18,17,15,.15);
+  --red:#B23A2E; --rust:#B23A2E; --olive:#6E675C;
+  --card:#FFFDF7; --card2:#FFFDF7;
+  --blue:#4A5A6B; --yellow:#C8A24A;
+  --r:3px;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:#F4F0E6;color:#12110F;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600;letter-spacing:-.01em}
+h2,h3,.h h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",serif;font-weight:600}
+h1{font-size:clamp(26px,5.6vw,34px);line-height:1.24}
+a{color:#B23A2E}
+.card,.box,.case,.hint,blockquote{background:#FFFDF7;border-color:rgba(18,17,15,.15)}
+.card,.box,.case,details.fold{border-radius:3px}
+.tags span{border-radius:2px}
+hr,.h{border-color:rgba(18,17,15,.15)}
+/* 顶部墨条：与首页 .topbar 同构 */
+.dq-bar{height:5px;background:#12110F;position:relative;z-index:20}
+.dq-bar::after{content:"";position:absolute;right:0;top:0;height:5px;width:74px;background:#B23A2E}
+.dq-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  max-width:680px;margin:0 auto;padding:14px 20px 12px;border-bottom:1px solid rgba(18,17,15,.15);
+  font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:#6E675C}
+.dq-meta .l{display:flex;align-items:center;gap:9px;text-decoration:none;color:#6E675C}
+.dq-meta .sq{width:7px;height:7px;background:#B23A2E;display:inline-block;flex:0 0 auto}
+/* 页面自带的吸顶栏若存在，让位给统一的 dq-meta，避免出现两条栏 */
+.dq-bar ~ .top{display:none}
+.dq-foot{max-width:680px;margin:44px auto 0;padding:16px 20px 56px;
+  border-top:1px solid rgba(18,17,15,.15);font-size:12px;line-height:1.9;color:#6E675C}
+.dq-foot a{color:#12110F;text-decoration:none;border-bottom:1px solid #B23A2E}
+.dq-foot .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;
+  font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}</style>
+<link rel="stylesheet" href="../assets/dq.css">
+</head><body>
+<!-- dq-theme -->
+<div class="dq-bar"></div>
+<div class="dq-meta"><a class="l" href="../index.html"><span class="sq"></span>每天一问 — DAILY QUESTION</a><span>2027.01.02 · L2 · 岗位自查</span></div>
+
+<main class="wrap">
+<header class="hd">
+  <div class="kicker">每天一问 · 认知拓展 <b>/ 岗位自查</b></div>
+  <h1>把运行时内核换成 Elixir 之前，先问这套贵在哪</h1>
+  <p class="lede">选型不是挑最强的，是挑交付得起、边界说得清的那套。</p>
+  <div class="meta-row"><span class="chip hot">岗位自查</span><span class="chip">约 3 分钟</span></div>
+</header>
+<section class="quiz"><div class="bar"><span>先答三题 · <b>点选即出答案</b></span><span>假设 / 边界 / 证据</span></div><div class="qc" data-ans="C"><div class="qh"><span class="tag">假设</span><span class="no">01 / 03</span></div><p class="q">面试官追问：为什么把运行时内核拆成 Elixir，不继续留在 TypeScript？下面哪个回答真的在讲取舍？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>Elixir 并发性能更强，换过去自然更稳</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>团队更喜欢函数式语言，写起来顺手</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>把状态机、事件日志、准入判断收进独立边界，方便隔离和重放；代价是多一门语言、多一套实现和一致性测试，所以只收内核，不重写整站</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>TypeScript 不适合做后端，迟早要换</span></button></div><div class="why"><b>答案 C · 为什么</b><p>选型回答要同时说清边界收益、放弃的方案和持续代价。C 三样都有：只收内核不重写整站，代价是双语言和一致性测试；A 是性能口号，B 是偏好，D 是贬低旧栈。</p></div></div><div class="qc" data-ans="A"><div class="qh"><span class="tag">边界</span><span class="no">02 / 03</span></div><p class="q">什么情况下，「Elixir 内核 + TypeScript 兼容层」这套拆分反而不划算？</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>业务规则还在频繁改、团队只有一两个人维护，双实现的一致性测试又覆盖不足时</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>并发请求超过一千时</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>前端使用 React 时</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>数据库使用 SQLite 时</span></button></div><div class="why"><b>答案 A · 为什么</b><p>边界看团队规模、规则变化速度和双实现是否有人持续对齐。A 描述的是维护能力跟不上收益的情形；并发量、前端框架、数据库类型都不是这套拆分的失效条件。</p></div></div><div class="qc" data-ans="A,B" data-multi="1"><div class="qh"><span class="tag">证据 · 多选</span><span class="no">03 / 03</span></div><p class="q">哪些材料能直接支撑「这套选型对交付有帮助」？选出所有成立的。</p><div class="opts"><button class="opt" data-k="A" type="button"><i>A</i><span>同一组准入事实同时喂给 TS 与 Elixir 两套实现，用一致性测试比对结论，不一致即门禁失败</span></button><button class="opt" data-k="B" type="button"><i>B</i><span>服务端只留兼容层与模型 SDK 旁路，内核边界清楚，没有把整站重写一遍</span></button><button class="opt" data-k="C" type="button"><i>C</i><span>技术栈里列出了 Elixir、React 19、Electron</span></button><button class="opt" data-k="D" type="button"><i>D</i><span>现有材料没有给出内核上线后的故障率、发版周期或回滚次数</span></button><button class="opt" data-k="E" type="button"><i>E</i><span>Elixir 是函数式语言，所以一定比 TypeScript 稳定</span></button></div><button class="submit" type="button">提交答案</button><div class="res"></div><div class="why"><b>答案 A B · 为什么</b><p>证据要能指向「一致性可验证」和「边界确实收窄」。A 有双实现对照与拦截机制，B 说明没有重写整站、边界清楚；C 只证明用过，D 是证据缺口，E 是断言。</p></div></div></section>
+<article class="body"><blockquote>本期一句话：选型不是挑最强的，是挑交付得起、边界说得清的那套。<br>上次提问未作答，难度按住。</blockquote>
+<p>【岗位自查 · 2027-01-02 · AI 全栈工程师｜能力格：选型 × 交付力】</p>
+<h2><span class="num">1</span>今天这一格，面试官会问</h2>
+<p><strong>面试官不会问「你用了什么语言」，会问「为什么不用原来那套」。</strong></p>
+<p>追问就一句：<strong>为什么把运行时内核拆成 Elixir，而不是继续留在 TypeScript？</strong></p>
+<p>这题难在「用了什么」一句话能说完；「为什么不是那套」要拿出备选、代价和失效边界。</p>
+<h2><span class="num">2</span>这类写法常见的样子</h2>
+<p>底稿引用：（示例材料）。</p>
+<blockquote>运行时内核与准入：把事件日志、状态投影、交付准入、动作协议、门禁、预览、工作树收进独立 Elixir 内核，服务端只留兼容层与模型 SDK 旁路；同一组准入事实喂给 TS 与 Elixir 两套实现，用一致性测试比对结论，不一致即门禁失败。</blockquote>
+<h2><span class="num">3</span>半截在哪</h2>
+<p><strong>这句把「怎么拆」和「怎么兜底」写了，缺的是「为什么不留在原栈、为此付了什么」。</strong></p>
+<p>具体缺三样：</p>
+<p>一是<strong>备选</strong>。留在 TypeScript 单栈、把内核拆成独立 TS 服务、换别的语言，分别会怎样，经历材料没写。</p>
+<p>二是<strong>代价</strong>。多一门语言、两套实现、一致性测试和双栈排障，都是持续成本。经历材料没写这些成本压在哪一环。</p>
+<p>三是<strong>失效边界</strong>。什么情况下这套拆分反而拖慢交付，经历材料里没有一句。</p>
+<h2>与知识库已有文档的边界</h2>
+<p>知识库索引（（示例材料））已查，里面已有多篇数据库、中间件、RAG 与部署选型指南，但讲的是具体技术怎么比。今天不碰这些，只补一路没写的：<strong>在有限信息与有限交付能力下，怎么把「为什么选这套」讲成可追问的取舍。</strong></p>
+<h2>本期基准</h2>
+<ul><li>名称：有限理性的哲学条目（Stanford Encyclopedia of Philosophy，SEP）</li><li>判据（一句话）：<strong>人在信息、时间、计算能力有限时，做决定不是求全局最优，而是按「够好」的标准搜索；选型要先问清搜索范围、够的判据和谁定标准。</strong></li><li>三题怎么落：题 1 落「假设」——换栈的收益到底成不成立；题 2 落「边界」——什么条件下这套「够好」变成不划算；题 3 落「证据」——什么材料能证明这套够好。</li><li>实测：<code>https://plato.stanford.edu/entries/bounded-rationality/</code> 200</li></ul>
+<h2>参考来源</h2>
+<ol><li>Stanford Encyclopedia of Philosophy, <em>Bounded Rationality</em>, https://plato.stanford.edu/entries/bounded-rationality/ （2027-01-02 实测 200）</li><li>Herbert A. Simon, <em>Rational Decision-Making in Business Organizations</em>（1978 年诺贝尔经济学奖讲座）, https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf （2027-01-02 实测 200）</li><li>Elixir 官方文档主页, https://elixir-lang.org/ （2027-01-02 实测 200）</li><li>Elixir Supervisor 文档（监督树与隔离边界）, https://hexdocs.pm/elixir/Supervisor.html （2027-01-02 实测 200）</li><li>Martin Fowler, <em>Event Sourcing</em>（事件日志与重放）, https://martinfowler.com/eaaDev/EventSourcing.html （2027-01-02 实测 200）</li><li>DORA, <em>The DORA Metrics Four Keys</em>, https://dora.dev/guides/dora-metrics-four-keys/ （2027-01-02 实测 200）</li></ol></article>
+</main>
+
+<script>
+document.querySelectorAll('.qc').forEach(function(card){
+  var ans = card.dataset.ans;
+  var multi = card.dataset.multi === '1';
+  var ansset = ans.split(',').map(function(s){ return s.trim(); });
+  if (multi) card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      btn.classList.toggle('sel');
+    });
+  });
+  var sub = card.querySelector('.submit');
+  if (sub) sub.addEventListener('click', function(){
+    if (card.classList.contains('done')) return;
+    card.classList.add('done');
+    var sel = [];
+    card.querySelectorAll('.opt').forEach(function(o){
+      var k = o.dataset.k, pick = o.classList.contains('sel');
+      if (pick) sel.push(k);
+      var mk = document.createElement('span');
+      mk.className = 'mk';
+      o.classList.remove('sel');
+      if (ansset.indexOf(k) >= 0) { o.classList.add('good'); mk.textContent = '正确答案'; }
+      else if (pick) { o.classList.add('bad'); mk.textContent = '你选的'; }
+      o.appendChild(mk);
+    });
+    var all = ansset.every(function(k){ return sel.indexOf(k) >= 0; });
+    var clean = sel.every(function(k){ return ansset.indexOf(k) >= 0; });
+    card.querySelector('.res').textContent = sel.length === 0 ? '没选就提交 · 0 分'
+      : (all && clean) ? '全对 · 1 分'
+      : (clean ? '漏选 · 0.5 分：正确的选项没收全' : '含错选 · 0 分：选了不该选的');
+  });
+  card.querySelectorAll('.opt').forEach(function(btn){
+    if (multi) return;
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('done')) return;
+      card.classList.add('done');
+      card.querySelectorAll('.opt').forEach(function(o){
+        var mk = document.createElement('span');
+        mk.className = 'mk';
+        if (o.dataset.k === ans) { o.classList.add('good'); mk.textContent = '正确答案'; }
+        if (o === btn && o.dataset.k !== ans) { o.classList.add('bad'); mk.textContent = '你选的'; }
+        o.appendChild(mk);
+      });
+    });
+  });
+});
+</script>
+
+<div class="dq-foot"><span class="fb"><span>每天一问 · 认知拓展</span><span>三题 · 点选即出答案</span></span><span><a href="../index.html">← 回到全部问题</a></span></div>
+</body></html>
